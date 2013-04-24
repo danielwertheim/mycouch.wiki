@@ -3,8 +3,9 @@
 * [Roadmap](wiki/roadmap)
 
 ## Contents
-* [Getting started](wiki/getting-started)
-* [Asynchronous vs Synchronous](wiki/getting-started#asynchronous-vs-synchronous)
+* [Install using NuGet](wiki/documentation#install-using-nuget)
+* [Get connected](wiki/documentation#get-connected)
+* [Asynchronous vs Synchronous](wiki/documentation#asynchronous-vs-synchronous)
 * [Documents vs Entities](wiki/documents-vs-entities)
 * [Serialization](wiki/serialization)
 * [The result is a response](wiki/the-result-is-a-response)
