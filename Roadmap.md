@@ -8,3 +8,6 @@
 - Document batch operations.
 - Security
 - More options for querying views
+
+## v0.3.0 - A bit more far away
+- CouchDb changes API
