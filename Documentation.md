@@ -94,7 +94,16 @@ var getEntityResponse = client.Documents.Get<Artist>("someid");
 If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `ToString()` on a `response`, you will see something like this:
 
 ```
-ADD OUTPUT HERE
+{
+    RequestUri: http://127.0.0.1:5984/test/1
+    RequestMethod: GET
+    Status: OK(200)
+    Error:<NULL>
+    Reason: <NULL>
+    Id: 1
+    Rev: 34-e0813c9f99766efcf679468adb02c6ce
+    Content: {"_id":"1","_rev":"34-e0813c9f99766efcf679468adb02c6ce","$doctype":"artist","name":"Fake artist 1","albums":[{"name":"Greatest fakes #1"}],"year":2000}
+}
 ```
 
 So, _with every invoke of a command you get a response_ having information about the request (URI etc); if it was `successful` or not; any `error` and `reason`; and if a document should be returned, it's located in the `Content` or in case of an entity, in the `Entity`.
