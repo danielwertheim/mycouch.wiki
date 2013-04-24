@@ -19,7 +19,10 @@ The `Client` is "divided" in contexts of: `Databases, Documents & Views`; where 
 The driver lets you work with pure JSON documents but it also lets you work with entities/POCOs. When using the native JSON API, you are responsible for ensuring the JSON contains required members, like: `_id, _rev` etc. When using the entity API, you get some help.
 
 ### Entities
-You don't have to extend any base-class or implement any interface but it's required that the class contains a string property for the `_id` and one for the `_rev`. The `_id` property could be named:
+You don't have to extend any base-class or implement any interface but it's required that the class contains a string property for the `_id` and one for the `_rev`.
+
+#### _id
+The `_id` property could be named:
 
 - `_id`
 - `[EntityName]Id`
@@ -27,7 +30,10 @@ You don't have to extend any base-class or implement any interface but it's requ
 - `EntityId`
 - `Id`
 
-Please not that order is important. Hence `_id` has more precedence than `Id`. The `_rev` property could be named:
+Please not that order is important. Hence `_id` has more precedence than `Id`.
+
+#### _rev
+The `_rev` property could be named:
 
 - `_rev`
 - `[EntityName]Rev`
@@ -35,7 +41,12 @@ Please not that order is important. Hence `_id` has more precedence than `Id`. T
 - `EntityRev`
 - `Rev`
 
+Please not that order is important. Hence `_rev` has more precedence than `Rev`.
+
 This is something you can override, by injecting a custom implementation of `IEntityMember` and assign them to the `Client.EntityAccessor : IEntityAccessor`.
 
 #### $doctype
 When storing an entity, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
+
+## Serialization
+The serializer used (which you potentially could switch) is the flexible (Newtonsoft.Json)(https://github.com/JamesNK/Newtonsoft.Json) serializer. If you want to use it directly, you can access it via: `Client.Serializer`.
