@@ -163,6 +163,18 @@ There are two ways to query a view:
 
 Why are there two ways? Well the simplified `Query<>()` method will create a query and run the query for you using `RunQuery`. `RunQuery` lets you work freely with any `IViewQuery`. Just creat an instance of e.g `ViewQuery` or `SystemViewQuery` and configure it depending on state in your application and the pass it to `RunQuery`. This also allows you to execute/run the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database you want. Hence, the query is not attached to a certain database.
 
+### Configuring queries
+This is done on the `IViewQuery` it self, using the `Configure` method. You could of course also set values directly on the query, via `IViewQuery.Options`.
+
+```csharp
+query.Configure(cfg => cfg
+    .StartKey(string value)
+    .EndKey(string value)
+    .Limit(int value)
+    .Skip(int value)
+    .Reduce(bool value));
+```
+
 ### ViewQueryResponse<>
 All queries will return a `ViewQueryResponse<>`. It could take any form of the following:
 
