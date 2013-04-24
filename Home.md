@@ -10,4 +10,6 @@
 * [Serialization](wiki/documentation#serialization)
 * [The result is a response](wiki/documentation#the-result-is-a-response)
 * [Views & Queries](wiki/documentation#views-and-queries)
+* [System views](wiki/documentation#system-views)
+# [Caching](wiki/documentation#caching)
 * [Samples](wiki/documentation#samples)
