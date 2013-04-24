@@ -1,3 +1,7 @@
+## Install using NuGet
+When done with `v0.1.0` the driver will be distributed using NuGet.
+
+## Get connected
 After installing the NuGet, just create an instance of `MyCouch.Client` and pass it the URL of your database.
 
 ```csharp
@@ -10,3 +14,25 @@ using (var client = new Client("http://127.0.0.1:5984/test"))
 The `Client` is designed to mimic CouchDb terminology as much as "possible", hence it uses names as `Post & Put` instead of `Insert & Update`.
 
 The `Client` is "divided" in contexts of: `Databases, Documents & Views`; where each "grouping" contains operations related to them.
+
+## Documents vs Entities/POCOs
+The driver lets you work with pure JSON documents but it also lets you work with entities/POCOs. When using the native JSON API, you are responsible for ensuring the JSON contains required members, like: `_id, _rev` etc. When using the entity API, you get some help.
+
+### Entities
+You don't have to extend any base-class or implement any interface but it's required that the class contains a string property for the `_id` and one for the `_rev`. The `_id` property could be named:
+
+- `_id`
+- `[EntityName]Id`
+- `DocumentId`
+- `EntityId`
+- `Id`
+
+Please not that order is important. Hence `_id` has more precedence than `Id`. The `_rev` property could be named:
+
+- `_rev`
+- `[EntityName]Rev`
+- `DocumentRev`
+- `EntityRev`
+- `Rev`
+
+This is something you can override, by injecting a custom implementation of `IEntityMember` and assign them to the `Client.EntityAccessor : IEntityAccessor`.
