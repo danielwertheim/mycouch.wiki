@@ -14,7 +14,7 @@ The `_id` property could be named:
 
 Please not that order is important. Hence `_id` has more precedence than `Id`.
 
-A quick note about the values of id's. **You are in charge of the** `_id`. If you don't provide one, CouchDb will assign one for you.
+A quick note about the values of id's. **You are in charge of the** `_id` value. If you don't provide one, CouchDb will assign one for you.
 
 #### _rev
 The `_rev` property could be named:
