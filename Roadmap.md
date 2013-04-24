@@ -11,3 +11,4 @@
 
 ## v0.3.0 - A bit more far away
 - CouchDb changes API
+- Attachments
