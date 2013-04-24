@@ -4,5 +4,4 @@
 
 ## Contents
 * [Getting started](wiki/getting-started)
-* [Working with documents](wiki/working-with-documents)
-* [Views and Queries](wiki/views-and-queries)
+* [Documents vs Entities)(wiki/documents-vs-entities)
