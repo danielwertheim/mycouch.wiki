@@ -13,7 +13,13 @@ using (var client = new Client("http://127.0.0.1:5984/test"))
 
 The `Client` is designed to mimic CouchDb terminology as much as "possible", hence it uses names as `Post & Put` instead of `Insert & Update`.
 
-The `Client` is "divided" in contexts of: `Databases, Documents & Views`; where each "grouping" contains operations related to them.
+The `Client` is "divided" in contexts of: `Databases, Documents & Views`; where each "grouping" contains operations related to them. So, lets say we would like to insert a new document, then you would use any of the `POSTs` found under the `Documents` API.
+
+```csharp
+client.Documents.Post(json);
+//or
+client.Documents.Post(myEntity);
+```
 
 ## Documents vs Entities/POCOs
 The driver lets you work with pure JSON documents but it also lets you work with entities/POCOs. When using the native JSON API, you are responsible for ensuring the JSON contains required members, like: `_id, _rev` etc. When using the entity API, you get some help.
