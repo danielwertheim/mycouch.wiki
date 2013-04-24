@@ -4,4 +4,4 @@
 
 ## Contents
 * [Getting started](wiki/getting-started)
-* [Documents vs Entities)(wiki/documents-vs-entities)
+* [Documents vs Entities](wiki/documents-vs-entities)
