@@ -45,4 +45,6 @@ client.Documents.Post(designDocumentAsJson);
 ```
 
 ## Query the view
-Text
+There's two ways to query a view. Either a two step process: `(1) Client.Views.CreateQuery + (2) Client.Views.RunQuery` or just `Client.Views.Query<>()`.
+
+Why are there two ways? Well the simplified `Query<>()` method will use the first construction for you. And the first construction exists, since you might want to execute the `IViewQuery` against multiple databases. To do that, you would create the query using one client, and the just execute it against whatever database you want using `RunQuery`. Hence, the query is not attached to a certain database.
