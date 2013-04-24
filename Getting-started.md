@@ -38,6 +38,8 @@ The `_id` property could be named:
 
 Please not that order is important. Hence `_id` has more precedence than `Id`.
 
+A quick note about the values of id's. **You are in charge of the** `_id`. If you don't provide one, CouchDb will assign one for you.
+
 #### _rev
 The `_rev` property could be named:
 
@@ -56,3 +58,15 @@ When storing an entity, the driver will automatically inject a property into the
 
 ## Serialization
 The serializer used (which you potentially could switch) is the flexible [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json) serializer. If you want to use it directly, you can access it via: `Client.Serializer`.
+
+Since using this serializer, you could deserialize to `dynamic` types.
+
+```csharp
+var getResponse = client.Documents.Get("someId");
+
+var keyvalues = client.Serializer.Deserialize<IDictionary<string, dynamic>>(getResponse.Content);
+keyvalues["year"] = 2000;
+
+var doc = client.Serializer.Serialize(keyvalues);
+var putResponse = client.Documents.Put(keyvalues["_id"], doc);
+```
