@@ -10,5 +10,6 @@
 - More options for querying views
 
 ## v0.3.0 - A bit more far away
+- Caching
 - CouchDb changes API
 - Attachments
