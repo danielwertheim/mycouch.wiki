@@ -25,9 +25,9 @@ client.Documents.Post(myEntity);
 Underneath, the new `async HttpClient` found in .Net v4.5 is used and almost every operation in the driver exists in two forms; one synchronous and one asynchronous:
 
 ```csharp
-client.Documents.PostAsyn(json);
+client.Documents.Post(json);
 //or
-client.Documents.PostAsync(myEntity);
+client.Documents.PostAsync(json);
 ```
 
 ## Documents vs Entities
@@ -66,7 +66,7 @@ This is something you can override, by injecting a custom implementation of `IEn
 When storing an entity, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
 
 ## Serialization
-The serializer used (which you potentially could switch) is the flexible [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json) serializer. If you want to use it directly, you can access it via: `Client.Serializer`.
+The serializer used (which you can switch) is the flexible [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json) serializer. If you want to use it directly, you can access it via: `Client.Serializer`.
 
 Since using this serializer, you could deserialize to `dynamic` types.
 
@@ -214,6 +214,12 @@ In this sample I'm running a query where I define the result as `Album[]`. This 
 ```csharp
 var result = client.Views.Query<Album[]>("artists", "albums", cfg => cfg.Limit(5).Reduce(false));
 ```
+
+## System views
+Text
+
+## Caching
+Text
 
 ## Samples
 Have a look in [The simple console sample](https://github.com/danielwertheim/mycouch/blob/develop/src/Samples/MyCouch.ConsoleSamples/Program.cs) to get a quick overview of how the client is used to work with documents, entities and views.
