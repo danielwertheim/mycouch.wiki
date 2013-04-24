@@ -65,5 +65,5 @@ This is something you can override, by injecting a custom implementation of `IEn
 #### $doctype
 When storing an entity, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
 
-## Sample
+## Samples
 Have a look in [The simple console sample](https://github.com/danielwertheim/mycouch/blob/develop/src/Samples/MyCouch.ConsoleSamples/Program.cs) to get a quick overview of how the client is used to work with documents, entities and views.
