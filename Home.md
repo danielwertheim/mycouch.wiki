@@ -9,5 +9,5 @@
 * [Documents vs Entities](wiki/documentation#documents-vs-entities)
 * [Serialization](wiki/documentation#serialization)
 * [The result is a response](wiki/documentation#the-result-is-a-response)
-* [Views & Queries](wiki/views-and-queries)
+* [Views & Queries](wiki/documentation#views-and-queries)
 * [Samples](wiki/documentation#samples)
