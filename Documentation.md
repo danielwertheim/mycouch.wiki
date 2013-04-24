@@ -152,7 +152,7 @@ There are two ways to query a view:
 - `Client.Views.RunQuery`
 - `Client.Views.Query<>()`
 
-Why are there two ways? Well the simplified `Query<>()` method will create a query and run the query for you using `RunQuery`. `RunQuery` lets you work freely with any `IViewQuery`. Just creat an instance of e.g ViewQuery or SystemViewQuery and configure it depending on state in your application and the pass it to `RunQuery`. This also allows you to execute/run the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database you want. Hence, the query is not attached to a certain database.
+Why are there two ways? Well the simplified `Query<>()` method will create a query and run the query for you using `RunQuery`. `RunQuery` lets you work freely with any `IViewQuery`. Just creat an instance of e.g `ViewQuery` or `SystemViewQuery` and configure it depending on state in your application and the pass it to `RunQuery`. This also allows you to execute/run the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database you want. Hence, the query is not attached to a certain database.
 
 ### Query for JSON-string using RunQuery
 In this sample I'm running a query where I define the result as `string`. This means that the artist's albums will be represented as one JSON document, representing an array of albums.
@@ -176,6 +176,13 @@ In this sample I'm running a query where I define the result as `Album[]`. This 
 ```csharp
 var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
 var result = client.Views.RunQuery<Album[]>(query);
+```
+
+### Query for Album[] using Query
+In this sample I'm running a query where I define the result as `Album[]`. This means that the artist's albums will be represented as an array of `Album` entities.
+
+```csharp
+var result = client.Views.Query<Album[]>("artists", "albums", cfg => cfg.Limit(5).Reduce(false));
 ```
 
 ## Samples
