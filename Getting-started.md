@@ -21,5 +21,14 @@ client.Documents.Post(json);
 client.Documents.Post(myEntity);
 ```
 
+## Asynchronous  vs Synchronous 
+Underneath, the new `async HttpClient` found in .Net v4.5 is used and almost every operation in the driver exists in two forms; one synchronous and one asynchronous:
+
+```csharp
+client.Documents.PostAsyn(json);
+//or
+client.Documents.PostAsync(myEntity);
+```
+
 ## Sample
 Have a look in [The simple console sample](https://github.com/danielwertheim/mycouch/blob/develop/src/Samples/MyCouch.ConsoleSamples/Program.cs) to get a quick overview of how the client is used to work with documents, entities and views.
