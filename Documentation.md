@@ -102,7 +102,7 @@ If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `To
     Reason: <NULL>
     Id: 1
     Rev: 34-e0813c9f99766efcf679468adb02c6ce
-    Content: {"_id":"1","_rev":"34-e0813c9f99766efcf679468adb02c6ce","$doctype":"artist","name":"Fake artist 1","albums":[{"name":"Greatest fakes #1"}],"year":2000}
+    Content: {"_id":"1","_rev":"34-e0813c9f99766efcf679468adb02c6ce","$doctype":"artist","name":"Fake artist 1","albums":[{"name":"Greatest fakes #1"}]}
 }
 ```
 
