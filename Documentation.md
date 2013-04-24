@@ -140,36 +140,33 @@ Now let's define a simple view, that per artist returns it's albums:
 };
 ```
 
-Since views are stored in a design document in CoucDb, you can insert/create them using the client:
+Since views are stored in a design document in CouchDb, you can insert/create them using the client:
 
 ```csharp
 client.Documents.Post(designDocumentAsJson);
 ```
 
-### Query the view - CreateQuery + RunQuery vs Query
-There are two ways to query a view. Either a two step process: 
+### Query the view - RunQuery vs Query
+There are two ways to query a view: 
 
-- `Client.Views.CreateQuery + Client.Views.RunQuery`
-- `Client.Views.Query<>()`.
+- `Client.Views.RunQuery`
+- `Client.Views.Query<>()`
 
-Why are there two ways? Well the simplified `Query<>()` method will use the first construction for you, so there's kind of just one version. But the two step process lets you work freely with the `IViewQuery` and configure it depending on state in your application. It also allows you to execute/run the query against multiple databases. To do that, you would create the query using one client, and the just execute it against whatever database you want using `RunQuery`. Hence, the query is not attached to a certain database.
+Why are there two ways? Well the simplified `Query<>()` method will create a query and run the query for you using `RunQuery`. `RunQuery` lets you work freely with any `IViewQuery`. Just creat an instance of e.g ViewQuery or SystemViewQuery and configure it depending on state in your application and the pass it to `RunQuery`. This also allows you to execute/run the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database you want. Hence, the query is not attached to a certain database.
 
-### Design document and view
-No matter what construct you use, a specific `_design` document and `viewname` needs to be specified.
-
-### Query for string using RunQuery
+### Query for JSON-string using RunQuery
 In this sample I'm running a query where I define the result as `string`. This means that the artist's albums will be represented as one JSON document, representing an array of albums.
 
 ```csharp
-var query = client.Views.CreateQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
+var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
 var result = client.Views.RunQuery<string>(query);
 ```
 
-### Query for string[] using RunQuery
+### Query for JSON-string[] using RunQuery
 In this sample I'm running a query where I define the result as `string[]`. This means that the artist's albums will be represented as an array of JSON documents.
 
 ```csharp
-var query = client.Views.CreateQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
+var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
 var result = client.Views.RunQuery<string[]>(query);
 ```
 
@@ -177,7 +174,7 @@ var result = client.Views.RunQuery<string[]>(query);
 In this sample I'm running a query where I define the result as `Album[]`. This means that the artist's albums will be represented as an array of `Album` entities.
 
 ```csharp
-var query = client.Views.CreateQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
+var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
 var result = client.Views.RunQuery<Album[]>(query);
 ```
 
