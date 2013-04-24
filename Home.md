@@ -4,7 +4,7 @@
 
 ## Contents
 * [Getting started](wiki/getting-started)
-* [Asynchronous vs Synchronous](wiki/Getting-started#asynchronous-vs-synchronous)
+* [Asynchronous vs Synchronous](wiki/getting-started#asynchronous-vs-synchronous)
 * [Documents vs Entities](wiki/documents-vs-entities)
 * [Serialization](wiki/serialization)
 * [The result is a response](wiki/the-result-is-a-response)
