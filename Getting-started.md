@@ -49,4 +49,4 @@ This is something you can override, by injecting a custom implementation of `IEn
 When storing an entity, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
 
 ## Serialization
-The serializer used (which you potentially could switch) is the flexible (Newtonsoft.Json)(https://github.com/JamesNK/Newtonsoft.Json) serializer. If you want to use it directly, you can access it via: `Client.Serializer`.
+The serializer used (which you potentially could switch) is the flexible [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json) serializer. If you want to use it directly, you can access it via: `Client.Serializer`.
