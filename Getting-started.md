@@ -21,7 +21,7 @@ client.Documents.Post(json);
 client.Documents.Post(myEntity);
 ```
 
-## Asynchronous  vs Synchronous 
+## Asynchronous vs Synchronous 
 Underneath, the new `async HttpClient` found in .Net v4.5 is used and almost every operation in the driver exists in two forms; one synchronous and one asynchronous:
 
 ```csharp
