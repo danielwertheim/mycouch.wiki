@@ -7,6 +7,7 @@
 * [Get connected](wiki/documentation#get-connected)
 * [Asynchronous vs Synchronous](wiki/documentation#asynchronous-vs-synchronous)
 * [Documents vs Entities](wiki/documentation#documents-vs-entities)
-* [Serialization](wiki/serialization)
+* [Serialization](wiki/documentation#serialization)
 * [The result is a response](wiki/the-result-is-a-response)
 * [Views & Queries](wiki/views-and-queries)
+* [Samples](wiki/documentation#samples)
