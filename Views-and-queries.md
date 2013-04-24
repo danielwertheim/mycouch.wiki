@@ -1,6 +1,6 @@
 In CouchDb, you query views. You don't run ad-hoc queries, hence in the driver, you query your database using the `Client.Views` API.
 
-Lets start with creating a model:
+Lets start with creating a model (you could work with plain JSON):
 
 ```csharp
 public class Artist
@@ -26,9 +26,9 @@ Now let's define a simple view, that per artist returns it's albums:
 
 ```js
 {
-    "_id": "_design/artists\",
+    "_id": "_design/artists",
     "language": "javascript",
-    "views": {" +
+    "views": {
         "albums": {
             "map": "function(doc) {  if(!doc.$doctype === 'artist') return;  emit(doc.name, doc.albums);}" 
         }
