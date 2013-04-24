@@ -157,12 +157,28 @@ Why are there two ways? Well the simplified `Query<>()` method will use the firs
 ### Design document and view
 No matter what construct you use, a specific `_design` document and `viewname` needs to be specified.
 
-### Query using non typed RunQuery API
+### Query for string using RunQuery
+In this sample I'm running a query where I define the result as `string`. This means that the artist's albums will be represented as one JSON document, representing an array of albums.
+
+```csharp
+var query = client.Views.CreateQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
+var result = client.Views.RunQuery<string>(query);
+```
+
+### Query for string[] using RunQuery
 In this sample I'm running a query where I define the result as `string[]`. This means that the artist's albums will be represented as an array of JSON documents.
 
 ```csharp
 var query = client.Views.CreateQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
 var result = client.Views.RunQuery<string[]>(query);
+```
+
+### Query for Album[] using RunQuery
+In this sample I'm running a query where I define the result as `Album[]`. This means that the artist's albums will be represented as an array of `Album` entities.
+
+```csharp
+var query = client.Views.CreateQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
+var result = client.Views.RunQuery<Album[]>(query);
 ```
 
 ## Samples
