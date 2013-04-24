@@ -20,3 +20,6 @@ client.Documents.Post(json);
 //or
 client.Documents.Post(myEntity);
 ```
+
+## Sample
+Have a look in [The simple console sample](https://github.com/danielwertheim/mycouch/blob/develop/src/Samples/MyCouch.ConsoleSamples/Program.cs) to get a quick overview of how it's used to work with documents, entities and views.
