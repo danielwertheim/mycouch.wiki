@@ -229,6 +229,9 @@ var result = client.Views.Query<Album[]>("artists", "albums", cfg => cfg.Limit(5
 ## System views
 Text
 
+## Bulk operations
+Text
+
 ## Caching
 Text
 
