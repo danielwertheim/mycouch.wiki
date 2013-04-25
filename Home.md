@@ -2,7 +2,7 @@
 * [Release notes](wiki/release-notes)
 * [Roadmap](wiki/roadmap)
 
-## Contents
+## Documentation
 * [Install using NuGet](wiki/documentation#install-using-nuget)
 * [Get connected](wiki/documentation#get-connected)
 * [Asynchronous vs Synchronous](wiki/documentation#asynchronous-vs-synchronous)
@@ -11,5 +11,9 @@
 * [The result is a response](wiki/documentation#the-result-is-a-response)
 * [Views & Queries](wiki/documentation#views-and-queries)
 * [System views](wiki/documentation#system-views)
+* [Bulk operations](wiki/documentation#bulk-operations)
 * [Caching](wiki/documentation#caching)
 * [Samples](wiki/documentation#samples)
+
+## How-to's
+Coming soon.
