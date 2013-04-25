@@ -5,7 +5,7 @@
 - Automatically injection of `$doctype` in document when saving entities.
 
 ## v0.2.0 - Also quite soon
-- Document batch operations.
+- Batch operations (http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API)
 - Security
 - More options for querying views
 
