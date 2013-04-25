@@ -168,11 +168,22 @@ This is done on the `IViewQuery` it self, using the `Configure` method. You coul
 
 ```csharp
 query.Configure(cfg => cfg
+    .Stale(bool value)
+    .IncludeDocs(bool value)
+    .Descending(bool value)
+    .Key(string value)
+    .Keys(params string[] value)
     .StartKey(string value)
+    .StartKeyDocId(string value)
     .EndKey(string value)
-    .Limit(int value)
+    .EndKeyDocId(string value)
+    .InclusiveEnd(bool value)
     .Skip(int value)
-    .Reduce(bool value));
+    .Limit(int value)
+    .Reduce(bool value)
+    .UpdateSeq(bool value)
+    .Group(bool value)
+    .GroupLevel(int value));
 ```
 
 ### ViewQueryResponse<>
