@@ -60,7 +60,7 @@ The `_rev` property could be named:
 
 Please not that order is important. Hence `_rev` has more precedence than `Rev`.
 
-This is something you can override, by injecting a custom implementation of `IEntityMember` and assign them to the `Client.EntityAccessor : IEntityAccessor`.
+This is something you can override, by injecting a custom implementation of `IEntityMember` and assign them to the `Client.EntityReflector`.
 
 #### $doctype
 When storing an entity, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
