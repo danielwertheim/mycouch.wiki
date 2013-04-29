@@ -1,3 +1,5 @@
+Not, this page only contains How-to's for API documentation see ["Documentation"](documentation).
+
 ## Prerequisites
 Basically you need two things:
 
