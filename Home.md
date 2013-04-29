@@ -16,6 +16,7 @@
 * [Samples](wiki/documentation#samples)
 
 ## How-to's
+* [prerequisites](wiki/how-to#prerequisites)
 * [Insert data](wiki/how-to#insert-data)
 * [Update data](wiki/how-to#update-data)
 * [Delete data](wiki/how-to#delete-data)
