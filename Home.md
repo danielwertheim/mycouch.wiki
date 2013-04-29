@@ -16,4 +16,7 @@
 * [Samples](wiki/documentation#samples)
 
 ## How-to's
-Coming soon.
+* [Insert data](wiki/how-to#insert-data)
+* [Update data](wiki/how-to#update-data)
+* [Delete data](wiki/how-to#delete-data)
+* [Query data](wiki/how-to#query-data)
