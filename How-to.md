@@ -1,8 +1,8 @@
 ## Prerequisites
 Basically you need two things:
 
-* Access to running CouchDb server
-* An app that can run .Net code so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch)
+* Access to a running CouchDb server.
+* An app that can run .Net code so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
 
 ### Resources
 * [The CouchDb docs](http://wiki.apache.org/couchdb/)
@@ -10,7 +10,7 @@ Basically you need two things:
 * [CouchDb - The definite guide](http://guide.couchdb.org/draft/index.html)
 
 ### Install CouchDb
-It really is a breeze. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download).
+It really is a breeze. Took like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download). **Note though**, that the basic install comes with an "Everyone is an Admin" mode.
 
 ### Create an app
 Text
