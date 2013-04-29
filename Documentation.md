@@ -1,7 +1,7 @@
 ## Install using NuGet
 MyCouch is distributed via [NuGet](https://nuget.org/packages/MyCouch). Just type:
 
-install-package mycouch
+    install-package mycouch
 
 ## Get connected
 After installing the NuGet, just create an instance of `MyCouch.Client` and pass it the URL of your database.
