@@ -1,5 +1,7 @@
 ## Install using NuGet
-When done with `v0.1.0` the driver will be distributed using NuGet.
+MyCouch is distributed via [NuGet](https://nuget.org/packages/MyCouch). Just type:
+
+install-package mycouch
 
 ## Get connected
 After installing the NuGet, just create an instance of `MyCouch.Client` and pass it the URL of your database.
