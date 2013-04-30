@@ -13,7 +13,7 @@ Basically you need two things:
 * [NetTuts - Getting Started with CouchDB](http://net.tutsplus.com/tutorials/getting-started-with-couchdb/)
 
 ### Install CouchDb
-It really is a breeze. Took like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download). **Note though**, that the basic install comes with an "Everyone is an Admin" mode.
+It really is a breeze. Took like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download). **Note though**, that the basic install comes with an ["Everyone is an Admin"](http://guide.couchdb.org/draft/security.html) mode.
 
 ### Create an app
 Text
