@@ -23,6 +23,11 @@ client.Documents.Post(json);
 client.Documents.Post(myEntity);
 ```
 
+## Authorization
+From `v0.2.0` you can just pass username and password via the URL passed to the client. The format should be: `http://username:password@serverurl:port/database`
+
+The `username` and `password` will be extracted and decoded using `Uri.UnescapeDataString` and then turned to a `base64 encoded` string which is passed via the `HTTP-Header Authorization`.
+
 ## Asynchronous vs Synchronous 
 Underneath, the new `async HttpClient` found in .Net v4.5 is used and almost every operation in the driver exists in two forms; one synchronous and one asynchronous:
 
