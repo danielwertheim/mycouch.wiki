@@ -6,10 +6,10 @@
 
 ## v0.2.0 - Also quite soon
 - Batch operations (http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API)
-- Security
-- More options for querying views
+- Security: Builtin support by the `BasicHttpClientConnection` to handle `username:pwd` for use with basic authentication.
 
 ## v0.3.0 - A bit more far away
+- Register multiple databases in one client, for multi querying cababilities
 - Caching
 - CouchDb changes API
 - Attachments
