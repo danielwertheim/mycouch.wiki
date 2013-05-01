@@ -7,3 +7,6 @@ First release which has support for `Post, Put, Delete, Get and queries of views
 ## v0.2.0 - 2013-05-01
 - You can now inject custom `IConnection` implementations. E.g if you wan't to have some custom headers etc or wrap the connection for logging, diagnostics....what ever.
 - The `BasicHttpClientConnection` now supports `username:pwd` for use with basic authentication via the URL, e.g. `http://username:password@localhost:5984/testdb`
+
+## v0.2.1 - 2013-05-01
+- Fix/removed unnecessary use of async/await.
