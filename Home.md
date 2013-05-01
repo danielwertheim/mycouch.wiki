@@ -6,7 +6,7 @@
 ## Documentation
 * [Install using NuGet](wiki/documentation#install-using-nuget)
 * [Get connected](wiki/documentation#get-connected)
-* [Authentication](wiki/documentation#authentication)
+* [Authorization](wiki/documentation#authorization)
 * [Asynchronous vs Synchronous](wiki/documentation#asynchronous-vs-synchronous)
 * [Documents vs Entities](wiki/documentation#documents-vs-entities)
 * [Serialization](wiki/documentation#serialization)
