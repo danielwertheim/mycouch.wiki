@@ -2,6 +2,7 @@
 * [Release notes](wiki/release-notes)
 * [Roadmap](wiki/roadmap)
 * [How-to contribute](wiki/how-to-contribute)
+* [CouchDb resources](wiki/couchdb-resources)
 
 ## Documentation
 * [Install using NuGet](wiki/documentation#install-using-nuget)
