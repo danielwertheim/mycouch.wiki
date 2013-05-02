@@ -209,7 +209,14 @@ In this sample I'm running a query where I define the result as `string`. This m
 
 ```csharp
 var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-var result = client.Views.RunQuery<string>(query);
+JsonViewQueryResponse result = client.Views.RunQuery(query);
+```
+
+or by specifying the return type as `string`:
+
+```csharp
+var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
+ViewQueryResponse<string> result = client.Views.RunQuery<string>(query);
 ```
 
 ### Query for JSON-string[] using RunQuery
@@ -217,7 +224,7 @@ In this sample I'm running a query where I define the result as `string[]`. This
 
 ```csharp
 var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-var result = client.Views.RunQuery<string[]>(query);
+ViewQueryResponse<string[]> result = client.Views.RunQuery<string[]>(query);
 ```
 
 ### Query for Album[] using RunQuery
@@ -225,7 +232,7 @@ In this sample I'm running a query where I define the result as `Album[]`. This 
 
 ```csharp
 var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-var result = client.Views.RunQuery<Album[]>(query);
+ViewQueryResponse<Album[]> result = client.Views.RunQuery<Album[]>(query);
 ```
 
 ### Query for Album[] using Query
