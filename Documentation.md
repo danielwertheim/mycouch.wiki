@@ -196,9 +196,11 @@ query.Configure(cfg => cfg
 ### ViewQueryResponse<>
 All queries will return a `ViewQueryResponse<>`. It could take any form of the following:
 
-- `ViewQueryResponse<string>`
-- `ViewQueryResponse<string[]>`
-- `ViewQueryResponse<Album[]>`
+- `JsonViewQueryResponse` - Each `row` in `response.Rows` will be represented as a JSON-string.
+- `ViewQueryResponse<string>` - Each `row` in `response.Rows` will be represented as a JSON-string.
+- `ViewQueryResponse<string[]>` - Each `row` in `response.Rows` will be represented as a JSON-string array.
+- `ViewQueryResponse<Album>` - Each `row` in `response.Rows` will be represented as an entity.
+- `ViewQueryResponse<Album[]>` - Each `row` in `response.Rows` will be represented as an entity array.
 
 The response also contains information about: `TotalRowCount, Offset, RowCount`; which could be used for paging etc.
 
