@@ -243,7 +243,12 @@ var result = client.Views.Query<Album[]>("artists", "albums", cfg => cfg.Limit(5
 ```
 
 ## System views
-Text
+If you want to consume one of the builtin CouchDb system views, use the `SystemViewQuery`. Here's a sample of consuming the view `all_docs`:
+
+```csharp
+var query = new SystemViewQuery("_all_docs");
+var response = Client.Views.RunQuery<dynamic>(query);
+```
 
 ## Bulk operations
 Text
