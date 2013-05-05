@@ -31,7 +31,7 @@ client.Entities.Post(myEntity);
 client.Documents.Post(myEntity);
 ```
 
-Each `Client` instance uses one `HttpClient` instacne ([MSDN](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)), which gets disposed when the client instance gets disposed.
+Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)), which gets disposed when the client instance gets disposed.
 
 ## Authorization
 From `v0.2.0` you can just pass username and password via the URL passed to the client. The format should be: `http://username:password@serverurl:port/database`
