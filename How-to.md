@@ -31,16 +31,22 @@ public class Album
 }
 ```
 
-I have chosen to name the required `Id-` and `Revision-` properties: `ArtistId` and `ArtistRev`. In CouchDb they are called `_id` and `_rev`. By default `MyCouch` will accept: `_id, ArtistId, DocumentId, EntityId, Id` and ditto for `_rev`.  If you don't like it, you can change the convention.
+I have chosen to name the required `Id-` and `Revision-` properties: `ArtistId` and `ArtistRev`. In CouchDb they are called `_id` and `_rev`. By default `MyCouch` will accept: `_id, ArtistId, DocumentId, EntityId, Id` and ditto for `_rev`.  If you don't like it, you can change the convention. Read more about `_id` and `_rev` [in the documentation](documentation#documents-vs-entities).
 
 ## Insert data
-Text
+Inserting is done via a `Post`. You can also achieve an insert using `PUT` which will insert the doc if it doesn't exist.
+
+SAMPLE
 
 ## Update data
-Text
+Updating is done using a `Put`.
+
+SAMPLE
 
 ## Delete data
-Text
+Deleting documents is achieved using `Delete`.
+
+SAMPLE
 
 ## Query data
 Text
