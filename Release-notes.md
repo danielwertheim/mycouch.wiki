@@ -1,6 +1,8 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+Breaking API changes may though be introduced until `v1.0.0`, without bumping major.
+
 ## v0.3.0 - 2013-05-05
 - Support for batch operations (http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API) by using `BulkCommand` via `Client.Documents.Bulk(cmd):BulkResponse`.
 - Separated `Documents` and `Entities` by creating `Client.Entities`.
