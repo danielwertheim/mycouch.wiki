@@ -13,15 +13,25 @@ using (var client = new Client("http://127.0.0.1:5984/test"))
 }
 ```
 
-The `Client` is designed to mimic CouchDb terminology as much as "possible", hence it uses names as `Post & Put` instead of `Insert & Update`.
+The `Client` is designed to mimic CouchDb terminology as much as "possible", hence it uses names as `Post & Put` instead of `Insert & Update`. It also returns responses and not JSON and/or entities directly. You thereby get a chance to get status, errors, reasons and other metadata as the request URI, _id, _rev etc.
 
-The `Client` is "divided" in contexts of: `Databases, Documents & Views`; where each "grouping" contains operations related to them. So, lets say we would like to insert a new document, then you would use any of the `POSTs` found under the `Documents` API.
+The `Client` is "divided" in contexts of: `Databases, Documents, Entities & Views`; where each "grouping" contains operations related to them. So, lets say we would like to insert a new document, then you would use any of the `POSTs` found under the `Documents` API.
 
 ```csharp
 client.Documents.Post(json);
 //or
+client.Documents.Post(json);
+```
+
+If you instead want to work with `entities`, you would instead use the `Entities API`:
+
+```csharp
+client.Entities.Post(myEntity);
+//or
 client.Documents.Post(myEntity);
 ```
+
+Each `Client` instance uses one `HttpClient` instacne ([MSDN](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)), which gets disposed when the client instance gets disposed.
 
 ## Authorization
 From `v0.2.0` you can just pass username and password via the URL passed to the client. The format should be: `http://username:password@serverurl:port/database`
