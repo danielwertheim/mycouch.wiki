@@ -17,11 +17,8 @@ The sample model we will use is about music. This might change, but for now it's
 
 ```csharp
 public class Artist
-{
-    
+{    
     public string ArtistId { get; set; }
-
-    //Could be _rev, ArtistRev, DocumentRev, EntityRev, Rev (you can change this convention)
     public string ArtistRev { get; set; }
     public string Name { get; set; }
     public Album[] Albums { get; set; }
