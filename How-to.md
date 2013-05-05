@@ -10,7 +10,31 @@ Basically you need two things:
 It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. **Note though**, that the basic install comes with an ["Everyone is an Admin"](http://guide.couchdb.org/draft/security.html) mode.
 
 ### Create an app
-Text
+Well, this is up to you. MVC App, Console....
+
+## The model
+The sample model we will use is about music. This might change, but for now it's music related.
+
+```csharp
+public class Artist
+{
+    
+    public string ArtistId { get; set; }
+
+    //Could be _rev, ArtistRev, DocumentRev, EntityRev, Rev (you can change this convention)
+    public string ArtistRev { get; set; }
+    public string Name { get; set; }
+    public Album[] Albums { get; set; }
+}
+
+public class Album
+{
+    public string Name { get; set; }
+    public int TotalMinutes { get; set; }
+}
+```
+
+I have chosen to name the required `Id-` and `Revision-` properties: `ArtistId` and `ArtistRev`. In CouchDb they are called `_id` and `_rev`. By default `MyCouch` will accept: `_id, ArtistId, DocumentId, EntityId, Id` and ditto for `_rev`.  If you don't like it, you can change the convention.
 
 ## Insert data
 Text
