@@ -251,7 +251,18 @@ var response = Client.Views.RunQuery<dynamic>(query);
 ```
 
 ## Bulk operations
-Text
+As of `v0.3.0` MyCouch supports simple bulk operations. Initially it works by using JSON representations of your documents. You use it like this:
+
+```csharp
+var cmd = new BulkCommand()
+    .Delete("someId", "someRev")
+    .Delete("someId", "someRev")
+    .Include(newJsonDoc1)
+    .Include(newJsonDoc2)
+    .Include(existingJsonDoc);
+
+BulkResponse r = client.Documents.Bulk(cmd);
+```
 
 ## Caching
 Text
