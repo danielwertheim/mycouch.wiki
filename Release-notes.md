@@ -2,7 +2,7 @@ Semantic versioning is used. See http://semver.org for more info. Basically this
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
 ## v0.3.0 - 2013-05-05
-- Support for batch operations (http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API) by using `BulkCommand` via `Client.Documents.Bulk`.
+- Support for batch operations (http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API) by using `BulkCommand` via `Client.Documents.Bulk(cmd):BulkResponse`.
 - Separated `Documents` and `Entities` by creating `Client.Entities`.
 - Simplified queries of views for JSON by not having to specify `<string>`. If you want view result as JSON, you can now do `Client.Views.RunQuery(query)` instead of `Client.Views.RunQuery<string>(query)`
 
