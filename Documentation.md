@@ -289,7 +289,7 @@ CopyDocumentResponse response = client.Documents.Copy(srcId, srcRev, newId);
 ```
 
 ### Replace
-Replace is actually just a `COPY` with the difference that the target document allready exists and you then have to specify a `_rev` for the target as well.
+Replace is actually just a `COPY` with the difference that the target document already exists and you then have to specify a `_rev` for the target as well.
 
 ```csharp
 ReplaceDocumentResponse response = client.Documents.Replace(srcId, trgId, trgRev);
