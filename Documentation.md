@@ -275,7 +275,7 @@ BulkResponse r = client.Documents.Bulk(cmd);
 ```
 
 ## Copy & Replace
-From v0.4.0 you can use `Client.Documents.Copy` and `Client.Documents.Replace` to issue HTTP `COPY` requests supported by CouchDb.
+From v0.4.0 you can use `Client.Documents.Copy` and `Client.Documents.Replace` to issue HTTP `COPY` requests [supported by CouchDb.](http://wiki.apache.org/couchdb/HTTP_Document_API#COPY)
 
 ### Copy
 ```csharp
