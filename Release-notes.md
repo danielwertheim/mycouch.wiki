@@ -4,11 +4,9 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduced until `v1.0.0`, without bumping major.
 
 ## v0.4.0 - 2013-05-07
-- `Client.Documents.Copy:CopyDocumentResponse` which allows you to copy a document, by `_id` and/or `_rev`. [CouchDb docs](http://wiki.apache.org/couchdb/HTTP_Document_API#COPY)
-- `Client.Documents.Replace:ReplaceDocumentResponse` which allows you to make a copy of a document and overwrite another document with that copy. [CouchDb docs](http://wiki.apache.org/couchdb/HTTP_Document_API#COPY)
+- `Client.Documents.Copy:CopyDocumentResponse` which allows you to copy a document, by `_id` and/or `_rev`. [Documentation](documentation#copy--replace)
+- `Client.Documents.Replace:ReplaceDocumentResponse` which allows you to make a copy of a document and overwrite another document with that copy. [Documentation](documentation#copy--replace)
 - Some cleanups
-
-[Documentation](documentation#copy--replace) for `Copy` and `Replace`.
 
 ## v0.3.0 - 2013-05-05
 - Support for batch/bulk operations (http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API) by using `BulkCommand` via `Client.Documents.Bulk(cmd):BulkResponse`.
