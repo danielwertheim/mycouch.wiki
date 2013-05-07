@@ -15,6 +15,7 @@
 * [Views & Queries](wiki/documentation#views-and-queries)
 * [System views](wiki/documentation#system-views)
 * [Bulk operations](wiki/documentation#bulk-operations)
+* [Copy & Replace](wiki/documentation#copy--replace)
 * [Caching](wiki/documentation#caching)
 * [Samples](wiki/documentation#samples)
 
