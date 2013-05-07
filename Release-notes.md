@@ -1,7 +1,7 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
-Breaking API changes may though be introduced until `v1.0.0`, without bumping major.
+Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduced until `v1.0.0`, without bumping major.
 
 ## v0.4.0 - 2013-05-??
 Note. This is a coming release.
