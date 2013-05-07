@@ -249,11 +249,11 @@ ViewQueryResponse<Album[]> result = client.Views.RunQuery<Album[]>(query);
 In this sample I'm running a query where I define the result as `Album[]`. This means that the artist's albums will be represented as an array of `Album` entities.
 
 ```csharp
-var result = client.Views.Query<Album[]>("artists", "albums", cfg => cfg.Limit(5).Reduce(false));
+ViewQueryResponse<Album[]> result = client.Views.Query<Album[]>("artists", "albums", cfg => cfg.Limit(5).Reduce(false));
 ```
 
 ## System views
-If you want to consume one of the builtin CouchDb system views, use the `SystemViewQuery`. Here's a sample of consuming the view `all_docs`:
+If you want to consume one of the built-in CouchDb system views, use the `SystemViewQuery`. Here's a sample of consuming the view `all_docs`:
 
 ```csharp
 var query = new SystemViewQuery("_all_docs");
@@ -272,6 +272,33 @@ var cmd = new BulkCommand()
     .Include(existingJsonDoc);
 
 BulkResponse r = client.Documents.Bulk(cmd);
+```
+
+## Copy & Replace
+From v0.4.0 you can use `Client.Documents.Copy` and `Client.Documents.Replace` to issue HTTP `COPY` requests supported by CouchDb.
+
+### Copy
+```csharp
+CopyDocumentResponse response = client.Documents.Copy(srcId, newId);
+```
+
+you can also copy a specific revision:
+
+```csharp
+CopyDocumentResponse response = client.Documents.Copy(srcId, srcRev, newId);
+```
+
+### Replace
+Replace is actually just a `COPY` with the difference that the target document allready exists and you then have to specify a `_rev` for the target as well.
+
+```csharp
+ReplaceDocumentResponse response = client.Documents.Replace(srcId, trgId, trgRev);
+```
+
+you can also copy a specific revision:
+
+```csharp
+ReplaceDocumentResponse response = client.Documents.Replace(srcId, srcRev, trgId, trgRev);
 ```
 
 ## Caching
