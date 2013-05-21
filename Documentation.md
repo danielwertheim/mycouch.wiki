@@ -1,5 +1,5 @@
 ## Install using NuGet
-MyCouch is distributed via [NuGet](https://nuget.org/packages/MyCouch). Just type:
+[MyCouch is distributed via NuGet](https://nuget.org/packages/MyCouch). Just type:
 
     install-package mycouch
 
