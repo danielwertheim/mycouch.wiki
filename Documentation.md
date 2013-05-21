@@ -279,13 +279,13 @@ From v0.4.0 you can use `Client.Documents.Copy` and `Client.Documents.Replace` t
 
 ### Copy
 ```csharp
-CopyDocumentResponse response = client.Documents.Copy(srcId, newId);
+DocumentHeaderResponse response = client.Documents.Copy(srcId, newId);
 ```
 
 you can also copy a specific revision:
 
 ```csharp
-CopyDocumentResponse response = client.Documents.Copy(srcId, srcRev, newId);
+DocumentHeaderResponse response = client.Documents.Copy(srcId, srcRev, newId);
 ```
 
 ### Replace
