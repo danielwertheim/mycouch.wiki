@@ -3,10 +3,11 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 
 Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduced until `v1.0.0`, without bumping major.
 
-## v0.5.0 - 2013-05-22
+## v0.5.0 & 0.6.0 - 2013-05-22
 - [Changed]: `CopyDocumentResponse` and `ReplaceDocumentResponse` is replaced by `DocumentHeaderResponse` which represents a document without any body content.
 - [Changed: `Client.Post` and `Client.Put` and `Client.Delete` now returns the new `DocumentHeaderResponse` since these operations has no body.
 - [New]: `Client.Documents.Exists(id, [rev]):DocumentHeaderResponse` - uses the possibility of a simple `HEAD` request, which doesn't return the actual document from CouchDb, just `_id` and `_rev`.
+- [New]: The `debug` compiled `ToString` result of a response is now available even in `release` but then via `response.GenerateToStringDebugVersion()`
 
 ## v0.4.0 - 2013-05-07
 - [New]: `Client.Documents.Copy:CopyDocumentResponse` which allows you to copy a document, by `_id` and/or `_rev`. [Documentation](documentation#copy--replace)
