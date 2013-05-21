@@ -3,6 +3,11 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 
 Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduced until `v1.0.0`, without bumping major.
 
+## Install using NuGet
+[MyCouch is distributed via NuGet](https://nuget.org/packages/MyCouch). Just type:
+
+    install-package mycouch
+
 ## v0.5.0 & 0.6.0 - 2013-05-22
 - [Changed]: `CopyDocumentResponse` and `ReplaceDocumentResponse` is replaced by `DocumentHeaderResponse` which represents a document without any body content.
 - [Changed: `Client.Post` and `Client.Put` and `Client.Delete` now returns the new `DocumentHeaderResponse` since these operations has no body.
