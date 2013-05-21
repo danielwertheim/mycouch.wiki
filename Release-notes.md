@@ -10,21 +10,21 @@ This is an **upcoming release**.
 - [New]: `Client.Documents.Exists(id, [rev]):DocumentHeaderResponse` - uses the possibility of a simple `HEAD` request, which doesn't return the actual document from CouchDb, just `_id` and `_rev`.
 
 ## v0.4.0 - 2013-05-07
-- `Client.Documents.Copy:CopyDocumentResponse` which allows you to copy a document, by `_id` and/or `_rev`. [Documentation](documentation#copy--replace)
-- `Client.Documents.Replace:ReplaceDocumentResponse` which allows you to make a copy of a document and overwrite another document with that copy. [Documentation](documentation#copy--replace)
-- Some cleanups
+- [New]: `Client.Documents.Copy:CopyDocumentResponse` which allows you to copy a document, by `_id` and/or `_rev`. [Documentation](documentation#copy--replace)
+- [New]: `Client.Documents.Replace:ReplaceDocumentResponse` which allows you to make a copy of a document and overwrite another document with that copy. [Documentation](documentation#copy--replace)
+- [Misc]: Some cleanups
 
 ## v0.3.0 - 2013-05-05
-- Support for batch/bulk operations (http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API) by using `BulkCommand` via `Client.Documents.Bulk(cmd):BulkResponse`.
-- Separated `Documents` and `Entities` by creating `Client.Entities`.
-- Simplified queries of views for JSON by not having to specify `<string>`. If you want view result as JSON, you can now do `Client.Views.RunQuery(query)` instead of `Client.Views.RunQuery<string>(query)`
+- [New]: Support for batch/bulk operations (http://wiki.apache.org/couchdb/HTTP_Bulk_Document_API) by using `BulkCommand` via `Client.Documents.Bulk(cmd):BulkResponse`.
+- [Changed]: Separated `Documents` and `Entities` by creating `Client.Entities`.
+- [New]: Simplified queries of views for JSON by not having to specify `<string>`. If you want view result as JSON, you can now do `Client.Views.RunQuery(query)` instead of `Client.Views.RunQuery<string>(query)`
 
 ## v0.2.1 - 2013-05-01
-- Fix/removed unnecessary use of async/await.
+- [Fix]: Removed unnecessary use of async/await.
 
 ## v0.2.0 - 2013-05-01
-- You can now inject custom `IConnection` implementations. E.g if you wan't to have some custom headers etc or wrap the connection for logging, diagnostics....what ever.
-- The `BasicHttpClientConnection` now supports `username:pwd` for use with basic authentication via the URL, e.g. `http://username:password@localhost:5984/testdb`
+- [New]: You can now inject custom `IConnection` implementations. E.g if you wan't to have some custom headers etc or wrap the connection for logging, diagnostics....what ever.
+- [New]: The `BasicHttpClientConnection` now supports `username:pwd` for use with basic authentication via the URL, e.g. `http://username:password@localhost:5984/testdb`
 
 ## v0.1.0 - 2013-04-27
 First release which has support for `Post, Put, Delete, Get and queries of views`. Please note it's an early release.
