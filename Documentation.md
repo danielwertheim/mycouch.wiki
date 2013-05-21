@@ -123,6 +123,8 @@ If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `To
 }
 ```
 
+**Note** From `v0.6.0` you can also call `response.GenerateToStringDebugVersion()` to get this dump.
+
 So, _with every invoke of a command you get a response_ having information about the request (URI etc); if it was `successful` or not; any `error` and `reason`; and if a document should be returned, it's located in the `Content` or in case of an entity, in the `Entity`.
 
 ## Views and queries
