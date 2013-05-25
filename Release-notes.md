@@ -8,6 +8,9 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
+## v0.5.0 & 0.6.1 - 2013-05-25
+- [Fixed]: Document conflicts (409 responses) did not return the `Id` in the response. The `_rev` is still not populated since the CouchDb response with the conflict does not provide the current `_rev`.
+
 ## v0.5.0 & 0.6.0 - 2013-05-22
 - [Changed]: `CopyDocumentResponse` and `ReplaceDocumentResponse` is replaced by `DocumentHeaderResponse` which represents a document without any body content.
 - [Changed: `Client.Post` and `Client.Put` and `Client.Delete` now returns the new `DocumentHeaderResponse` since these operations has no body.
