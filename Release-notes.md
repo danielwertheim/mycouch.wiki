@@ -8,6 +8,9 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
+## 0.7.0 - 2013-06-02
+- [New]: Simple support (`PUT, GET, DELETE`) for attachments via `Client.Attachments`.
+
 ## 0.6.1 - 2013-05-25
 - [Fixed]: Document conflicts (409 responses) did not return the `Id` in the response. The `_rev` is still not populated since the CouchDb response with the conflict does not provide the current `_rev`.
 
