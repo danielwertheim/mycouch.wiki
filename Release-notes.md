@@ -11,6 +11,7 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 ## 0.7.0 - 2013-06-02
 - [New]: Simple support (`PUT, GET, DELETE`) for attachments via `Client.Attachments`.
 - [Changed]: `Client.Databases` is now `Client.Database` and it operates on the database you specified in the path for the client and does not allow you to pass another database name anymore. For that you now need to create a specific client instance.
+- [Changed]: `JsonDocumentResponse` is now `DocumentResponse`.
 
 ## 0.6.1 - 2013-05-25
 - [Fixed]: Document conflicts (409 responses) did not return the `Id` in the response. The `_rev` is still not populated since the CouchDb response with the conflict does not provide the current `_rev`.
