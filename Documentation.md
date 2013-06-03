@@ -282,6 +282,69 @@ var cmd = new BulkCommand()
 BulkResponse r = client.Documents.Bulk(cmd);
 ```
 
+## Attachments ##
+From `v0.7.0` there's simple support for explicitly working with attachments. This is exposed via `client.Attachments`. There's support for: `PUT`, `GET` and `DELETE`.
+
+### PUT Attachment ###
+If you don't provide a document revision (`_rev`), CouchDb will create the document for you. If you provide a specific `_rev` you will get an error if there's no document matching the sent `_id` and `_rev`.
+
+```csharp
+	var putCmd = new PutAttachmentCommand(
+		"myDocId",
+	    "myAttachmentName",
+	    HttpContentTypes.Text,
+	    bytes);
+	
+	client.Attachments.Put(putCmd);
+```
+
+```csharp
+	var putCmd = new PutAttachmentCommand(
+	    "myDocId",
+		"a-valid-docRev",
+	    "myAttachmentName",
+	    HttpContentTypes.Text,
+	    bytes);
+	
+	client.Attachments.Put(putCmd);
+```
+
+### GET Attachment ###
+You get the attachment using the document `_id` and `attachmentName` and optionally the document `_rev`.
+
+```csharp
+AttachmentResponse response = client.Attachments.Get('docId', 'myAttachmentName');
+```
+
+or for a specific document revision:
+
+```csharp
+AttachmentResponse response = client.Attachments.Get("myDocId", "a-valid-docRev", "myAttachmentName");
+```
+
+or using the `GetAttachmentCommand`:
+
+```csharp
+GetAttachmentCommand cmd = new GetAttachmentCommand("myDocId", ["a-valid-docRev"], "myAttachmentName");
+AttachmentResponse response = client.Attachments.Get(cmd);
+```
+
+You access the bytes for the attachment via `response.Content`.
+
+### Delete Attachment ###
+You delete an attachment by specifying the document `_id`, `_rev` and the `attachmentName`:
+
+```csharp
+DocumentHeaderResponse response = client.Attachments.Delete("myDocId", "myDocRev", "myAttachmentName");
+```
+
+or using the `DeleteAttachmentCommand`:
+
+```csharp
+DeleteAttachmentCommand cmd = new DeleteAttachmentCommand("myDocId", "myDocRev", "myAttachmentName");
+DocumentHeaderResponse response = client.Attachments.Delete(cmd);
+```
+
 ## Copy & Replace
 From v0.4.0 you can use `Client.Documents.Copy` and `Client.Documents.Replace` to issue HTTP `COPY` requests [supported by CouchDb.](http://wiki.apache.org/couchdb/HTTP_Document_API#COPY)
 
