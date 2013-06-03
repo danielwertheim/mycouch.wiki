@@ -5,6 +5,8 @@
 * [CouchDb resources](wiki/couchdb-resources)
 
 ## Documentation
+* [Prerequisites](wiki/documentation#prerequisites)
+* [Install CouchDb and Getting started with MyCouch](wiki/documentation#install-couchdb-and-getting-started-with-mycouch)
 * [Install using NuGet](wiki/documentation#install-using-nuget)
 * [Get connected](wiki/documentation#get-connected)
 * [Authorization](wiki/documentation#authorization)
@@ -21,8 +23,4 @@
 * [Samples](wiki/documentation#samples)
 
 ## How-to's
-* [Prerequisites](wiki/how-to#prerequisites)
-* [Insert data](wiki/how-to#insert-data)
-* [Update data](wiki/how-to#update-data)
-* [Delete data](wiki/how-to#delete-data)
-* [Query data](wiki/how-to#query-data)
+Nothing yet. Feel free to contribute with samples, links etc. on how to e.g model and design for specific scenarios etc.
