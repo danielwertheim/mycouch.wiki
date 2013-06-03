@@ -268,20 +268,6 @@ var query = new SystemViewQuery("_all_docs");
 var response = Client.Views.RunQuery<dynamic>(query);
 ```
 
-## Bulk operations
-As of `v0.3.0` MyCouch supports simple bulk operations. Initially it works by using JSON representations of your documents. You use it like this:
-
-```csharp
-var cmd = new BulkCommand()
-    .Delete("someId", "someRev")
-    .Delete("someId", "someRev")
-    .Include(newJsonDoc1)
-    .Include(newJsonDoc2)
-    .Include(existingJsonDoc);
-
-BulkResponse r = client.Documents.Bulk(cmd);
-```
-
 ## Attachments ##
 From `v0.7.0` there's simple support for explicitly working with attachments. This is exposed via `client.Attachments`. There's support for: `PUT`, `GET` and `DELETE`.
 
@@ -343,6 +329,20 @@ or using the `DeleteAttachmentCommand`:
 ```csharp
 DeleteAttachmentCommand cmd = new DeleteAttachmentCommand("myDocId", "myDocRev", "myAttachmentName");
 DocumentHeaderResponse response = client.Attachments.Delete(cmd);
+```
+
+## Bulk operations
+As of `v0.3.0` MyCouch supports simple bulk operations. Initially it works by using JSON representations of your documents. You use it like this:
+
+```csharp
+var cmd = new BulkCommand()
+    .Delete("someId", "someRev")
+    .Delete("someId", "someRev")
+    .Include(newJsonDoc1)
+    .Include(newJsonDoc2)
+    .Include(existingJsonDoc);
+
+BulkResponse r = client.Documents.Bulk(cmd);
 ```
 
 ## Copy & Replace
