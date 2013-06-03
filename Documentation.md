@@ -383,6 +383,9 @@ you can also copy a specific revision:
 ReplaceDocumentResponse response = client.Documents.Replace(srcId, srcRev, trgId, trgRev);
 ```
 
+## Execute
+Since `v0.8.0` almost every operation that is represented in the different sub API contexts: `client.Documents`, `client.Attachments` and `client.Entities`; now also have simple `command classes`, e.g `DeleteDocumentCommand`. These commands can be used via extension methods to `IClient`, e.g. `client.Execute(cmd)`.
+
 ## Caching
 Text
 
