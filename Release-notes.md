@@ -8,6 +8,17 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
+## 0.8.0 - 2013-06-03
+- [Changed]: All commands has been moved to namespace `MyCouch.Commands`
+- [Changed]: `ViewQuery` and `SystemViewQuery` has been moved one level up from `MyCouch.Querying` to `MyCouch`.
+- [New]: Introduced command classes for almost everything you can do with MyCouch. These can be used on `client.Documents`, `client.Attachments` and `client.Entities` as well as via `client.Execute(cmd)` and `client.ExecuteAsync(cmd)`. This is done as a step, making it easier to execute the same command against several db-instances.
+- [New]: `GetDocumentCommand` used via `client.Documents.Get(cmd)` or `client.Execute`
+- [New]: `DeleteDocumentCommand` used via `client.Documents.Delete(cmd)` or `client.Execute`
+- [New]: `PutDocumentCommand` used via `client.Documents.Put(cmd)` or `client.Execute`
+- [New]: `PostDocumentCommand` used via `client.Documents.Post(cmd)` or `client.Execute`
+- [New]: `DocumentExistsCommand` used via `client.Documents.Exists(cmd)` or `client.Execute`
+- [New]: `GetEntityCommand` used via `client.Entities.Get(cmd)` or `client.Execute`
+
 ## 0.7.0 - 2013-06-02
 - [New]: Simple support (`PUT, GET, DELETE`) for attachments via `Client.Attachments`.
 - [Changed]: `Client.Databases` is now `Client.Database` and it operates on the database you specified in the path for the client and does not allow you to pass another database name anymore. For that you now need to create a specific client instance.
