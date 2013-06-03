@@ -8,4 +8,5 @@ A collection of nice to have links for general resources about CouchDb.
 * [CouchDb - The definite guide (book)](http://guide.couchdb.org/draft/index.html)
 
 ## Blog articles etc
+* [Get up and running with CouchDb and C# using MyCouch on Windows](http://daniel.wertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
 * [NetTuts - Getting Started with CouchDB](http://net.tutsplus.com/tutorials/getting-started-with-couchdb/)
