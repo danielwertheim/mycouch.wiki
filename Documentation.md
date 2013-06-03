@@ -144,6 +144,9 @@ If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `To
 
 So, _with every invoke of a command you get a response_ having information about the request (URI etc); if it was `successful` or not; any `error` and `reason`; and if a document should be returned, it's located in the `Content` or in case of an entity, in the `Entity`.
 
+## Execute
+Since `v0.8.0` almost every operation that is represented in the different sub API contexts: `client.Documents`, `client.Attachments` and `client.Entities`; now also have simple `command classes`, e.g `DeleteDocumentCommand`. These commands can be used via extension methods to `IClient`, e.g. `client.Execute(cmd)`.
+
 ## Views and queries
 In CouchDb, you query views. You don't run ad-hoc queries, hence in the driver, you query your database using the `Client.Views` API.
 
@@ -382,9 +385,6 @@ you can also copy a specific revision:
 ```csharp
 ReplaceDocumentResponse response = client.Documents.Replace(srcId, srcRev, trgId, trgRev);
 ```
-
-## Execute
-Since `v0.8.0` almost every operation that is represented in the different sub API contexts: `client.Documents`, `client.Attachments` and `client.Entities`; now also have simple `command classes`, e.g `DeleteDocumentCommand`. These commands can be used via extension methods to `IClient`, e.g. `client.Execute(cmd)`.
 
 ## Caching
 Text
