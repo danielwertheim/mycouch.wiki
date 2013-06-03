@@ -14,6 +14,7 @@
 * [Documents vs Entities](wiki/documentation#documents-vs-entities)
 * [Serialization](wiki/documentation#serialization)
 * [The result is a response](wiki/documentation#the-result-is-a-response)
+* [Execute commands](wiki/documentation#execute)
 * [Views & Queries](wiki/documentation#views-and-queries)
 * [System views](wiki/documentation#system-views)
 * [Attachments](wiki/documentation#attachments)
