@@ -5,9 +5,7 @@ Basically you need two things:
 * An app that can run .Net code so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
 
 ## Install CouchDb and Getting started with MyCouch
-It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. **Note though**, that the basic install comes with an ["Everyone is an Admin"](http://guide.couchdb.org/draft/security.html) mode.
-
-There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDb and C# using MyCouch on Windows"](http://daniel.wertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
+It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDb and C# using MyCouch on Windows"](http://daniel.wertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
 
 ## Install using NuGet
 [MyCouch is distributed via NuGet](https://nuget.org/packages/MyCouch). Just type:
