@@ -29,7 +29,7 @@ The `Client` is "divided" in contexts of: `Databases, Documents, Entities & View
 ```csharp
 client.Documents.Post(json);
 //or
-client.Documents.Post(json);
+client.Documents.PostAsync(json);
 ```
 
 If you instead want to work with `entities`, you would instead use the `Entities API`:
@@ -37,7 +37,7 @@ If you instead want to work with `entities`, you would instead use the `Entities
 ```csharp
 client.Entities.Post(myEntity);
 //or
-client.Documents.Post(myEntity);
+client.Entities.PostAsync(myEntity);
 ```
 
 Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)), which gets disposed when the client instance gets disposed.
