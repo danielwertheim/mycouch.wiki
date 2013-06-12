@@ -8,6 +8,9 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
+## 0.8.1 - 2013-06-13
+- [Fix]: Any `await` is now used in conjunction with `ConfigureAwait(false)` so that no marshaling is being done back to e.g UI context.
+
 ## 0.8.0 - 2013-06-03
 - [Changed]: All commands has been moved to namespace `MyCouch.Commands`
 - [Changed]: `ViewQuery` and `SystemViewQuery` has been moved one level up from `MyCouch.Querying` to `MyCouch`.
