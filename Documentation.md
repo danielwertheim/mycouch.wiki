@@ -62,6 +62,9 @@ client.Documents.Post(json);
 client.Documents.PostAsync(json);
 ```
 
+## Custom HTTP-Requests
+If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.Send | SendAsync`. And then you can use e.g the `client.Serializer` and `client.EntityReflector` to work with data/content being passed with your custom requests or returned in the responses.
+
 ## Documents vs Entities
 The driver lets you work with pure JSON documents but it also lets you work with entities/POCOs. When using the native JSON API, you are responsible for ensuring the JSON contains required members, like: `_id, _rev` etc. When using the entity API, you get some help.
 
