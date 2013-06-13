@@ -11,6 +11,7 @@
 * [Get connected](wiki/documentation#get-connected)
 * [Authorization](wiki/documentation#authorization)
 * [Asynchronous vs Synchronous](wiki/documentation#asynchronous-vs-synchronous)
+* [OMG! X is not supported! What shall I do?](wiki/documentation#iconnection)
 * [Documents vs Entities](wiki/documentation#documents-vs-entities)
 * [Serialization](wiki/documentation#serialization)
 * [The result is a response](wiki/documentation#the-result-is-a-response)
