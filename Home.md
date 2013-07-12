@@ -1,7 +1,7 @@
 ## The Project
 * [Release notes](wiki/release-notes)
 * [Roadmap](wiki/roadmap)
-* [How-to contribute](wiki/how-to-contribute)
+* [How-to contribute](https://github.com/danielwertheim/mycouch/blob/master/CONTRIBUTING.md)
 * [CouchDb resources](wiki/couchdb-resources)
 
 ## Documentation
