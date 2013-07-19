@@ -6,7 +6,17 @@ Are you missing a feature or just want to help out? To maximize the chances of g
 
 **2)** Create a `feature` branch from the `develop` branch: `git checkout -b my-feature-branch develop`
 
-**3)** In the root there's a `setup-devenv.bat` file which will use Ruby or more precisely, `Rake` to download and install NuGets. **Note!** Since NuGet v2.0.0, you need to allow NuGet to do package restore. This is a one time setting per computer. You can _edit this in Visual Studio_ under the menu: `Tools --> Library package manager --> Package Manager settings --> Package restore --> Allow NuGet to download...`
+**3)** In the root there's a Powershell script: `setup-devenv.ps1`; which will download and install NuGets.
+
+Usage:
+
+    ps:> .\setup-devenv.ps1
+
+or
+
+    cmd:> powershell -executionpolicy unrestricted .\setup-devenv.ps1
+
+For the script to work, you need to have [the NuGet command line](http://nuget.codeplex.com/releases) `(NuGet.exe) registrered in the environment path`, or you need to tweak the script so it knows where it will find your NuGet.exe.
 
 **4)** Tests are written using `NUnit`.
 
