@@ -8,6 +8,9 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
+## 0.9.0 - 2013-08-16
+This is mainly a release for bringing MyCouch to .Net4.0 and Windows Store apps (WinRT/NetCore4.5). During this redesign some slight internal differences might have occurred. There's still just ONE NuGet. Read more under [Prerequisites](Documentation#prerequisites)
+
 ## 0.8.1 - 2013-06-13
 - [Fix]: Any `await` is now used in conjunction with `ConfigureAwait(false)` so that no marshaling is being done back to e.g UI context.
 
