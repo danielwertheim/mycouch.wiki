@@ -2,7 +2,10 @@
 Basically you need two things:
 
 * Access to a running CouchDb server.
-* An app that can run .Net code so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
+* An app that can run .Net code (.Net4.0, .Net4.5, NetCore4.5) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
+  * Net4.0 - Uses some, by Microsoft provided, portable class libraries to bring e.g. async features to .Net40
+  * Net4.5 - The "baseline" and is what MyCouch is being natively developed for.
+  * NetCore4.5 - Windows store apps.
 
 ## Install CouchDb and Getting started with MyCouch
 It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDb and C# using MyCouch on Windows"](http://daniel.wertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
