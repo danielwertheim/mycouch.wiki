@@ -8,6 +8,9 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
+## 0.9.1 - 2013-08-17
+- [Fix]: `include_docs` was not working properly [as reported here](https://github.com/danielwertheim/mycouch/issues/4).
+
 ## 0.9.0 - 2013-08-16
 This is mainly a release for bringing MyCouch to .Net4.0 and Windows Store apps (WinRT/NetCore4.5). During this redesign some slight internal differences might have occurred. There's still just ONE NuGet. Read more under [Prerequisites](Documentation#prerequisites)
 
