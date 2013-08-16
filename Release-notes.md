@@ -8,7 +8,7 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
-## 0.9.1 - 2013-08-17
+## 0.9.1 - 2013-08-16
 - [Fix]: `include_docs` was not working properly [as reported here](https://github.com/danielwertheim/mycouch/issues/4).
 
 ## 0.9.0 - 2013-08-16
