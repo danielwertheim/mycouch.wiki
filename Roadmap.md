@@ -1,6 +1,7 @@
 ## v0.10.0 - August 2013
-- Redesign to MyCouch.Core and MyCouch. Where the former contains only the native parts and the latter stuff like working with entities etc.
-- Remove synchronous API (might move to MyCouch.Synchronous NuGet)
+- MyCouch: Will be the pure core allowing you to work with JSON.
+- MyCouch.Rich: Will add stuff like allowing you to work with entities.
+- MyCouch.Synchronous: Will contain the synchronous API. The `Core` and `Rich` **will only be async**.
 
 ## v0.11.0 - September 2013
 - CouchDb changes API
