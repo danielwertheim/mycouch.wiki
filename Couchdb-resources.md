@@ -3,6 +3,7 @@ A collection of nice to have links for general resources about CouchDb.
 ## Wikis & docs
 * [The official wiki](http://wiki.apache.org/couchdb/)
 * [The official docs](http://docs.couchdb.org/en/latest/)
+* [Cloudants - For developers section](https://cloudant.com/for-developers/) - They have a really nice and effective documentation to get you started. And since Cloudant is like 99% compatible with CouchDb, the docs are really valuable even if you self-host a CouchDb instance.
 
 ## Books
 * [CouchDb - The definite guide (book)](http://guide.couchdb.org/draft/index.html)
