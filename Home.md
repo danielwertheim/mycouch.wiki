@@ -12,6 +12,7 @@
 * [Get connected](wiki/documentation#get-connected)
 * [Authorization](wiki/documentation#authorization)
 * [Asynchronous](wiki/documentation#asynchronous)
+* [Modular - pick what you want](wiki/documentation#modular)
 * [Bootstraping](wiki/documentation#bootstraping)
 * [OMG! X is not supported! What shall I do? Custom HTTP-Requests](wiki/documentation#custom-http-requests-iconnection)
 * [Documents vs Entities](wiki/documentation#documents-vs-entities)
