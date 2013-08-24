@@ -58,6 +58,9 @@ new Client("http://mycouchtester:" + Uri.EscapeDataString("p@ssword") + "@localh
 ## Asynchronous
 Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs from Microsoft). From `v0.10.0` there's no longer any synchronous API provided, hence only an asynchronous API is provided. This since it's not recommended to provide a sync over async API, and also, it's really easy to e.g. await the API.
 
+## Modular
+Text
+
 ## Bootstraping
 Text
 
@@ -390,4 +393,4 @@ ReplaceDocumentResponse response = client.Documents.Replace(srcId, srcRev, trgId
 Text
 
 ## Samples
-Have a look in [The simple console sample](https://github.com/danielwertheim/mycouch/blob/develop/src/Samples/MyCouch.ConsoleSamples/Program.cs) to get a quick overview of how the client is used to work with documents, entities and views.
+Nothing yet. Do you have a sample to link to? Ping me.
