@@ -1,11 +1,14 @@
 ## Prerequisites
 Basically you need two things:
 
-* Access to a running CouchDb server.
+* Access to a running CouchDb server or [Cloudant](http://www.cloudant.com) hosted database.
 * An app that can run .Net code (.Net4.0, .Net4.5, NetCore4.5) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
-  * Net4.0 - Uses some, by Microsoft provided, portable class libraries to bring e.g. async features to .Net40
-  * Net4.5 - The "baseline" and is what MyCouch is being natively developed for.
-  * NetCore4.5 - Windows store apps.
+  * Net4.0
+  * Net4.5
+  * NetCore4.5 (Windows store apps).
+
+## Using Cloudant
+From `v0.10.0` **MyCouch aims at being best buddy with** [Cloudant](http://www.cloudant.com). All tests are executed against a multitenant hosted database with Cloudant. There are planed Cloudant specific features, which will reside in a specific package.
 
 ## Install CouchDb and Getting started with MyCouch
 It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDb and C# using MyCouch on Windows"](http://daniel.wertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
@@ -30,16 +33,12 @@ The `Client` is designed to mimic CouchDb terminology as much as "possible", hen
 The `Client` is "divided" in contexts of: `Databases, Documents, Entities & Views`; where each "grouping" contains operations related to them. So, lets say we would like to insert a new document, then you would use any of the `POSTs` found under the `Documents` API.
 
 ```csharp
-client.Documents.Post(json);
-//or
 client.Documents.PostAsync(json);
 ```
 
 If you instead want to work with `entities`, you would instead use the `Entities API`:
 
 ```csharp
-client.Entities.Post(myEntity);
-//or
 client.Entities.PostAsync(myEntity);
 ```
 
@@ -56,17 +55,14 @@ If you have characters that needs to be encoded in either or username or passwor
 new Client("http://mycouchtester:" + Uri.EscapeDataString("p@ssword") + "@localhost:5984/testdb
 ```
 
-## Asynchronous vs Synchronous 
-Underneath, the new `async HttpClient` found in .Net v4.5 is used and almost every operation in the driver exists in two forms; one synchronous and one asynchronous:
+## Asynchronous
+Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs from Microsoft). From `v0.10.0` there's no longer any synchronous API provided, hence only an asynchronous API is provided. This since it's not recommended to provide a sync over async API, and also, it's really easy to e.g. await the API.
 
-```csharp
-client.Documents.Post(json);
-//or
-client.Documents.PostAsync(json);
-```
+## Bootstraping
+Text
 
-## Custom HTTP-Requests
-If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.Send | SendAsync`. And then you can use e.g the `client.Serializer` and `client.EntityReflector` to work with data/content being passed with your custom requests or returned in the responses.
+## Custom HTTP-Requests (IConnection)
+If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.SendAsync`. And then you can use e.g the `client.Serializer` and `client.Entities.Serializer` to work with data/content being passed with your custom requests or returned in the responses.
 
 ## Documents vs Entities
 The driver lets you work with pure JSON documents but it also lets you work with entities/POCOs. When using the native JSON API, you are responsible for ensuring the JSON contains required members, like: `_id, _rev` etc. When using the entity API, you get some help.
