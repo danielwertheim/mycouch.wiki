@@ -1,6 +1,6 @@
 ## The Project
 * [Release notes](wiki/release-notes)
-* [Roadmap](wiki/roadmap)
+* [Roadmap](https://trello.com/b/wuDUldwD/mycouch-main) - MyCouch's public Trello board
 * [How-to contribute](wiki/how-to-contribute)
 * [CouchDb resources](wiki/couchdb-resources)
 
