@@ -9,10 +9,12 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
     install-package mycouch
 
 ## 0.10.0 - 2013-08-25
-Still not `v1.0.0` and before starting to add more features, this release has been about redesigning stuff, adding bootstraping etc.
+Still not `v1.0.0` and before starting to add more features, this release has been about **redesigning** stuff, adding bootstraping and making it modular. That means, you really don't need an `IClient` instance. You could easily use each sub-component (`IDocuements, IEntities, IViews, IAttachments, IDatabases`) on it's own, and thereby compose your own client. Some parts has been moved and renamed. Ping me if you encounter any issues and I'll help you sort them out.
 
 - [Removed]: The synchronous API has been removed. [More info](wiki/documentation#asynchronous)
 - [New]: Added the possibility to inject a [`ClientBootstraper`](wiki/documentation#bootstraping).
+- [Changed]: The `Client.Serializer` does not have the specific entity conventions anymore. For a serializer with that, use: `Client.Entities.Serializer`.
+- [Moved]: `IClient.EntityReflector` now lies beneath `Client.Entities`.
 
 ## 0.9.1 - 2013-08-16
 - [Fix]: `include_docs` was not working properly [as reported here](https://github.com/danielwertheim/mycouch/issues/4).
