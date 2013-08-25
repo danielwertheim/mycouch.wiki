@@ -8,6 +8,12 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
+## 0.10.0 - 2013-08-25
+Still not `v1.0.0` and before starting to add more features, this release has been about redesigning stuff, adding bootstraping etc.
+
+- [Removed]: The synchronous API has been removed. [More info](wiki/documentation#asynchronous)
+- [New]: Added the possibility to inject a [`ClientBootstraper`](wiki/documentation#bootstraping).
+
 ## 0.9.1 - 2013-08-16
 - [Fix]: `include_docs` was not working properly [as reported here](https://github.com/danielwertheim/mycouch/issues/4).
 
