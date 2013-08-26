@@ -8,6 +8,11 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
+## 0.11.0 - 2013-08-26
+- [Fixed]: The NuGet package did not resolve dependencies correctly
+- [New]: `MyCouchUriBuilder` for assisting with building `Uri`s that has credentials.
+- [New]: `Configurations.ConnectionString` simple helper for allowing machine specific remote URLs when working on multiple machines.
+
 ## 0.10.0 - 2013-08-25
 Still not `v1.0.0` and before starting to add more features, this release has been about **redesigning** stuff, adding bootstraping and making it modular. That means, you really don't need an `IClient` instance. You could easily use each sub-component (`IDocuements, IEntities, IViews, IAttachments, IDatabases`) on it's own, and thereby compose your own client. Some parts has been moved and renamed. Ping me if you encounter any issues and I'll help you sort them out.
 
