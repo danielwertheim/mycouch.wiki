@@ -28,7 +28,7 @@ using (var client = new Client("http://127.0.0.1:5984/test"))
 }
 ```
 
-If you want to use basic authentication, see ["Authentication"](#authentication).
+If you want to use basic authentication, see ["Authentication"](wiki/documentation#authentication).
 
 ## Contextual client
 The `Client` is designed to mimic CouchDb terminology as much as "possible", hence it uses names as `Post & Put` instead of `Insert & Update`. It also returns responses and not JSON and/or entities directly. You thereby get a chance to get status, errors, reasons and other metadata as the request URI, _id, _rev etc.
