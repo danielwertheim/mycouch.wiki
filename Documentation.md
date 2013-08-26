@@ -43,10 +43,25 @@ From `v0.2.0` you can just pass username and password via the URL passed to the 
 
 The `username` and `password` will be extracted and decoded using `Uri.UnescapeDataString` and then turned to a `base64 encoded` string which is passed via the `HTTP-Header Authorization`.
 
-If you have characters that needs to be encoded in either or username or password; then either use `MyCouchUriBuilder` or use `Uri.EscapeDataString` on it before building the Uri, e.g
+If you have a username or password that needs to be encoded, you will either have to explicitly define it:
 
 ```csharp
-new Client("http://someuser:" + Uri.EscapeDataString("p@ssword") + "@localhost:5984/testdb
+//char @ = %40
+new Client("http://someuser:p%40ssword@localhost:5984/testdb")
+```
+
+or you can then either use `Uri.EscapeDataString` or the `MyCouchUriBuilder`:
+
+```csharp
+new Client("http://someuser:" + Uri.EscapeDataString("p@ssword") + "@localhost:5984/testdb")
+```
+
+```csharp
+var uriBuilder = new MyCouchUriBuilder("http://localhost:5984/")
+    .SetDbName(TestConstants.TestDbName)
+    .SetBasicCredentials("someuser", "p@ssword");
+
+return new Client(uriBuilder.Build());
 ```
 
 ## Contextual client
