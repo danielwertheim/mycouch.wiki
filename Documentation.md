@@ -39,7 +39,7 @@ return new Client(uriBuilder.Build());
 ```
 
 ### Machine specific connection strings
-From `v0.11.0`, if you are part of a team (or running multiple dev machines) and want to have machine specific connection strings for e.g. running integration tests, you can make use of the helper: `MyCouch.Configurations.ConnectionString`. It will use the current computer name and try to look up a connection string according to the format: "cnstringname@machinename" before falling back on "cnstringname":
+From `v0.11.0`, if you are part of a team (or running multiple dev machines) and want to have machine specific connection strings for e.g. running integration tests, you can make use of the helper: `MyCouch.Configurations.ConnectionString`. It will use the current computer name and try to look up a connection string according to the format: `cnstringname@machinename` before falling back on `cnstringname`:
 
 ```xml
 <connectionStrings>
