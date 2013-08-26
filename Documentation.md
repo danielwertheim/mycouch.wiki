@@ -28,7 +28,26 @@ using (var client = new Client("http://127.0.0.1:5984/test"))
 }
 ```
 
-If you want to use basic authentication, see ["Authentication"](documentation#authentication).
+The format is: `{scheme}://[{username}:{password}]/{authority}/{localpath}`. From `v0.11.0`, there's a specific `MyCouchUriBuilder` that you can use for building the `Uri`. It will automatically e.g. apply `Uri.EscapeDataString` to username and password when calling `SetBasicCredentials`.
+
+```csharp
+var uriBuilder = new MyCouchUriBuilder("http://localhost:5984/")
+    .SetDbName(TestConstants.TestDbName)
+    .SetBasicCredentials("foob@r", "p@ssword");
+
+return new Client(uriBuilder.Build());
+```
+
+### Authentication
+From `v0.2.0` you can just pass username and password via the URL passed to the client.
+
+The `username` and `password` will be extracted and decoded using `Uri.UnescapeDataString` and then turned to a `base64 encoded` string which is passed via the `HTTP-Header Authorization`.
+
+If you have characters that needs to be encoded in either or username or password; then either use `MyCouchUriBuilder` or use `Uri.EscapeDataString` on it before building the Uri, e.g
+
+```csharp
+new Client("http://someuser:" + Uri.EscapeDataString("p@ssword") + "@localhost:5984/testdb
+```
 
 ## Contextual client
 The `Client` is designed to mimic CouchDb terminology as much as "possible", hence it uses names as `Post & Put` instead of `Insert & Update`. It also returns responses and not JSON and/or entities directly. You thereby get a chance to get status, errors, reasons and other metadata as the request URI, _id, _rev etc.
@@ -46,17 +65,6 @@ client.Entities.PostAsync(myEntity);
 ```
 
 Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)), which gets disposed when the client instance gets disposed.
-
-## Authentication
-From `v0.2.0` you can just pass username and password via the URL passed to the client. The format should be: `http://username:password@serverurl:port/database`
-
-The `username` and `password` will be extracted and decoded using `Uri.UnescapeDataString` and then turned to a `base64 encoded` string which is passed via the `HTTP-Header Authorization`.
-
-If you have characters that needs to be encoded in either or username or password; then use `Uri.EscapeDataString` on it before building the Uri, e.g
-
-```csharp
-new Client("http://mycouchtester:" + Uri.EscapeDataString("p@ssword") + "@localhost:5984/testdb
-```
 
 ## Asynchronous
 Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs from Microsoft). From `v0.10.0` there's no longer any synchronous API provided, hence only an asynchronous API is provided. This since it's not recommended to provide a sync over async API, and also, it's really easy to e.g. await the API.
