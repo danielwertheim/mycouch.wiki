@@ -10,6 +10,7 @@
 * [Install CouchDb and Getting started with MyCouch](wiki/documentation#install-couchdb-and-getting-started-with-mycouch)
 * [Install using NuGet](wiki/documentation#install-using-nuget)
 * [Get connected](wiki/documentation#get-connected)
+* [Contextual client](wiki/documentation#contextual-client)
 * [Authentication](wiki/documentation#authentication)
 * [Asynchronous](wiki/documentation#asynchronous)
 * [Modular - pick what you want](wiki/documentation#modular)
