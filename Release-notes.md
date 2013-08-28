@@ -9,7 +9,7 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
     install-package mycouch
 
 ## v0.12.0 - NOT YET RELEASED
-This is an upcoming release. Items are added as they are being done.
+This is an upcoming release. **Items are added as they are becoming done**.
 - [New]: Search-API
 - [Moved]: Everything with responses has been moved into namespace `MyCouch.Responses`.
 - [Moved]: All "API-Context" implementations is now located under the namespace `MyCouch.Contexts`
