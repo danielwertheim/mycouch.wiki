@@ -8,12 +8,19 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
-## 0.11.0 - 2013-08-26
+## v0.12.0 - NOT YET RELEASED
+This is an upcoming release. Items are added as they are being done.
+- [New]: Search-API
+- [Moved]: Everything with responses has been moved into namespace `MyCouch.Responses`.
+- [Moved]: All "API-Context" implementations is now located under the namespace `MyCouch.Contexts`
+- [Changed]: Internal dependencies to API-contexts like Documents, Attachments etc. to simplify bootstraping.
+
+## v0.11.0 - 2013-08-26
 - [Fixed]: The NuGet package did not resolve dependencies correctly
 - [New]: `MyCouchUriBuilder` for assisting with building `Uri`s that has credentials.
 - [New]: `Configurations.ConnectionString` simple helper for allowing machine specific remote URLs when working on multiple machines.
 
-## 0.10.0 - 2013-08-25
+## v0.10.0 - 2013-08-25
 Still not `v1.0.0` and before starting to add more features, this release has been about **redesigning** stuff, adding bootstraping and making it modular. That means, you really don't need an `IClient` instance. You could easily use each sub-component (`IDocuements, IEntities, IViews, IAttachments, IDatabases`) on it's own, and thereby compose your own client. Some parts has been moved and renamed. Ping me if you encounter any issues and I'll help you sort them out.
 
 - [Removed]: The synchronous API has been removed. [More info](wiki/documentation#asynchronous)
@@ -21,16 +28,16 @@ Still not `v1.0.0` and before starting to add more features, this release has be
 - [Changed]: The `Client.Serializer` does not have the specific entity conventions anymore. For a serializer with that, use: `Client.Entities.Serializer`.
 - [Moved]: `IClient.EntityReflector` now lies beneath `Client.Entities`.
 
-## 0.9.1 - 2013-08-16
+## v0.9.1 - 2013-08-16
 - [Fix]: `include_docs` was not working properly [as reported here](https://github.com/danielwertheim/mycouch/issues/4).
 
-## 0.9.0 - 2013-08-16
+## v0.9.0 - 2013-08-16
 This is mainly a release for bringing MyCouch to .Net4.0 and Windows Store apps (WinRT/NetCore4.5). During this redesign some slight internal differences might have occurred. There's still just ONE NuGet. Read more under [Prerequisites](Documentation#prerequisites)
 
-## 0.8.1 - 2013-06-13
+## v0.8.1 - 2013-06-13
 - [Fix]: Any `await` is now used in conjunction with `ConfigureAwait(false)` so that no marshaling is being done back to e.g UI context.
 
-## 0.8.0 - 2013-06-03
+## v0.8.0 - 2013-06-03
 - [Changed]: All commands has been moved to namespace `MyCouch.Commands`
 - [Changed]: `ViewQuery` and `SystemViewQuery` has been moved one level up from `MyCouch.Querying` to `MyCouch`.
 - [New]: Introduced command classes for almost everything you can do with MyCouch. These can be used on `client.Documents`, `client.Attachments` and `client.Entities` as well as via `client.Execute(cmd)` and `client.ExecuteAsync(cmd)`. This is done as a step, making it easier to execute the same command against several db-instances.
@@ -41,12 +48,12 @@ This is mainly a release for bringing MyCouch to .Net4.0 and Windows Store apps 
 - [New]: `DocumentExistsCommand` used via `client.Documents.Exists(cmd)` or `client.Execute`
 - [New]: `GetEntityCommand` used via `client.Entities.Get(cmd)` or `client.Execute`
 
-## 0.7.0 - 2013-06-02
+## v0.7.0 - 2013-06-02
 - [New]: Simple support (`PUT, GET, DELETE`) for attachments via `Client.Attachments`.
 - [Changed]: `Client.Databases` is now `Client.Database` and it operates on the database you specified in the path for the client and does not allow you to pass another database name anymore. For that you now need to create a specific client instance.
 - [Changed]: `JsonDocumentResponse` is now `DocumentResponse`.
 
-## 0.6.1 - 2013-05-25
+## v0.6.1 - 2013-05-25
 - [Fixed]: Document conflicts (409 responses) did not return the `Id` in the response. The `_rev` is still not populated since the CouchDb response with the conflict does not provide the current `_rev`.
 
 ## v0.5.0 & 0.6.0 - 2013-05-22
