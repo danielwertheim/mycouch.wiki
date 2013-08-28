@@ -10,7 +10,7 @@ Basically you need two things:
 ## Using Cloudant
 From `v0.10.0` **MyCouch aims at being best buddy with** [Cloudant](http://www.cloudant.com). All tests are executed against a multitenant hosted database with Cloudant. There are planed Cloudant specific features, which will reside in a specific package.
 
-[MyCouch says hello to Cloudant](http://danielwertheim.se/2013/08/26/mycouch-says-hello-to-cloudant/)
+You can read a blog post about it: [MyCouch says hello to Cloudant](http://danielwertheim.se/2013/08/26/mycouch-says-hello-to-cloudant/)
 
 ## Install CouchDb and Getting started with MyCouch
 It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDb and C# using MyCouch on Windows"](http://daniel.wertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
