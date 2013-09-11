@@ -14,6 +14,8 @@ This is an upcoming release. **Items are added as they are becoming done**.
 - [Moved]: Everything with responses has been moved into namespace `MyCouch.Responses`.
 - [Moved]: All "API-Context" implementations is now located under the namespace `MyCouch.Contexts`
 - [Changed]: Internal dependencies to API-contexts like Documents, Attachments etc. to simplify bootstraping.
+- [Changed]: Internals of response factories.
+- [Fixed]: Bug with `Delete` of `Entity` without `Id` and `Rev`, causing try of delete of db.
 
 ## v0.11.0 - 2013-08-26
 - [Fixed]: The NuGet package did not resolve dependencies correctly
