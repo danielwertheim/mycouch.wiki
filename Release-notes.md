@@ -11,8 +11,9 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 ## v0.12.0 - NOT YET RELEASED
 This is an upcoming release. **Items are added as they are becoming done**.
 - [New]: Search-API
-- [Moved]: Everything with responses has been moved into namespace `MyCouch.Responses`.
-- [Moved]: All "API-Context" implementations is now located under the namespace `MyCouch.Contexts`
+- [Changed]: `Views.RunQueryAsync` is now named `QueryAsync`.
+- [Changed]: Everything with responses has been moved into namespace `MyCouch.Responses`.
+- [Changed]: All "API-Context" implementations is now located under the namespace `MyCouch.Contexts`
 - [Changed]: Internal dependencies to API-contexts like Documents, Attachments etc. to simplify bootstraping.
 - [Changed]: Internals of response factories.
 - [Fixed]: Bug with `Delete` of `Entity` without `Id` and `Rev`, causing try of delete of db.
