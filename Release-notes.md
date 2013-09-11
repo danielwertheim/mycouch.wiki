@@ -11,6 +11,7 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 ## v0.12.0 - NOT YET RELEASED
 This is an upcoming release. **Items are added as they are becoming done**.
 - [New]: Search-API
+- [Changed/Fixed]: Requests sent for querying views are now sent using `POST` to not get constraints of many keys creating a to long query-string.
 - [Changed]: `Views.RunQueryAsync` is now named `Views.QueryAsync`.
 - [Changed]: Everything with responses has been moved into namespace `MyCouch.Responses`.
 - [Changed]: All "API-Context" implementations is now located under the namespace `MyCouch.Contexts`
