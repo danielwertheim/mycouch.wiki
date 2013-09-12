@@ -10,14 +10,17 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
 ## v0.12.0 - NOT YET RELEASED
 This is an upcoming release. **Items are added as they are becoming done**.
-- [New]: Search-API
+This release has a bunch of internal changes and some public. The one **breaking change** you most likely will encounter is the change of `client.Views.RunQueryAsync` is now `client.Views.QueryAsync`.
+
+- [Fixed]: Bug with query of views not returning any keys.
+- [Fixed]: Bug with `Delete` of `Entity` without `Id` and `Rev`, causing try of delete of db.
+- [Changed]: No more `class` requirement on `T` of `ViewQueryResponse<T>`. Hence you can now use it on simple reduces returning e.g. an integer.
 - [Changed/Fixed]: Requests sent for querying views are now sent using `POST` to not get constraints of many keys creating a to long query-string.
 - [Changed]: `Views.RunQueryAsync` is now named `Views.QueryAsync`.
 - [Changed]: Everything with responses has been moved into namespace `MyCouch.Responses`.
 - [Changed]: All "API-Context" implementations is now located under the namespace `MyCouch.Contexts`
 - [Changed]: Internal dependencies to API-contexts like Documents, Attachments etc. to simplify bootstraping.
 - [Changed]: Internals of response factories.
-- [Fixed]: Bug with `Delete` of `Entity` without `Id` and `Rev`, causing try of delete of db.
 
 ## v0.11.0 - 2013-08-26
 - [Fixed]: The NuGet package did not resolve dependencies correctly
