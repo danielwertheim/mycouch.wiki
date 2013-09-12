@@ -14,9 +14,11 @@ This release has a bunch of internal changes and some public. The one **breaking
 
 - [Fixed]: Bug with query of views not returning any keys.
 - [Fixed]: Bug with `Delete` of `Entity` without `Id` and `Rev`, causing try of delete of db.
-- [Changed]: No more `class` requirement on `T` of `ViewQueryResponse<T>`. Hence you can now use it on simple reduces returning e.g. an integer.
-- [Changed/Fixed]: Requests sent for querying views are now sent using `POST` to not get constraints of many keys creating a to long query-string.
 - [Changed]: `Views.RunQueryAsync` is now named `Views.QueryAsync`.
+- [Changed]: No more `class` requirement on `T` of `ViewQueryResponse<T>`. Hence you can now use it on simple reduces returning e.g. an integer.
+- [Changed]: `ViewQueryResponse<T>.Row.Doc` is now named `IncludedDoc`. This since it better reflects that the value that ends up in there is the value included in the result if you use `include_docs=true`.
+- [Changed]: `ViewQueryResponse<T>` supports `string, string[], dynamic, entity` and now even simple values like `int`. But, the `T` is also used for `ViewQueryResponse<T>.Row.IncludedDoc`, this has now changed. The type of that property is from now on: `string`.
+- [Changed/Fixed]: Requests sent for querying views are now sent using `POST` to not get constraints of many keys creating a to long query-string.
 - [Changed]: Everything with responses has been moved into namespace `MyCouch.Responses`.
 - [Changed]: All "API-Context" implementations is now located under the namespace `MyCouch.Contexts`
 - [Changed]: Internal dependencies to API-contexts like Documents, Attachments etc. to simplify bootstraping.
