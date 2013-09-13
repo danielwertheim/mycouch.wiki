@@ -23,6 +23,7 @@ This release has a bunch of internal changes and some public. The one **breaking
 - [Changed]: All "API-Context" implementations is now located under the namespace `MyCouch.Contexts`
 - [Changed]: Internal dependencies to API-contexts like Documents, Attachments etc. to simplify bootstraping.
 - [Changed]: Internals of response factories.
+- [Changed]: `response.GenerateToStringDebugVersion` is now `response.ToStringDebugVersion`.
 
 ## v0.11.0 - 2013-08-26
 - [Fixed]: The NuGet package did not resolve dependencies correctly
