@@ -8,8 +8,7 @@ Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduc
 
     install-package mycouch
 
-## v0.12.0 - NOT YET RELEASED
-This is an upcoming release. **Items are added as they are becoming done**.
+## v0.12.0 - 2013-09-14
 This release has a bunch of internal changes and some public. The one **breaking change** you most likely will encounter is the change of `client.Views.RunQueryAsync` is now `client.Views.QueryAsync`.
 
 - [Fixed]: Bug with query of views that does not return any keys, previously caused an exception. This has now been fixed.
