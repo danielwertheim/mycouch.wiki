@@ -188,7 +188,7 @@ If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `To
 }
 ```
 
-**Note** From `v0.6.0` you can also call `response.GenerateToStringDebugVersion()` to get this dump.
+**Note** From `v0.12.0` you can also call `response.ToStringDebugVersion()` to get this dump.
 
 So, _with every invoke of a command you get a response_ having information about the request (URI etc); if it was `successful` or not; any `error` and `reason`; and if a document should be returned, it's located in the `Content` or in case of an entity, in the `Entity`.
 
@@ -242,16 +242,18 @@ Since views are stored in a design document in CouchDb, you can insert/create th
 client.Documents.Post(designDocumentAsJson);
 ```
 
-### Query the view - RunQuery vs Query
+### Query the view - Query object vs inline
 There are two ways to query a view: 
 
-- `Client.Views.RunQuery`
-- `Client.Views.Query<>()`
+- `Client.Views.Query<>(ViewQuery)`
+- `Client.Views.Query<>(string designDocument, string viewname, Action<ViewQueryConfigurator>)`
 
-Why are there two ways? Well the simplified `Query<>()` method will create a query and run the query for you using `RunQuery`. `RunQuery` lets you work freely with any `IViewQuery`. Just creat an instance of e.g `ViewQuery` or `SystemViewQuery` and configure it depending on state in your application and the pass it to `RunQuery`. This also allows you to execute/run the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database you want. Hence, the query is not attached to a certain database.
+**Please note**, that before `v0.12.0` `Query(ViewQuery)` was named `RunQuery`.
+
+Why are there two ways? Well the "inline" `Query<>()` method will create a query and run the query for you using a `ViewQuery` object via `Query<>(ViewQuery)`. Using the `Query` overload that takes a `ViewQuery` lets you work freely with any view query. Just create an instance of e.g `ViewQuery` or `SystemViewQuery` and configure it depending on state in your application and the pass it to the `Query<>` method. This allows you to execute/run the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database(s) you want. Hence, the query is not attached to a certain database.
 
 ### Configuring queries
-This is done on the `IViewQuery` it self, using the `Configure` method. You could of course also set values directly on the query, via `IViewQuery.Options`.
+This is done on the `ViewQuery` it self, using the `Configure` method. You could of course also set values directly on the query, via `ViewQuery.Options`.
 
 ```csharp
 query.Configure(cfg => cfg
@@ -281,41 +283,43 @@ All queries will return a `ViewQueryResponse<>`. It could take any form of the f
 - `ViewQueryResponse<string[]>` - Each `row` in `response.Rows` will be represented as a JSON-string array.
 - `ViewQueryResponse<Album>` - Each `row` in `response.Rows` will be represented as an entity.
 - `ViewQueryResponse<Album[]>` - Each `row` in `response.Rows` will be represented as an entity array.
+- `ViewQueryResponse<dynamic>` - Each `row` in `response.Rows` will be represented as an dynamic object.
+- `ViewQueryResponse<int>` - E.g. if you have a reduce that returns e.g. the sum of some mapped values.
 
 The response also contains information about: `TotalRowCount, Offset, RowCount`; which could be used for paging etc.
 
-### Query for JSON-string using RunQuery
+### Query for JSON-string
 In this sample I'm running a query where I define the result as `string`. This means that the artist's albums will be represented as one JSON document, representing an array of albums.
 
 ```csharp
 var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-JsonViewQueryResponse result = client.Views.RunQuery(query);
+JsonViewQueryResponse result = client.Views.Query(query);
 ```
 
 or by specifying the return type as `string`:
 
 ```csharp
 var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-ViewQueryResponse<string> result = client.Views.RunQuery<string>(query);
+ViewQueryResponse<string> result = client.Views.Query<string>(query);
 ```
 
-### Query for JSON-string[] using RunQuery
+### Query for JSON-string[]
 In this sample I'm running a query where I define the result as `string[]`. This means that the artist's albums will be represented as an array of JSON documents.
 
 ```csharp
 var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-ViewQueryResponse<string[]> result = client.Views.RunQuery<string[]>(query);
+ViewQueryResponse<string[]> result = client.Views.Query<string[]>(query);
 ```
 
-### Query for Album[] using RunQuery
+### Query for Album[]
 In this sample I'm running a query where I define the result as `Album[]`. This means that the artist's albums will be represented as an array of `Album` entities.
 
 ```csharp
 var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-ViewQueryResponse<Album[]> result = client.Views.RunQuery<Album[]>(query);
+ViewQueryResponse<Album[]> result = client.Views.Query<Album[]>(query);
 ```
 
-### Query for Album[] using Query
+### Query for Album[] using inline query
 In this sample I'm running a query where I define the result as `Album[]`. This means that the artist's albums will be represented as an array of `Album` entities.
 
 ```csharp
@@ -327,7 +331,7 @@ If you want to consume one of the built-in CouchDb system views, use the `System
 
 ```csharp
 var query = new SystemViewQuery("_all_docs");
-var response = Client.Views.RunQuery<dynamic>(query);
+var response = Client.Views.Query<dynamic>(query);
 ```
 
 ## Attachments ##
