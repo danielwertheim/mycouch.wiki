@@ -1,12 +1,19 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
-Less than `v1.0.0` is treated as pre, hence **breaking changes** may be introduced until `v1.0.0`, without bumping major.
+Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced until** `v1.0.0`, without bumping major.
 
 ## Install using NuGet
 [MyCouch is distributed via NuGet](https://nuget.org/packages/MyCouch). Just type:
 
     install-package mycouch
+
+## v0.13.0 - 2013-09-xx
+*THIS IS AN UPCOMING RELEASE**
+
+- [New]: Support for complex keys when building queries against views.
+- [New]: Support for keys other than string when building queries against views.
+- [Changed]: `ViewQueryOptions` doesn't specify defaults anymore. If you don't provide values for the query options, no default value will be sent to CouchDb, but the defaults in CouchDb will be used instead. This has required e.g. a change of some value types on `ViewQueryOptions` to become `Nullable<T>` instead of `T`.
 
 ## v0.12.0 - 2013-09-14
 This release has a bunch of internal changes and some public. The one **breaking change** you most likely will encounter is the change of `client.Views.RunQueryAsync` is now `client.Views.QueryAsync`.
