@@ -9,7 +9,7 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
     install-package mycouch
 
 ## v0.13.0 - 2013-09-xx
-*THIS IS AN UPCOMING RELEASE**
+*THIS IS AN UPCOMING RELEASE*
 
 - [New]: Support for complex keys when building queries against views.
 - [New]: Support for keys other than string when building queries against views.
