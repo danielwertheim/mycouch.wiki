@@ -9,10 +9,10 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
     install-package mycouch
 
 ## v0.13.0 - 2013-09-xx
-*THIS IS AN UPCOMING RELEASE*
+*THIS IS AN UPCOMING RELEASE*. The work of this release has been focused on bringing in support for `keys` being other that `strings`. As `integers, floats, booleans, dates` and `complex-keys (arrays)`.
 
-- [New]: Support for complex keys when building queries against views.
 - [New]: Support for keys other than string when building queries against views.
+- [New]: Support for complex keys when building queries against views.
 - [Changed]: `ViewQueryOptions` doesn't specify defaults anymore. If you don't provide values for the query options, no default value will be sent to CouchDb, but the defaults in CouchDb will be used instead. This has required e.g. a change of some value types on `ViewQueryOptions` to become `Nullable<T>` instead of `T`.
 
 ## v0.12.0 - 2013-09-14
