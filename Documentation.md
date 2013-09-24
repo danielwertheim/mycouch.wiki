@@ -107,7 +107,13 @@ Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs
 Text
 
 ## Bootstraping
-Text
+The default implementation of `IClient`, `Client` has a very simple constructor:
+
+```
+public Client(IConnection connection, ClientBootstraper bootstraper = null)
+```
+
+The last and optional argument `bootstraper` lets you pass a `ClientBootstraper`. If you don't pass one, MyCouch will just create one using `new ClientBootstraper()`. You could how-ever, extend `ClientBootstraper` and pass in one of your own, or just create an instance of it and tweak it's public properties holding simple `Func<>` resolvers. **NOTE!** Please do have a look at the source code of it, so that you understand the scopes. E.g. always creating new `EntityReflector` would mess up some type caching and have negative effects on the performance.
 
 ## Custom HTTP-Requests (IConnection)
 If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.SendAsync`. And then you can use e.g the `client.Serializer` and `client.Entities.Serializer` to work with data/content being passed with your custom requests or returned in the responses.
