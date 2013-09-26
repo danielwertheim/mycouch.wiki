@@ -13,6 +13,10 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
 
 - [Fixed]: Misspelling of `ClientBootsraper`, which now is `ClientBootstraper`.
 
+## v0.13.1 - 2013-09-27
+
+- [Fixed]: Disposal of requests and responses.
+
 ## v0.13.0 - 2013-09-24
 The work of this release has been focused on bringing in support for `keys` being other that `strings`. As `integers, floats, booleans, dates` and `complex-keys (arrays)`.
 
