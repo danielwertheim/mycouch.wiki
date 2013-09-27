@@ -153,6 +153,43 @@ This is something you can override, by injecting a custom implementation of `IEn
 #### $doctype
 When storing an entity, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
 
+#### Posting Entities
+If you insert an entity, e.g. using `client.Entities.PostAsync` and you don't have assigned a value to your `_id` property, CouchDb will generate a value for the document's `_id` property when stored. So if you have a model like this:
+
+```csharp
+public class Artist {
+    //Could be: _id | ArtistId | DocumentId | EntityId | Id
+    public Guid ArtistId { get; set; }
+   //... Other properties that you want to persist ...
+}
+```
+
+If I would invoke `client.Entities.PostAsync(myArtist)` without assigning a value to `ArtistId`, the stored JSON will be something like this:
+
+```javascript
+{
+  "_id" : "5cfa4052cdfe40bb603057e75b000415",
+  "_rev" : "1-8efb272ef3e4d956103ff859e3a320e8",
+  "$doctype": "Artist",
+  "ArtistId": null
+}
+```
+
+When you pull the document the next time, in one way or the other, the deserialized entity will have the property `ArtistId` filled in with the value of `_id` and when you save it again, the JSON will have the same value for both `_id` as well as `ArtistId`.
+
+But if you would have assigned a value upfront, e.g. "SomeArtist1" and made a call to `client.Entities.PostAsync(myArtist)`, the JSON would look something like this:
+
+```javascript
+{
+  "_id" : "SomeArtist1",
+  "_rev" : "1-8efb272ef3e4d956103ff859e3a320e8",
+  "$doctype": "Artist",
+  "ArtistId": "SomeArtist1"
+}
+```
+
+**Independent of what strategy you choose**, ensure to **write your views against** `_id` and not the property name of the property that holds the `_id` value in your entity.
+
 ## Serialization
 The serializer used (which you can switch) is the flexible [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json) serializer. If you want to use it directly, you can access it via: `Client.Serializer`.
 
