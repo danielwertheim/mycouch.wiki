@@ -175,7 +175,7 @@ If I would invoke `client.Entities.PostAsync(myArtist)` without assigning a valu
 }
 ```
 
-When you pull the document the next time, in one way or the other, the deserialized entity will have the property `ArtistId` filled in with the value of `_id` and when you save it again, the JSON will have the same value for both `_id` as well as `ArtistId`.
+When you pull the document the next time, in one way or the other, **the deserialized entity will have the property** `ArtistId` **filled in with the value of** `_id` and when you save it again, the JSON will have the same value for both `_id` as well as `ArtistId`.
 
 But if you would have assigned a value upfront, e.g. "SomeArtist1" and made a call to `client.Entities.PostAsync(myArtist)`, the JSON would look something like this:
 
