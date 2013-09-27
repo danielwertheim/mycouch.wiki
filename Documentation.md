@@ -385,7 +385,7 @@ If you don't provide a document revision (`_rev`), CouchDb will create the docum
 
 ```csharp
 	var putCmd = new PutAttachmentCommand(
-		"myDocId",
+	    "myDocId",
 	    "myAttachmentName",
 	    HttpContentTypes.Text,
 	    bytes);
@@ -396,7 +396,7 @@ If you don't provide a document revision (`_rev`), CouchDb will create the docum
 ```csharp
 	var putCmd = new PutAttachmentCommand(
 	    "myDocId",
-		"a-valid-docRev",
+	    "a-valid-docRev",
 	    "myAttachmentName",
 	    HttpContentTypes.Text,
 	    bytes);
