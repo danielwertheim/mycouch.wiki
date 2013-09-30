@@ -9,7 +9,7 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
     install-package mycouch
 
 ## What's up with all the changes?
-There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if a rename of something can lead to a more intuitive API, it will be done until we reach `v1.0.0`. The goal is to not have more than `v0.20.x` before reaching `v1.0.0`.
+There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component, can lead to a more intuitive API, it will be done until we reach `v1.0.0`. The goal is to not have more than `v0.20.x` before reaching `v1.0.0`.
 
 ## v0.13.1 - 2013-09-27
 
