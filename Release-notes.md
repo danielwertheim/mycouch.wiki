@@ -11,22 +11,22 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
 ## What's up with all the changes?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component, can lead to a more intuitive API, it will be done until we reach `v1.0.0`. The goal is to not have more than `v0.20.x` before reaching `v1.0.0`.
 
+## v0.14.0 - 2013-10-xx
+**THIS IS AN UPCOMING RELEASE.**
+
+- [New]: `GetChangesRequest` is used to consume the `_changes` view of CouchDb and is accessed via `Client.Changes.GetChangesAsync`.
+- [Added]: `ContentType` has been added to responses. Mostly because you need it when working with attachments.
+- [Changed]: `Attachments` were wrongly base64 encoding data upon `PUT` of attachments before sending it to CouchDb and then decoding when doing `GET`. Only inline attachments should be base64 encoded and only on the way in. **NOTE!** You will have to decode any previously stored attachments when doing `GETs`.
+- [Changed]: `ICommand` is now `IRequest` and all commands are placed under `Requests`.
+- [Changed]: `ViewQuery` is now `QueryViewRequest` and placed under `Requests`.
+- [Changed]: `SystemViewQuery` is now `QuerySystemViewRequest`.
+- [Changed]: `ViewQueryOptions` which was used in `ViewQuery.Options` is now removed, and all options are instead located directly on `QueryViewRequest`.
+- [Changed]: `ViewQueryConfigurator` is now `QueryViewRequestConfigurator` and located under `MyCouch.Requests.Configurators`.
+
 ## v0.13.1 - 2013-09-27
 
 - [Fixed]: Disposal of requests and responses.
 - [Fixed]: Misspelling of `ClientBootsraper`, which now is `ClientBootstraper`.
-
-## v0.14.0 - 2013-10-xx
-**THIS IS AN UPCOMING RELEASE.**
-
-[New]: `GetChangesRequest` is used to consume the `_changes` view of CouchDb and is accessed via `Client.Changes.GetChangesAsync`.
-[Added]: `ContentType` has been added to responses. Mostly because you need it when working with attachments.
-[Changed]: `Attachments` were wrongly base64 encoding data upon `PUT` of attachments before sending it to CouchDb and then decoding when doing `GET`. Only inline attachments should be base64 encoded and only on the way in. **NOTE!** You will have to decode any previously stored attachments when doing `GETs`.
-[Changed]: `ICommand` is now `IRequest` and all commands are placed under `Requests`.
-[Changed]: `ViewQuery` is now `QueryViewRequest` and placed under `Requests`.
-[Changed]: `SystemViewQuery` is now `QuerySystemViewRequest`.
-[Changed]: `ViewQueryOptions` which was used in `ViewQuery.Options` is now removed, and all options are instead located directly on `QueryViewRequest`.
-[Changed]: `ViewQueryConfigurator` is now `QueryViewRequestConfigurator` and located under `MyCouch.Requests.Configurators`.
 
 ## v0.13.0 - 2013-09-24
 The work of this release has been focused on bringing in support for `keys` being other that `strings`. As `integers, floats, booleans, dates` and `complex-keys (arrays)`.
