@@ -25,6 +25,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 - [Changed]: `SystemViewQuery` is now `QuerySystemViewRequest`.
 - [Changed]: `ViewQueryOptions` which was used in `ViewQuery.Options` is now removed, and all options are instead located directly on `QueryViewRequest`.
 - [Changed]: `ViewQueryConfigurator` is now `QueryViewRequestConfigurator` and located under `MyCouch.Requests.Configurators`.
+- [Changed]: The simplifying Client extension methods for performing requests, e.g. `Client.ExecuteAsync(GetChangesRequest)` is now renamed to `PerformAsync` to better reflect that it is a request and not a command.
 
 ## v0.13.1 - 2013-09-27
 
