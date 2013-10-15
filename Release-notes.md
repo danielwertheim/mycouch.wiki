@@ -17,7 +17,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 - [New]: `GetChangesRequest` is used to consume the `_changes` view of CouchDb and is accessed via `Client.Changes.GetChangesAsync` or via `Client.Perform(request)`.
 - [New]: `ContentType` has been added to responses. Mostly because you need it when working with attachments.
 - [New]: `Client.Views.Query<TValue, TIncluded>(request)` which should be used when you want any `IncludedDoc` of the view query to be of a specific type. If not set, it will be treated as RAW-JSON.
-- [Changed]: `Attachments` were wrongly base64 encoding data upon `PUT` of attachments before sending it to CouchDb and then decoding when doing `GET`. Only inline attachments should be base64 encoded and only on the way in. **NOTE!** You will have to decode any previously stored attachments when doing `GETs`.
+- [Fixed/Changed]: `Attachments` were wrongly base64 encoding data upon `PUT` of attachments before sending it to CouchDb and then decoding when doing `GET`. Only inline attachments should be base64 encoded and only on the way in. **NOTE!** You will have to decode any previously stored attachments when doing `GETs`.
 - [Changed]: `JsonViewQueryResponse` is now `ViewQueryResponse`, hence there are now `ViewQueryResponse<T>` and `ViewQueryResponse` (the latest is used to get raw JSON responses).
 - [Changed]: The internal custom deserialization of e.g. view query results has been rewritten and simplified, just to make the code-base much slimmer and easier to work with.
 - [Changed]: `ICommand` is now `IRequest` and all commands are placed under `Requests`.
