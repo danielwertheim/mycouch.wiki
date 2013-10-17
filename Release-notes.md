@@ -11,8 +11,8 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
 ## What's up with all the changes?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component, can lead to a more intuitive API, it will be done until we reach `v1.0.0`. The goal is to have no more than `v0.20.x` before reaching `v1.0.0`.
 
-## v0.14.0 - 2013-10-xx
-**THIS IS AN UPCOMING RELEASE.**
+## v0.14.0 - 2013-10-17
+Main focus on `Changes feed` support. This is hopefully also the last "major" changes introduced of the public API, before going `v1.0.0`.
 
 - [New]: `GetChangesRequest` is used to consume the `_changes` view of CouchDb and is accessed via `Client.Changes.GetChangesAsync` or via `Client.Perform(request)`.
 - [New]: `ContentType` has been added to responses. Mostly because you need it when working with attachments.
