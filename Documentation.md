@@ -104,7 +104,40 @@ Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.micros
 Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs from Microsoft). From `v0.10.0` there's no longer any synchronous API provided, hence only an asynchronous API is provided. This since it's not recommended to provide a sync over async API, and also, it's really easy to e.g. await the API.
 
 ## Modular
-Text
+If you think the `Client` carries to much and want to compose your own, it's quite easy. Just pick the contextual module you want. Lets say you only want to work with native JSON and documents, you could make use of the `MyCouch.Contexts.Documents` class. You could easily have a look in the `ClientBootstraper` to see how it's bootstrapped, or you could use the bootstraper:
+
+```c#
+var bootstraper = new ClientBootstraper();
+
+using(var cn = new BasicHttpConnection("http://localhost:5984/samples"))
+{
+    var documents = bootstraper.DocumentsFn(cn);
+}
+```
+
+And if you think there's something funky going in in there; most functionality is located in factories for the `HttpRequests` as well as for the `HttpResponses`. These are located under `MyCouch.Requests.Factories` and `MyCouch.Responses.Factories`. So you could pick the factories you need to work with request and responses. Lets look at an sample:
+
+```c#
+public class Sample {
+    protected GetDocumentHttpRequestFactory GetDocumentHttpRequestFactory { get; set; }
+    protected DocumentResponseFactory DocumentReponseFactory { get; set; }
+
+    public Sample(IConnection cn, ISerializer serializer){
+        GetDocumentHttpRequestFactory = new GetDocumentHttpRequestFactory(cn);
+        DocumentReponseFactory = new DocumentResponseFactory(serializer);
+    }
+
+    public virtual async Task<DocumentResponse> GetAsync(GetDocumentRequest request) {
+        using (var httpRequest = GetDocumentHttpRequestFactory.Create(request))
+        {
+            using (var httpResponse = await SendAsync(httpRequest).ForAwait())
+            {
+                return DocumentReponseFactory.Create(httpResponse);
+            }
+        }
+    }
+}
+```
 
 ## Bootstraping
 The default implementation of `IClient`, `Client` has a very simple constructor:
