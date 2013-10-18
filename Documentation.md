@@ -239,7 +239,7 @@ var putResponse = client.Documents.Put(keyvalues["_id"], doc);
 ```
 
 ## The result is a response
-The client uses HTTP to communicate with CouchDb. So every command you invoke will generate a `HTTP-request` which will return a `HTTP-response`. What you will get in return is also a response. There are different kind of response: `ViewQueryResponse, DocumentResponse, SingleDocumentResponse ...` but they all implement `IResponse`.
+The client uses HTTP to communicate with CouchDb. So every command you invoke will generate a `HTTP-request` which will return a `HTTP-response`. What you will get in return is also a response. There are different kind of response: `ViewQueryResponse, DocumentResponse, DocumentHeaderResponse ...`.
 
 Lets look at an example:
 
@@ -269,7 +269,7 @@ If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `To
 So, _with every invoke of a command you get a response_ having information about the request (URI etc); if it was `successful` or not; any `error` and `reason`; and if a document should be returned, it's located in the `Content` or in case of an entity, in the `Entity`.
 
 ## Execute
-Since `v0.8.0` almost every operation that is represented in the different sub API contexts: `client.Documents`, `client.Attachments` and `client.Entities`; now also have simple `command classes`, e.g `DeleteDocumentCommand`. These commands can be used via extension methods to `IClient`, e.g. `client.Execute(cmd)`.
+Since `v0.8.0` almost every operation that is represented in the different sub API contexts: `client.Documents`, `client.Attachments` and `client.Entities`; is represented by an `request-object` which can be used via some simplifying client extensions: `client.Perform(request)`.
 
 ## Views and queries
 In CouchDb, you query views. You don't run ad-hoc queries, hence in the driver, you query your database using the `Client.Views` API.
