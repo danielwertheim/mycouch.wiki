@@ -321,18 +321,16 @@ client.Documents.Post(designDocumentAsJson);
 ### Query the view - Query object vs inline
 There are two ways to query a view: 
 
-- `Client.Views.Query<>(ViewQuery)`
-- `Client.Views.Query<>(string designDocument, string viewname, Action<ViewQueryConfigurator>)`
+- `Client.Views.Query<>(QueryViewRequest request)`
+- `Client.Views.Query<>(string designDocument, string viewname, Action<QueryViewRequestConfigurator> configurator)`
 
-**Please note**, that before `v0.12.0` `Query(ViewQuery)` was named `RunQuery`.
-
-Why are there two ways? Well the "inline" `Query<>()` method will create a query and run the query for you using a `ViewQuery` object via `Query<>(ViewQuery)`. Using the `Query` overload that takes a `ViewQuery` lets you work freely with any view query. Just create an instance of e.g `ViewQuery` or `SystemViewQuery` and configure it depending on state in your application and the pass it to the `Query<>` method. This allows you to execute/run the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database(s) you want. Hence, the query is not attached to a certain database.
+Why are there two ways? Well the "inline" `Query<>(designDocument, viewName, configurator)` method will create a query and run the query for you using a `QueryViewRequest` object via `Query<>(QueryViewRequest request)`. By using the `Query` overload that takes a `QueryViewRequest` you instead create an instance of e.g `QueryViewRequest` or `QuerySystemViewRequest`. This allows you to more easily configure it depending on state in your application. This also allows you to perform the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database(s) you want. Hence, the query is not attached to a certain database.
 
 ### Configuring queries
-This is done on the `ViewQuery` it self, using the `Configure` method. You could of course also set values directly on the query, via `ViewQuery.Options`.
+This is done on the `QueryViewRequest` it self, using the `Configure` method. You could of course also set values directly on the request.
 
 ```csharp
-query.Configure(cfg => cfg
+request.Configure(q => q
     .Stale(bool value)
     .IncludeDocs(bool value)
     .Descending(bool value)
@@ -354,7 +352,7 @@ query.Configure(cfg => cfg
 ### ViewQueryResponse<>
 All queries will return a `ViewQueryResponse<>`. It could take any form of the following:
 
-- `JsonViewQueryResponse` - Each `row` in `response.Rows` will be represented as a JSON-string.
+- `ViewQueryResponse` - Each `row` in `response.Rows` will be represented as a JSON-string.
 - `ViewQueryResponse<string>` - Each `row` in `response.Rows` will be represented as a JSON-string.
 - `ViewQueryResponse<string[]>` - Each `row` in `response.Rows` will be represented as a JSON-string array.
 - `ViewQueryResponse<Album>` - Each `row` in `response.Rows` will be represented as an entity.
@@ -362,52 +360,68 @@ All queries will return a `ViewQueryResponse<>`. It could take any form of the f
 - `ViewQueryResponse<dynamic>` - Each `row` in `response.Rows` will be represented as an dynamic object.
 - `ViewQueryResponse<int>` - E.g. if you have a reduce that returns e.g. the sum of some mapped values.
 
-The response also contains information about: `TotalRowCount, Offset, RowCount`; which could be used for paging etc.
+If you configure the query to `IncludeDocs` you can also make use of the generic overload that lets you specify the type of the returned `Value` and the `IncludedDoc`.
+
+The response also contains information about: `TotalRowCount, Offset, RowCount` etc.
 
 ### Query for JSON-string
 In this sample I'm running a query where I define the result as `string`. This means that the artist's albums will be represented as one JSON document, representing an array of albums.
 
 ```csharp
-var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-JsonViewQueryResponse result = client.Views.Query(query);
+var query = new QueryViewRequest("artists", "albums").Configure(query => query
+    .Limit(5)
+    .Reduce(false));
+
+ViewQueryResponse result = await client.Views.QueryAsync(query);
 ```
 
 or by specifying the return type as `string`:
 
 ```csharp
-var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-ViewQueryResponse<string> result = client.Views.Query<string>(query);
+var query = new QueryViewRequest("artists", "albums").Configure(query => query
+    .Limit(5)
+    .Reduce(false));
+
+ViewQueryResponse<string> result = await client.Views.QueryAsync<string>(query);
 ```
 
 ### Query for JSON-string[]
 In this sample I'm running a query where I define the result as `string[]`. This means that the artist's albums will be represented as an array of JSON documents.
 
 ```csharp
-var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-ViewQueryResponse<string[]> result = client.Views.Query<string[]>(query);
+var query = new QueryViewRequest("artists", "albums").Configure(query => query
+    .Limit(5)
+    .Reduce(false));
+
+ViewQueryResponse<string[]> result = await client.Views.QueryAsync<string[]>(query);
 ```
 
 ### Query for Album[]
 In this sample I'm running a query where I define the result as `Album[]`. This means that the artist's albums will be represented as an array of `Album` entities.
 
 ```csharp
-var query = new ViewQuery("artists", "albums").Configure(o => o.Limit(5).Reduce(false));
-ViewQueryResponse<Album[]> result = client.Views.Query<Album[]>(query);
+var query = new QueryViewRequest("artists", "albums").Configure(query => query
+    .Limit(5)
+    .Reduce(false));
+
+ViewQueryResponse<Album[]> result = await client.Views.QueryAsync<Album[]>(query);
 ```
 
 ### Query for Album[] using inline query
 In this sample I'm running a query where I define the result as `Album[]`. This means that the artist's albums will be represented as an array of `Album` entities.
 
 ```csharp
-ViewQueryResponse<Album[]> result = client.Views.Query<Album[]>("artists", "albums", cfg => cfg.Limit(5).Reduce(false));
+ViewQueryResponse<Album[]> result = await client.Views.QueryAsync<Album[]>("artists", "albums", query => query
+    .Limit(5)
+    .Reduce(false));
 ```
 
 ## System views
-If you want to consume one of the built-in CouchDb system views, use the `SystemViewQuery`. Here's a sample of consuming the view `all_docs`:
+If you want to consume one of the built-in CouchDb system views, use the `QuerySystemViewRequest`. Here's a sample of consuming the view `all_docs`:
 
 ```csharp
-var query = new SystemViewQuery("_all_docs");
-var response = Client.Views.Query<dynamic>(query);
+var query = new QuerySystemViewRequest("_all_docs");
+var response = await client.Views.QueryAsync<dynamic>(query);
 ```
 
 ## Attachments ##
@@ -417,44 +431,44 @@ From `v0.7.0` there's simple support for explicitly working with attachments. Th
 If you don't provide a document revision (`_rev`), CouchDb will create the document for you. If you provide a specific `_rev` you will get an error if there's no document matching the sent `_id` and `_rev`.
 
 ```csharp
-	var putCmd = new PutAttachmentCommand(
-	    "myDocId",
-	    "myAttachmentName",
-	    HttpContentTypes.Text,
-	    bytes);
-	
-	client.Attachments.Put(putCmd);
+var request = new PutAttachmentRequest(
+    "myDocId",
+    "myAttachmentName",
+    HttpContentTypes.Text,
+    bytes);
+
+await client.Attachments.PutAsync(request);
 ```
 
 ```csharp
-	var putCmd = new PutAttachmentCommand(
-	    "myDocId",
-	    "a-valid-docRev",
-	    "myAttachmentName",
-	    HttpContentTypes.Text,
-	    bytes);
-	
-	client.Attachments.Put(putCmd);
+var request = new PutAttachmentRequest(
+    "myDocId",
+    "a-valid-docRev",
+    "myAttachmentName",
+    HttpContentTypes.Text,
+    bytes);
+
+await client.Attachments.PutAsync(putCmd);
 ```
 
 ### GET Attachment ###
 You get the attachment using the document `_id` and `attachmentName` and optionally the document `_rev`.
 
 ```csharp
-AttachmentResponse response = client.Attachments.Get('docId', 'myAttachmentName');
+AttachmentResponse response = await client.Attachments.GetAsync('docId', 'myAttachmentName');
 ```
 
 or for a specific document revision:
 
 ```csharp
-AttachmentResponse response = client.Attachments.Get("myDocId", "a-valid-docRev", "myAttachmentName");
+AttachmentResponse response = await client.Attachments.GetAsync("myDocId", "a-valid-docRev", "myAttachmentName");
 ```
 
-or using the `GetAttachmentCommand`:
+or using the `GetAttachmentRequest`:
 
 ```csharp
-GetAttachmentCommand cmd = new GetAttachmentCommand("myDocId", ["a-valid-docRev"], "myAttachmentName");
-AttachmentResponse response = client.Attachments.Get(cmd);
+GetAttachmentRequest request = new GetAttachmentRequest("myDocId", ["a-valid-docRev"], "myAttachmentName");
+AttachmentResponse response = await client.Attachments.GetAsync(cmd);
 ```
 
 You access the bytes for the attachment via `response.Content`.
@@ -463,28 +477,28 @@ You access the bytes for the attachment via `response.Content`.
 You delete an attachment by specifying the document `_id`, `_rev` and the `attachmentName`:
 
 ```csharp
-DocumentHeaderResponse response = client.Attachments.Delete("myDocId", "myDocRev", "myAttachmentName");
+DocumentHeaderResponse response = await client.Attachments.DeleteAsync("myDocId", "myDocRev", "myAttachmentName");
 ```
 
-or using the `DeleteAttachmentCommand`:
+or using the `DeleteAttachmentRequest`:
 
 ```csharp
-DeleteAttachmentCommand cmd = new DeleteAttachmentCommand("myDocId", "myDocRev", "myAttachmentName");
-DocumentHeaderResponse response = client.Attachments.Delete(cmd);
+DeleteAttachmentRequest request = new DeleteAttachmentRequest("myDocId", "myDocRev", "myAttachmentName");
+DocumentHeaderResponse response = await client.Attachments.DeleteAsync(cmd);
 ```
 
 ## Bulk operations
 As of `v0.3.0` MyCouch supports simple bulk operations. Initially it works by using JSON representations of your documents. You use it like this:
 
 ```csharp
-var cmd = new BulkCommand()
+var request = new BulkRequest()
     .Delete("someId", "someRev")
     .Delete("someId", "someRev")
     .Include(newJsonDoc1)
     .Include(newJsonDoc2)
     .Include(existingJsonDoc);
 
-BulkResponse r = client.Documents.Bulk(cmd);
+BulkResponse response = await client.Documents.BulkAsync(request);
 ```
 
 ## Copy & Replace
@@ -492,26 +506,26 @@ From v0.4.0 you can use `Client.Documents.Copy` and `Client.Documents.Replace` t
 
 ### Copy
 ```csharp
-DocumentHeaderResponse response = client.Documents.Copy(srcId, newId);
+DocumentHeaderResponse response = await client.Documents.CopyAsync(srcId, newId);
 ```
 
 you can also copy a specific revision:
 
 ```csharp
-DocumentHeaderResponse response = client.Documents.Copy(srcId, srcRev, newId);
+DocumentHeaderResponse response = await client.Documents.CopyAsync(srcId, srcRev, newId);
 ```
 
 ### Replace
 Replace is actually just a `COPY` with the difference that the target document already exists and you then have to specify a `_rev` for the target as well.
 
 ```csharp
-ReplaceDocumentResponse response = client.Documents.Replace(srcId, trgId, trgRev);
+ReplaceDocumentResponse response = client.Documents.ReplaceAsync(srcId, trgId, trgRev);
 ```
 
 you can also copy a specific revision:
 
 ```csharp
-ReplaceDocumentResponse response = client.Documents.Replace(srcId, srcRev, trgId, trgRev);
+ReplaceDocumentResponse response = client.Documents.ReplaceAsync(srcId, srcRev, trgId, trgRev);
 ```
 
 ## Caching
