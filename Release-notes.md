@@ -12,9 +12,9 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component, can lead to a more intuitive API, it will be done until we reach `v1.0.0`. The goal is to have no more than `v0.20.x` before reaching `v1.0.0`.
 
 ## v0.15.0 - 2013-10-21
-Small release.
+Small release to simplify working with `HttpRequest` at the lowest level.
 
-[New]: The HttpRequest now gets a custom header `mycouch-type` and `mycouch-entitytype` (defined in `HttpRequest.CustomHeaders`) which could be used in the `IConnection` to perform additional logic before sending the actual request. NOTE! By default, these headers are removed right before sending them to e.g. CouchDb.
+[New]: The HttpRequest now gets a custom header `mycouch-type` and `mycouch-entitytype` (defined in `HttpRequest.CustomHeaders`) which could be used in the `IConnection` to perform additional logic before sending the actual request. NOTE! By default, these headers are removed right before sending them to e.g. CouchDb. [You can read an example use-case with Cloudant here.](http://danielwertheim.se/2013/10/21/how-to-customize-quorum-with-cloudant-using-mycouch/)
 
 ## v0.14.0 - 2013-10-17
 Main focus on `Changes feed` support. This is hopefully also the last "major" changes introduced of the public API, before going `v1.0.0`.
