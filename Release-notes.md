@@ -11,6 +11,11 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
 ## What's up with all the changes?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component, can lead to a more intuitive API, it will be done until we reach `v1.0.0`. The goal is to have no more than `v0.20.x` before reaching `v1.0.0`.
 
+## v0.16.0 - 2013-10-22
+Small release to support inheritance for entities.
+
+[New]: You can now have a `ModelId` and `ModelRev` defined in a base-class named: `[ClassName]Id` or `[ClassName]Rev`. This was raised by user request: [https://github.com/danielwertheim/mycouch/issues/12](read)
+
 ## v0.15.0 - 2013-10-21
 Small release to simplify working with `HttpRequest` at the lowest level.
 
