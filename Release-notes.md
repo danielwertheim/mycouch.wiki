@@ -14,7 +14,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 ## v0.16.0 - 2013-10-22
 Small release to support inheritance for entities.
 
-[New]: You can now have a `ModelId` and `ModelRev` defined in a base-class named: `[ClassName]Id` or `[ClassName]Rev`. This was raised by user request: [https://github.com/danielwertheim/mycouch/issues/12](read)
+[New]: You can now have a `ModelId` and `ModelRev` defined in a base-class named: `[ClassName]Id` or `[ClassName]Rev`. This was raised by user request: [read](https://github.com/danielwertheim/mycouch/issues/12)
 
 ## v0.15.0 - 2013-10-21
 Small release to simplify working with `HttpRequest` at the lowest level.
