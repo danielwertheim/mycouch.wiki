@@ -542,13 +542,13 @@ I will just show you the Normal request, since the one using long polling is iss
 using (var client = new Client("http://localhost:5984/samples"))
 {
     //Specify the feed. If left out, the default one in CouchDb will be used
-	//You can also specify Since, Heartbeat, IncludeDocs etc.
-	var getChangesRequest = new GetChangesRequest { Feed = ChangesFeed.Normal };
-	var changes = client.Changes.GetAsync(getChangesRequest).Result;
-	
-	//The resulting response contains a bunch of info, lets just pick sequence.
-	foreach (var row in changes.Results)
-		Console.WriteLine(row.Seq);
+    //You can also specify Since, Heartbeat, IncludeDocs etc.
+    var getChangesRequest = new GetChangesRequest { Feed = ChangesFeed.Normal };
+    var changes = client.Changes.GetAsync(getChangesRequest).Result;
+    
+    //The resulting response contains a bunch of info, lets just pick sequence.
+    foreach (var row in changes.Results)
+        Console.WriteLine(row.Seq);
 }
 ```
 
@@ -558,28 +558,28 @@ The Continuous feed will keep the request open and continuously get data from th
 ```csharp
 using (var client = new Client("http://localhost:5984/samples"))
 {
-	var getChangesRequest = new GetChangesRequest
-	{
-		Feed = ChangesFeed.Continuous,
-		Since = 50, //Optional: FROM WHAT SEQUENCE DO WE WANT TO START CONSUMING
-		Heartbeat = 3000 //Optional: LET COUCHDB SEND A I AM ALIVE BLANK ROW EACH ms
-	};
+    var getChangesRequest = new GetChangesRequest
+    {
+        Feed = ChangesFeed.Continuous,
+        Since = 50, //Optional: FROM WHAT SEQUENCE DO WE WANT TO START CONSUMING
+        Heartbeat = 3000 //Optional: LET COUCHDB SEND A I AM ALIVE BLANK ROW EACH ms
+    };
 
-	var cancellation = new CancellationTokenSource();
-	client.Changes.GetAsync(
-		getChangesRequest,
-		data => Console.WriteLine(data),
-		cancellation.Token);
+    var cancellation = new CancellationTokenSource();
+    client.Changes.GetAsync(
+        getChangesRequest,
+        data => Console.WriteLine(data),
+        cancellation.Token);
 
-	Console.ReadLine();
+    Console.ReadLine();
 
-	//LETS CAUSE SOME CHANGES AND SEE THEM ARIVE ASYNCHRONOUSLY
-	client.Documents.PostAsync("{\"value\": 1}");
-	client.Documents.PostAsync("{\"value\": 2}");
+    //LETS CAUSE SOME CHANGES AND SEE THEM ARIVE ASYNCHRONOUSLY
+    client.Documents.PostAsync("{""value"": 1}");
+    client.Documents.PostAsync("{""value"": 2}");
 
-	Console.ReadLine();
+    Console.ReadLine();
 
-	cancellation.Cancel();
+    cancellation.Cancel();
 }
 ```
 
