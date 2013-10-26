@@ -528,6 +528,61 @@ you can also copy a specific revision:
 ReplaceDocumentResponse response = client.Documents.ReplaceAsync(srcId, srcRev, trgId, trgRev);
 ```
 
+## Consume the Changes feed
+From `v0.15.0` MyCouch has a specific request builtin for supporting consuming data from the CouchDb Changes feed. It supports: `Normal, LongPolling and Continuous`.
+
+### Normal and Longpolling
+I will just show you the Normal request, since the one using long polling is issued in the exact same way, apart from that you have to specify `Feed = ChangesFeed.Longpoll` instead of `ChangesFeed.Normal`.
+
+`ChangesFeed.Normal` - will perform the request and return the response immediately.
+
+`ChangesFeed.Longpoll`- will perform the request and return the response the next time changes occur.
+
+```csharp
+using (var client = new Client("http://localhost:5984/samples"))
+{
+    //Specify the feed. If left out, the default one in CouchDb will be used
+	//You can also specify Since, Heartbeat, IncludeDocs etc.
+	var getChangesRequest = new GetChangesRequest { Feed = ChangesFeed.Normal };
+	var changes = client.Changes.GetAsync(getChangesRequest).Result;
+	
+	//The resulting response contains a bunch of info, lets just pick sequence.
+	foreach (var row in changes.Results)
+		Console.WriteLine(row.Seq);
+}
+```
+
+### Continuous feed
+The Continuous feed will keep the request open and continuously get data from the changes feed as it occurs. You consume it using the overload that takes an `CancellationToken` and also need to specify: `Feed = ChangesFeed.Continuous`. You can also specify a `Heartbeat` value so that it provides you with empty lines at every heartbeat so that you still know it is alive.
+
+```csharp
+using (var client = new Client("http://localhost:5984/samples"))
+{
+	var getChangesRequest = new GetChangesRequest
+	{
+		Feed = ChangesFeed.Continuous,
+		Since = 50, //Optional: FROM WHAT SEQUENCE DO WE WANT TO START CONSUMING
+		Heartbeat = 3000 //Optional: LET COUCHDB SEND A I AM ALIVE BLANK ROW EACH ms
+	};
+
+	var cancellation = new CancellationTokenSource();
+	client.Changes.GetAsync(
+		getChangesRequest,
+		data => Console.WriteLine(data),
+		cancellation.Token);
+
+	Console.ReadLine();
+
+	//LETS CAUSE SOME CHANGES AND SEE THEM ARIVE ASYNCHRONOUSLY
+	client.Documents.PostAsync("{\"value\": 1}");
+	client.Documents.PostAsync("{\"value\": 2}");
+
+	Console.ReadLine();
+
+	cancellation.Cancel();
+}
+```
+
 ## Caching
 Text
 
