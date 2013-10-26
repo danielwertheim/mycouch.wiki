@@ -583,6 +583,8 @@ using (var client = new Client("http://localhost:5984/samples"))
 }
 ```
 
+You can also perform the requests above by using `client.Perform(GetChangesRequest request)` and `client.Perform(GetChangesRequest request, Action<string> onRead, CancellationToken token)`.
+
 ## Caching
 Text
 
