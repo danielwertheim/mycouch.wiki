@@ -6,7 +6,7 @@ Are you missing a feature or just want to help out? To maximize the chances of g
 
 **2)** Create a `feature` branch from the `develop` branch: `git checkout -b my-feature-branch develop`
 
-**3)** In the root there's a Powershell script: `setup-devenv.ps1`; which will download and install NuGets.
+**3)** **No NuGet packages are checked in**. If you are using the latest version of NuGet (v2.7.4+) you should be able to just build and the packages will be restored. If not, then in the root there's a Powershell script: `setup-devenv.ps1`; which will download and install NuGets.
 
 Usage:
 
