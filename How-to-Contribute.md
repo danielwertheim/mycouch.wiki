@@ -18,7 +18,7 @@ or
 
 For the script to work, you need to have [the NuGet command line](http://nuget.codeplex.com/releases) `(NuGet.exe) registrered in the environment path`, or you need to tweak the script so it knows where it will find your NuGet.exe.
 
-**4)** Tests (both unit tests and integration tests) are written using `MSTest` with `Fluent Assertions` for assertions.
+**4)** Tests (both unit tests and integration tests) are written using `xUnit` with `Fluent Assertions` for assertions.
 
 ## Work, work, work...
 * Please, try to keep your changes small and focused. Small commits are preferred.
