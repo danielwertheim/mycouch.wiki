@@ -25,6 +25,7 @@
 * [Attachments](wiki/documentation#attachments)
 * [Bulk operations](wiki/documentation#bulk-operations)
 * [Copy & Replace](wiki/documentation#copy--replace)
+* [Consume the Changes feed](wiki/documentation#consume-the-changes-feed)
 * [Caching](wiki/documentation#caching)
 * [Samples](wiki/documentation#samples)
 
