@@ -11,15 +11,22 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
 ## What's up with all the changes?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component, can lead to a more intuitive API, it will be done until we reach `v1.0.0`. The goal is to have no more than `v0.20.x` before reaching `v1.0.0`.
 
+## v0.17.0 - 2013-10-xx
+**NOTE! THIS IS AN UPCOMING RELEASE**
+
+- [Fix]: `Stale` for View queries where formatted incorrectly.
+- [New]: New NuGet package `MyCouch.Cloudant` which contains cloudant specific features. The first feature to be released is support for Lucene searches according to [Cloudant docs](https://cloudant.com/for-developers/search/).
+- [Changed]: QueryViewRequest.View is now named QueryViewRequest.ViewIdentity
+
 ## v0.16.0 - 2013-10-22
 Small release to support inheritance for entities.
 
-[New]: You can now have a `ModelId` and `ModelRev` defined in a base-class named: `[ClassName]Id` or `[ClassName]Rev`. This was raised by user request: [read](https://github.com/danielwertheim/mycouch/issues/12)
+- [New]: You can now have a `ModelId` and `ModelRev` defined in a base-class named: `[ClassName]Id` or `[ClassName]Rev`. This was raised by user request: [read](https://github.com/danielwertheim/mycouch/issues/12)
 
 ## v0.15.0 - 2013-10-21
 Small release to simplify working with `HttpRequest` at the lowest level.
 
-[New]: The HttpRequest now gets a custom header `mycouch-type` and `mycouch-entitytype` (defined in `HttpRequest.CustomHeaders`) which could be used in the `IConnection` to perform additional logic before sending the actual request. NOTE! By default, these headers are removed right before sending them to e.g. CouchDb. [You can read an example use-case with Cloudant here.](http://danielwertheim.se/2013/10/21/how-to-customize-quorum-with-cloudant-using-mycouch/)
+- [New]: The HttpRequest now gets a custom header `mycouch-type` and `mycouch-entitytype` (defined in `HttpRequest.CustomHeaders`) which could be used in the `IConnection` to perform additional logic before sending the actual request. NOTE! By default, these headers are removed right before sending them to e.g. CouchDb. [You can read an example use-case with Cloudant here.](http://danielwertheim.se/2013/10/21/how-to-customize-quorum-with-cloudant-using-mycouch/)
 
 ## v0.14.0 - 2013-10-17
 Main focus on `Changes feed` support. This is hopefully also the last "major" changes introduced of the public API, before going `v1.0.0`.
