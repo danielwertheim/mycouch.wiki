@@ -8,9 +8,10 @@ Basically you need two things:
   * NetCore4.5 (Windows store apps).
 
 ## Using Cloudant
-From `v0.10.0` **MyCouch aims at being best buddy with** [Cloudant](http://www.cloudant.com). All tests are executed against a multitenant hosted database with Cloudant. There are planed Cloudant specific features, which will reside in a specific package.
+From `v0.17.0` there is a [Cloudant specific NuGet package](https://nuget.org/packages/MyCouch.Cloudant) that provides support for some [Cloudant](http://www.cloudant.com) specific features like support for [Lucene searches](https://cloudant.com/for-developers/search/).
 
-You can read a blog post about it: [MyCouch says hello to Cloudant](http://danielwertheim.se/2013/08/26/mycouch-says-hello-to-cloudant/)
+**External read:**
+- [MyCouch says hello to Cloudant](http://danielwertheim.se/2013/08/26/mycouch-says-hello-to-cloudant/)
 
 ## Install CouchDb and Getting started with MyCouch
 It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDb and C# using MyCouch on Windows"](http://daniel.wertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
@@ -19,6 +20,10 @@ It really is a breeze. Takes like 5min to get a single node up and running. Just
 [MyCouch is distributed via NuGet](https://nuget.org/packages/MyCouch). Just type:
 
     install-package mycouch
+
+And from `v0.17.0` there's a [Cloudant specific NuGet package](https://nuget.org/packages/MyCouch.Cloudant) that brings support for some additional features like [Lucene searches](https://cloudant.com/for-developers/search/).
+
+    install-package mycouch.cloudant
 
 ## Get connected
 After installing the NuGet, just create an instance of `MyCouch.Client` and pass it the URL of your database.
