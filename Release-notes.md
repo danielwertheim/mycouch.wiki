@@ -8,11 +8,15 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
 
     install-package mycouch
 
+or if you want support for Cloudant specific features:
+
+    install-package mycouch.cloudant
+
 ## Why not v1.0.0?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`. How-ever, after `v0.14.0` the breaking changes have been reduced and are expected to be kept really small, hopefully none and it feels like the `v1.0.0` is closing in.
 
-## v0.17.0 - 2013-10-xx
-**NOTE! THIS IS AN UPCOMING RELEASE**
+## v0.17.0 - 2013-10-30
+This realease has been about getting MyCouch.Cloudant out, with support for Lucene Searches.
 
 - [Fix]: `Stale` for View queries where formatted incorrectly.
 - [New]: New NuGet package `MyCouch.Cloudant` which contains cloudant specific features. The first feature to be released is support for Lucene searches according to [Cloudant docs](https://cloudant.com/for-developers/search/).
