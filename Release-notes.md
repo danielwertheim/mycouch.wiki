@@ -17,6 +17,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 - [Fix]: `Stale` for View queries where formatted incorrectly.
 - [New]: New NuGet package `MyCouch.Cloudant` which contains cloudant specific features. The first feature to be released is support for Lucene searches according to [Cloudant docs](https://cloudant.com/for-developers/search/).
 - [Changed]: QueryViewRequest.View is now named QueryViewRequest.ViewIdentity
+- [Changed]: All fields that represents a `sequence` like `last_seq` in a Change feed response, is now treated as a `string`. This since Cloudant has the notion of a `bookmark` which is a string. And this will also be more future proof.
 
 ## v0.16.0 - 2013-10-22
 Small release to support inheritance for entities.
