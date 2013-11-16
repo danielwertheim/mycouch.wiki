@@ -15,6 +15,12 @@ or if you want support for Cloudant specific features:
 ## Why not v1.0.0?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`. How-ever, after `v0.14.0` the breaking changes have been reduced and are expected to be kept really small, hopefully none and it feels like the `v1.0.0` is closing in.
 
+## v0.17.1 - 2013-11-XX
+**NOTE!** This is an **upcoming release**.
+
+- [Fix]: Enums are now seraialized as strings.
+- [Fix]: When creating a query on keys, enums where not formatted correctly.
+
 ## v0.17.0 - 2013-10-30
 This realease has been about getting MyCouch.Cloudant out, with support for Lucene Searches.
 
