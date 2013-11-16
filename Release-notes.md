@@ -18,7 +18,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 ## v0.17.1 - 2013-11-XX
 **NOTE!** This is an **upcoming release**.
 
-- [Fix]: Enums are now seraialized as strings.
+- [Fix/changed]: Enums are now seraialized as strings. If you want to treat it as numeric, use the bootstraper to inject a custom serialization configuration: https://github.com/danielwertheim/mycouch/wiki/documentation#bootstraping
 - [Fix]: When creating a query on keys, enums where not formatted correctly.
 
 ## v0.17.0 - 2013-10-30
