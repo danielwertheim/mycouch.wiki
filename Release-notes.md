@@ -17,7 +17,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 
 ## v0.18.0 - 2013-11-XX
 **NOTE!** This is an **upcoming release**.
-This was intended to be a pure fix release, hence `v0.17.1` but since upgrade to VS2013 and me not adding the extension to keep supporting Windows Store 8 apps and only Windows store 8.1 apps, this release has updated the Windows store lib to 8.1. IF YOU WANT 8.0, please let me know.
+**This was intended to be a pure fix release**, hence `v0.17.1` but since upgrade to VS2013 and me not adding the extension to keep supporting Windows Store 8 apps and only Windows store 8.1 apps, this release has updated the Windows store lib to 8.1. IF YOU WANT 8.0, please let me know.
 
 - [Fix/Changed]: Enums are now seraialized as strings. If you want to treat it as numeric, use the bootstraper to inject a custom serialization configuration: https://github.com/danielwertheim/mycouch/wiki/documentation#bootstraping
 - [Fix]: When creating a query on keys, enums where not formatted correctly.
