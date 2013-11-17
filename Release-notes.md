@@ -21,7 +21,7 @@ This was intended to be a pure fix release, hence `v0.17.1` but since upgrade to
 
 - [Fix/Changed]: Enums are now seraialized as strings. If you want to treat it as numeric, use the bootstraper to inject a custom serialization configuration: https://github.com/danielwertheim/mycouch/wiki/documentation#bootstraping
 - [Fix]: When creating a query on keys, enums where not formatted correctly.
-- [Changed]: Windows store lib has been updated to target 8.1 and not 8.0. Please let me know if you need 8.0 support.
+- [Changed]: Windows store lib has been updated to target 8.1 and not 8.0. **Please let me know if you need 8.0 support**.
 
 ## v0.17.0 - 2013-10-30
 This realease has been about getting MyCouch.Cloudant out, with support for Lucene Searches.
