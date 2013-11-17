@@ -15,11 +15,13 @@ or if you want support for Cloudant specific features:
 ## Why not v1.0.0?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`. How-ever, after `v0.14.0` the breaking changes have been reduced and are expected to be kept really small, hopefully none and it feels like the `v1.0.0` is closing in.
 
-## v0.17.1 - 2013-11-XX
+## v0.18.0 - 2013-11-XX
 **NOTE!** This is an **upcoming release**.
+This was intended to be a pure fix release, hence `v0.17.1` but since upgrade to VS2013 and me not adding the extension to keep supporting Windows Store 8 apps and only Windows store 8.1 apps, this release has updated the Windows store lib to 8.1. IF YOU WANT 8.0, please let me know.
 
-- [Fix/changed]: Enums are now seraialized as strings. If you want to treat it as numeric, use the bootstraper to inject a custom serialization configuration: https://github.com/danielwertheim/mycouch/wiki/documentation#bootstraping
+- [Fix/Changed]: Enums are now seraialized as strings. If you want to treat it as numeric, use the bootstraper to inject a custom serialization configuration: https://github.com/danielwertheim/mycouch/wiki/documentation#bootstraping
 - [Fix]: When creating a query on keys, enums where not formatted correctly.
+- [Changed]: Windows store lib has been updated to target 8.1 and not 8.0. Please let me know if you need 8.0 support.
 
 ## v0.17.0 - 2013-10-30
 This realease has been about getting MyCouch.Cloudant out, with support for Lucene Searches.
