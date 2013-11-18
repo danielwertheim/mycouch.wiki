@@ -15,9 +15,8 @@ or if you want support for Cloudant specific features:
 ## Why not v1.0.0?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`. How-ever, after `v0.14.0` the breaking changes have been reduced and are expected to be kept really small, hopefully none and it feels like the `v1.0.0` is closing in.
 
-## v0.18.0 - 2013-11-17
-**NOTE!** This is an **upcoming release**.
-**This was intended to be a pure fix release**, hence `v0.17.1` but since upgrade to VS2013 and me not adding the extension to keep supporting Windows Store 8 apps and only Windows store 8.1 apps, this release has updated the Windows store lib to 8.1. IF YOU WANT 8.0, please let me know.
+## v0.18.0, v0.19.0 - 2013-11-17
+**This was intended to be a pure fix release**, hence `v0.17.1` but since upgrade to VS2013 and me not adding the extension to keep supporting Windows Store 8 apps and only Windows store 8.1 apps, this release has updated the Windows store lib to 8.1. IF YOU WANT 8.0, please let me know. Also `v0.19.0` is the same codebase, just messed up some NuGet stuff.
 
 - [Fix/Changed]: Enums are now seraialized as strings. If you want to treat it as numeric, use the bootstraper to inject a custom serialization configuration: https://github.com/danielwertheim/mycouch/wiki/documentation#bootstraping
 - [Fix]: When creating a query on keys, enums where not formatted correctly.
