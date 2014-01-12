@@ -19,6 +19,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 **THIS IS AN UPCOMING RELEASE**
 
 - [Changed]: `$doctype` is now also injected for `Client.Documents` operations and not only `Client.Entities`.
+- [New]: `DocumentAttribute` can be used to provide meta-data like `DocType`, which will be used by the serializer to generated the `$doctype` value. If not specified, the `Type.Name` will be used instead.
 - [New]: `PostDocumentRequest` and `PutDocumentRequest` now has a bool `Batch` property that can be set to true to get [batch write behavior](http://docs.couchdb.org/en/latest/api/database/common.html?highlight=batch#api-doc-batch-writes).
 
 ## v0.18.0, v0.19.0 - 2013-11-17
