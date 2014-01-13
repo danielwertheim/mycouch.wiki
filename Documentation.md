@@ -432,7 +432,7 @@ var response = await client.Views.QueryAsync<dynamic>(query);
 ## Attachments ##
 From `v0.7.0` there's simple support for explicitly working with attachments. This is exposed via `client.Attachments`. There's support for: `PUT`, `GET` and `DELETE`.
 
-### Remarks ###
+### Attachment remarks ###
 Please note, that currently, when pulling out a document that has an `_attachments` stub; you need to keep this intact. If you would persist it without this member, the attachments will not be associated with the document anymore.
 
 ### PUT Attachment ###
