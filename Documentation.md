@@ -189,7 +189,7 @@ Please not that order is important. Hence `_rev` has more precedence than `Rev`.
 This is something you can override, by injecting a custom implementation of `IEntityMember` and assign them to the `Client.EntityReflector`.
 
 #### $doctype
-When storing an entity or document (via `Client.Entities` or `Client.Documents`, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
+When storing an entity (not applicable for [anonymous types](http://msdn.microsoft.com/en-us/library/bb397696.aspx)) or document (via `Client.Entities` or `Client.Documents`, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
 
 From `v0.20.0` you can tweak this in different ways. Either a simple class attribute: `DocumentAttribute.DocType`. You can also configure to inject a custom implementation of `IDocumentSerializationMetaProvider` (is injected to the `DocumentSerializer` or `EntitySerializer`. It provides meta data about documents and entities for the serializers. The third option would be to hook in a custom `IDocTypeSerializationConvention` that lives in `SerlalizationConfiguration.Conventions`.
 
