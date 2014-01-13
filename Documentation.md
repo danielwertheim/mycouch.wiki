@@ -231,9 +231,9 @@ But if you would have assigned a value upfront, e.g. "SomeArtist1" and made a ca
 **Independent of what strategy you choose**, ensure to **write your views against** `_id` and not the property name of the property that holds the `_id` value in your entity.
 
 ## Serialization
-The serializer used (which you can switch) is the flexible [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json) serializer. If you want to use it directly, you can access it via: `Client.Serializer`.
+The serializer used (which you can switch) is the flexible [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json) serializer. If you want to use it directly, you can access it via: `Client.Serializer`, `Client.Documents.Serializer` or `Client.Entities.Serializer`. From `v0.20.0` all these three serializer exists. The first one has no conventions, while the last one has most conventions, like injecting `$doctype`, extracting `_id` and `_rev` from many different naming conventions.
 
-Since using this serializer, you could deserialize to `dynamic` types.
+Using the Newtonsoft JSON.Net serializer, you could easily e.g. deserialize to `dynamic` types.
 
 ```csharp
 var getResponse = client.Documents.Get("someId");
