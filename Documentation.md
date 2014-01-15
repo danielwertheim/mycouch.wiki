@@ -10,11 +10,13 @@ Basically you need two things:
 ## Using Cloudant
 From `v0.17.0` there is a [Cloudant specific NuGet package](https://nuget.org/packages/MyCouch.Cloudant) that provides support for some [Cloudant](http://www.cloudant.com) specific features like support for [Lucene searches](https://cloudant.com/for-developers/search/).
 
-**External read:**
+### External readings ###
 - [MyCouch says hello to Cloudant](http://danielwertheim.se/2013/08/26/mycouch-says-hello-to-cloudant/)
+- [A quick introduction to Lucene Searches in Cloudant using MyCouch](http://danielwertheim.se/2013/11/01/a-quick-introduction-to-lucene-searches-in-cloudant-using-mycouch/)
+- [How to customize Quorum with Cloudant using MyCouch](http://danielwertheim.se/2013/10/21/how-to-customize-quorum-with-cloudant-using-mycouch/)
 
 ## Install CouchDb and Getting started with MyCouch
-It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDb and C# using MyCouch on Windows"](http://daniel.wertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
+It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDb and C# using MyCouch on Windows"](http://danielwertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
 
 ## Install using NuGet
 [MyCouch is distributed via NuGet](https://nuget.org/packages/MyCouch). Just type:
