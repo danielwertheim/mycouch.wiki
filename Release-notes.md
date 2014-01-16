@@ -15,8 +15,8 @@ or if you want support for Cloudant specific features:
 ## Why not v1.0.0?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`. How-ever, after `v0.14.0` the breaking changes have been reduced and are expected to be kept really small, hopefully none and it feels like the `v1.0.0` is closing in.
 
-## v0.20.0 - 2014-01-xx
-**THIS IS AN UPCOMING RELEASE**
+## v0.20.0 - 2014-01-16
+This release has mostly been about enabling more meta-data in documents.
 
 - [Changed]: `$doctype` is now also injected for `Client.Documents` operations and not only `Client.Entities`. [More info](documentation#doctype)
 - [Changed]: `$doctype` will not be injected for anonymous types. [More info](documentation#doctype)
