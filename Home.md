@@ -6,7 +6,7 @@
 
 ## Other projects
 Some other MyCouch projects:
-* [MyCouch.AspNet.Identity - an ASP.Net identity provider for CouchDb and Cloudant](https://github.com/danielwertheim/mycouch.aspnet.identity)
+* [MyCouch.AspNet.Identity](https://github.com/danielwertheim/mycouch.aspnet.identity) - an ASP.Net identity provider for CouchDb and Cloudant
 
 ## Documentation
 * [Prerequisites](wiki/documentation#prerequisites)
