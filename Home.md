@@ -4,6 +4,10 @@
 * [How-to contribute](wiki/how-to-contribute)
 * [CouchDb resources](wiki/couchdb-resources)
 
+## Other projects
+Some other MyCouch projects:
+* [MyCouch.AspNet.Identity - an ASP.Net identity provider for CouchDb and Cloudant](https://github.com/danielwertheim/mycouch.aspnet.identity)
+
 ## Documentation
 * [Prerequisites](wiki/documentation#prerequisites)
 * [Using Cloudant](wiki/documentation#using-cloudant)
