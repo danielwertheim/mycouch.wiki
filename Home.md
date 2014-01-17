@@ -32,6 +32,3 @@ Some other MyCouch projects:
 * [Consume the Changes feed](wiki/documentation#consume-the-changes-feed)
 * [Caching](wiki/documentation#caching)
 * [Samples](wiki/documentation#samples)
-
-## How-to's
-Nothing yet. Feel free to contribute with samples, links etc. on how to e.g model and design for specific scenarios etc.
