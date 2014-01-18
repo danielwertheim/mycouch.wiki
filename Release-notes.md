@@ -19,6 +19,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 **NOTE!** This is an upcoming release.
 
 - [Fix]: '$doctype' was included as empty value if anonymous type. Should not be included at all for anonymous types.
+- [Fix]: `PUT` now accepts id's with chars that should be escaped, e.g. `_design/some_name`.
 - [New]: Added simple helpers to `ViewQueryResponse.Row`, which lets you read the `Key` in different formats.
 - [Changed]: IClient is now IMyCouchClient
 - [Changed]: Client is now MyCouchClient
