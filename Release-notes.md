@@ -16,7 +16,7 @@ or if you want support for Cloudant specific features:
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`.
 
 ## v0.21.0 - 2014-01-XX Upcoming release
-**NOTE!** This is an upcoming release.
+**NOTE!** This is an upcoming release. Focus has been on making names more "friendly" in setting the context as well as some small fixes.
 
 - [Fix]: '$doctype' was included as empty value if anonymous type. Should not be included at all for anonymous types.
 - [Fix]: `PUT` now accepts id's with chars that should be escaped, e.g. `_design/some_name`.
