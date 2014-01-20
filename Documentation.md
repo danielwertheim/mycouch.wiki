@@ -1,8 +1,8 @@
 ## Prerequisites
 Basically you need two things:
 
-* Access to a running CouchDb server or [Cloudant](http://www.cloudant.com) hosted database.
-* An app that can run .Net code (.Net4.0, .Net4.5, NetCore4.5) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
+* Access to a running [CouchDb server](http://couchdb.apache.org/) or [Cloudant](http://www.cloudant.com) hosted database.
+* An app that can run .Net code (.Net4.0, .Net4.5, Win store NetCore4.5.1) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
   * Net4.0
   * Net4.5
   * NetCore4.5 (Windows store apps).
@@ -31,7 +31,7 @@ And from `v0.17.0` there's a [Cloudant specific NuGet package](https://nuget.org
 After installing the NuGet, just create an instance of `MyCouch.Client` and pass it the URL of your database.
 
 ```csharp
-using (var client = new Client("http://127.0.0.1:5984/test"))
+using (var client = new MyCouchClient("http://127.0.0.1:5984/test"))
 {
     //Consume here
 }
@@ -44,7 +44,7 @@ var uriBuilder = new MyCouchUriBuilder("http://localhost:5984/")
     .SetDbName(TestConstants.TestDbName)
     .SetBasicCredentials("foob@r", "p@ssword");
 
-return new Client(uriBuilder.Build());
+return new MyCouchClient(uriBuilder.Build());
 ```
 
 ### Machine specific connection strings
@@ -61,7 +61,7 @@ From `v0.11.0`, if you are part of a team (or running multiple dev machines) and
 ```csharp
 var cnString = ConnectionString.Get("mycouchtests");
 
-return new Client(cnString);
+return new MyCouchClient(cnString);
 ```
 
 ### Authentication
@@ -73,13 +73,13 @@ If you have a username or password that needs to be encoded, you will either hav
 
 ```csharp
 //char @ = %40
-new Client("http://someuser:p%40ssword@localhost:5984/testdb")
+new MyCouchClient("http://someuser:p%40ssword@localhost:5984/testdb")
 ```
 
 or you can then either use `Uri.EscapeDataString` or the `MyCouchUriBuilder`:
 
 ```csharp
-new Client("http://someuser:" + Uri.EscapeDataString("p@ssword") + "@localhost:5984/testdb")
+new MyCouchClient("http://someuser:" + Uri.EscapeDataString("p@ssword") + "@localhost:5984/testdb")
 ```
 
 ```csharp
@@ -87,7 +87,7 @@ var uriBuilder = new MyCouchUriBuilder("http://localhost:5984/")
     .SetDbName(TestConstants.TestDbName)
     .SetBasicCredentials("someuser", "p@ssword");
 
-return new Client(uriBuilder.Build());
+return new MyCouchClient(uriBuilder.Build());
 ```
 
 ## Contextual client
@@ -114,7 +114,7 @@ Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs
 If you think the `Client` carries to much and want to compose your own, it's quite easy. Just pick the contextual module you want. Lets say you only want to work with native JSON and documents, you could make use of the `MyCouch.Contexts.Documents` class. You could easily have a look in the `ClientBootstraper` to see how it's bootstrapped, or you could use the bootstraper:
 
 ```c#
-var bootstraper = new ClientBootstraper();
+var bootstraper = new MyCouchClientBootstraper();
 
 using(var cn = new BasicHttpConnection("http://localhost:5984/samples"))
 {
@@ -153,7 +153,7 @@ The default implementation of `IClient`, `Client` has a very simple constructor:
 public Client(IConnection connection, ClientBootstraper bootstraper = null)
 ```
 
-The last and optional argument `bootstraper` lets you pass a `ClientBootstraper`. If you don't pass one, MyCouch will just create one using `new ClientBootstraper()`. You could how-ever, extend `ClientBootstraper` and pass in one of your own, or just create an instance of it and tweak it's public properties holding simple `Func<>` resolvers. **NOTE!** Please do have a look at the source code of it, so that you understand the scopes. E.g. always creating new `EntityReflector` would mess up some type caching and have negative effects on the performance.
+The last and optional argument `bootstraper` lets you pass a `ClientBootstraper`. If you don't pass one, MyCouch will just create one using `new MyCouchClientBootstraper()`. You could how-ever, extend `MyCouchClientBootstraper` and pass in one of your own, or just create an instance of it and tweak it's public properties holding simple `Func<>` resolvers. **NOTE!** Please do have a look at the source code of it, so that you understand the scopes. E.g. always creating new `EntityReflector` would mess up some type caching and have negative effects on the performance.
 
 ## Custom HTTP-Requests (IConnection)
 If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.SendAsync`. And then you can use e.g the `client.Serializer` and `client.Entities.Serializer` to work with data/content being passed with your custom requests or returned in the responses.
@@ -557,7 +557,7 @@ I will just show you the Normal request, since the one using long polling is iss
 `ChangesFeed.Longpoll`- will perform the request and return the response the next time changes occur.
 
 ```csharp
-using (var client = new Client("http://localhost:5984/samples"))
+using (var client = new MyCouchClient("http://localhost:5984/samples"))
 {
     //Specify the feed. If left out, the default one in CouchDb will be used
     //You can also specify Since, Heartbeat, IncludeDocs etc.
@@ -574,7 +574,7 @@ using (var client = new Client("http://localhost:5984/samples"))
 The Continuous feed will keep the request open and continuously get data from the changes feed as it occurs. You consume it using the overload that takes an `CancellationToken` and also need to specify: `Feed = ChangesFeed.Continuous`. You can also specify a `Heartbeat` value so that it provides you with empty lines at every heartbeat so that you still know it is alive.
 
 ```csharp
-using (var client = new Client("http://localhost:5984/samples"))
+using (var client = new MyCouchClient("http://localhost:5984/samples"))
 {
     var getChangesRequest = new GetChangesRequest
     {
