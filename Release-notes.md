@@ -20,6 +20,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 
 - [Fix]: '$doctype' was included as empty value if anonymous type. Should not be included at all for anonymous types.
 - [Fix]: `PUT` now accepts id's with chars that should be escaped, e.g. `_design/some_name`.
+- [Fix]: In some responses, if no `_id` was returned in the actual response, MyCouch tried to extract it from the requested resource by inspecting ut `URI`, this was also done in the case of a `POST`, which should not be done.
 - [New]: Added simple helpers to `ViewQueryResponse.Row`, which lets you read the `Key` in different formats.
 - [Changed]: IClient is now IMyCouchClient
 - [Changed]: Client is now MyCouchClient
