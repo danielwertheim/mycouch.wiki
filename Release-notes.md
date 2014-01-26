@@ -15,6 +15,11 @@ or if you want support for Cloudant specific features:
 ## Why not v1.0.0?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`.
 
+## v0.22.0 - 2014-02-xx
+**This is an UPCOMING RELEASE**.
+- [Changed]: `Client.Databases` is now `Client.Database` since it operates on the current database.
+- [New]: `Client.Database.CompactAsync()`
+
 ## v0.21.0 - 2014-01-20
 This is an upcoming release. Focus has been on making names more "friendly" in setting the context as well as some small fixes.
 
