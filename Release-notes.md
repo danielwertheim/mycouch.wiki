@@ -19,6 +19,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 **This is an UPCOMING RELEASE**.
 - [Changed]: `Client.Databases` is now `Client.Database` since it operates on the current database.
 - [New]: `Client.Database.CompactAsync()`
+- [New]: `Client.Database.ViewCleanUpAsync()`
 
 ## v0.21.0 - 2014-01-20
 This is an upcoming release. Focus has been on making names more "friendly" in setting the context as well as some small fixes.
