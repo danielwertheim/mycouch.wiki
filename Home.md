@@ -2,7 +2,7 @@
 * [Release notes](wiki/release-notes)
 * [Roadmap](https://trello.com/b/wuDUldwD/mycouch-main) - MyCouch's public Trello board
 * [How-to contribute](wiki/how-to-contribute)
-* [CouchDb resources](wiki/couchdb-resources)
+* [CouchDb & Cloudant resources](http://danielwertheim.se/couchdb-cloudant-resources/)
 
 ## Other projects
 Some other MyCouch projects:
