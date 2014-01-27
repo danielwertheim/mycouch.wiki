@@ -505,6 +505,9 @@ DeleteAttachmentRequest request = new DeleteAttachmentRequest("myDocId", "myDocR
 DocumentHeaderResponse response = await client.Attachments.DeleteAsync(cmd);
 ```
 
+## Batch mode writes (POST, PUT)
+As documented in the CouchDb docs: http://docs.couchdb.org/en/latest/api/database/common.html#batch-mode-writes. You can specify this by controlling the value of: `PostDocumentRequest.Batch = true|false` and `PutDocumentRequest.Batch = true|false`.
+
 ## Bulk operations
 As of `v0.3.0` MyCouch supports simple bulk operations. Initially it works by using JSON representations of your documents. You use it like this:
 
