@@ -18,6 +18,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 ## v0.22.0 - 2014-02-xx
 **This is an UPCOMING RELEASE**.
 - [Changed]: `Client.Databases` is now `Client.Database` since it operates on the current database.
+- [New]: `Client.Database.GetAsync()` where `Response.Content` will contain JSON with db-info.
 - [New]: `Client.Database.CompactAsync()`
 - [New]: `Client.Database.ViewCleanupAsync()`
 
