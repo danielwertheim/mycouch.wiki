@@ -27,6 +27,7 @@ Some other MyCouch projects:
 * [Views & Queries](wiki/documentation#wiki-views-and-queries)
 * [System views](wiki/documentation#wiki-system-views)
 * [Attachments](wiki/documentation#wiki-attachments)
+* [Batch mode writes (POST, PUT)](wiki/documentation#wiki-batch-mode-writes-post-put)
 * [Bulk operations](wiki/documentation#wiki-bulk-operations)
 * [Copy & Replace](wiki/documentation#wiki-copy--replace)
 * [Consume the Changes feed](wiki/documentation#wiki-consume-the-changes-feed)
