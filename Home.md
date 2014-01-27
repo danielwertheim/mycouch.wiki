@@ -23,7 +23,7 @@ Some other MyCouch projects:
 * [Documents vs Entities](wiki/documentation#wiki-documents-vs-entities)
 * [Serialization](wiki/documentation#wiki-serialization)
 * [The result is a response](wiki/documentation#wiki-the-result-is-a-response)
-* [Execute commands](wiki/documentation#wiki-execute)
+* [Client.PerformAsync](wiki/documentation#wiki-clientperformasync)
 * [Views & Queries](wiki/documentation#wiki-views-and-queries)
 * [System views](wiki/documentation#wiki-system-views)
 * [Attachments](wiki/documentation#wiki-attachments)
