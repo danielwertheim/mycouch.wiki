@@ -19,7 +19,7 @@ Some other MyCouch projects:
 * [Asynchronous](wiki/documentation#asynchronous)
 * [Modular - pick what you want](wiki/documentation#modular)
 * [Bootstraping](wiki/documentation#bootstraping)
-* [OMG! X is not supported! What shall I do? Custom HTTP-Requests](wiki/documentation#custom-http-requests-iconnection)
+* [OMG! X is not supported! What shall I do? Custom HTTP-Requests](wiki/documentation#wiki-custom-http-requests-iconnection)
 * [Documents vs Entities](wiki/documentation#documents-vs-entities)
 * [Serialization](wiki/documentation#serialization)
 * [The result is a response](wiki/documentation#the-result-is-a-response)
