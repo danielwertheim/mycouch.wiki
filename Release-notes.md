@@ -18,6 +18,10 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 ## v0.22.0 - 2014-02-xx
 **This is an UPCOMING RELEASE**.
 - [Changed]: `Client.Databases` is now `Client.Database` since it operates on the current database.
+- [Changed]: `Documents.ExistsAsync` is now `Documents.HeadAsync`. Exists is now part of an abstraction/simplification in the new `MyCouch.Abstractions.MyCouchStore`.
+- [Changed]: Internal changes to Responses and ResponseFactories.
+- [Changed]: `EntityResponses` now have `Content` instead of `Entity` as a property. The `Entity` property is marked as obsolete.
+- [New]: `MyCouch.Abstractions.MyCouchStore` simplified and opinionated abstraction over the `Client`.
 - [New]: `Client.Database.GetAsync()` where `Response.Content` will contain JSON with db-info.
 - [New]: `Client.Database.CompactAsync()`
 - [New]: `Client.Database.ViewCleanupAsync()`
