@@ -17,7 +17,12 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 
 ## v0.22.0 - 2014-03-xx
 **This is an UPCOMING RELEASE**.
-- [New]: `MyCouch.MyCouchStore` simplified and opinionated abstraction over a `IMyCouchClient`. Lets you work with entities and JSON directly without going via http-requests and http-responses.
+- [New]: `MyCouch.MyCouchStore` simplified and opinionated abstraction over a `IMyCouchClient`. Lets you work with entities and JSON directly without going via http-requests and http-responses. It also lets you query views, using `IObservable<>`. E.g:
+    - `s.StoreAsync(json):Task<DocumentHeader>`
+    - `s.StoreAsync<TEntity>(entity):Task<TEntity>`
+    - `s.GetByIdAsync(id, [rev]):Task<string>`
+    - `s.GetByIdAsync<TEntity>(id, [rev]):Task<TEntity>`
+    - `s.Query<TEntity>(query) : IObservable<Row<TEntity>>`
 - [New]: `Client.Database.GetAsync()` where `Response.Content` will contain JSON with db-info.
 - [New]: `Client.Database.CompactAsync()`
 - [New]: `Client.Database.ViewCleanupAsync()`
