@@ -18,7 +18,7 @@ Some other MyCouch projects:
 * [Authentication](wiki/documentation#wiki-authentication)
 * [Asynchronous](wiki/documentation#wiki-asynchronous)
 * [Modular - pick what you want](wiki/documentation#wiki-modular)
-* [Bootstraping](wiki/documentation#wiki-bootstraping)
+* [Bootstrapping](wiki/documentation#wiki-bootstrapping)
 * [OMG! X is not supported! What shall I do? Custom HTTP-Requests](wiki/documentation#wiki-custom-http-requests-iconnection)
 * [Documents vs Entities](wiki/documentation#wiki-documents-vs-entities)
 * [Serialization](wiki/documentation#wiki-serialization)
