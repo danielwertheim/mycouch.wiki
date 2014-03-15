@@ -17,7 +17,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 
 ## v0.22.0 - 2014-03-15
 
-- [New]: `MyCouch.MyCouchStore` simplified and opinionated abstraction over a `IMyCouchClient`. Lets you work with entities and JSON directly without going via http-requests and http-responses. It also lets you query views, using `IObservable<>`. E.g:
+- [New]: `MyCouch.MyCouchStore` [simplified and opinionated abstraction](documentation#mycouchstore---an-opinionated-abstractionsimplicication) over a `IMyCouchClient`. Lets you work with entities and JSON directly without going via http-requests and http-responses. It also lets you query views, using `IObservable<>`. E.g:
     - `s.StoreAsync(json):Task<DocumentHeader>`
     - `s.StoreAsync<TEntity>(entity):Task<TEntity>`
     - `s.GetByIdAsync(id, [rev]):Task<string>`
