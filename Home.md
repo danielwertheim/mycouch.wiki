@@ -32,4 +32,4 @@ Some other MyCouch projects:
 * [Copy & Replace](wiki/documentation#wiki-copy--replace)
 * [Consume the Changes feed](wiki/documentation#wiki-consume-the-changes-feed)
 * [Caching](wiki/documentation#wiki-caching)
-* [Samples](wiki/documentation#wiki-samples)
+* [Tips, Samples etc](wiki/documentation#tips-samples-etc)
