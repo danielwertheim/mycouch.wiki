@@ -2,10 +2,12 @@
 Basically you need two things:
 
 * Access to a running [CouchDb server](http://couchdb.apache.org/) or [Cloudant](http://www.cloudant.com) hosted database.
-* An app that can run .Net code (.Net4.0, .Net4.5, Win store NetCore4.5.1) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
+* An app that can run .Net code (.Net4.0, .Net4.5, Windows store NetCore4.5.1) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
   * Net4.0
   * Net4.5
-  * NetCore4.5 (Windows store apps).
+  * NetCore4.5.1 (Windows 8.1 store apps).
+
+If you want support for Windows 8.0 and need assistance, just ping me.
 
 ## Using Cloudant
 From `v0.17.0` there is a [Cloudant specific NuGet package](https://nuget.org/packages/MyCouch.Cloudant) that provides support for some [Cloudant](http://www.cloudant.com) specific features like support for [Lucene searches](https://cloudant.com/for-developers/search/). The Cloudant-client also supports whatever the normal client does. But instead of e.g. `var client = new MyCouchClient(...)` you instead use `var client = new MyCouchCloudantClient(...)`.
