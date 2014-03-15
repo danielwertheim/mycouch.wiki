@@ -30,7 +30,7 @@ And from `v0.17.0` there's a [Cloudant specific NuGet package](https://nuget.org
     install-package mycouch.cloudant
 
 ## Get connected
-After installing the NuGet, just create an instance of `MyCouch.Client` and pass it the URL of your database.
+After installing the NuGet, just create an instance of `MyCouch.Client` and pass it **the URL of your database**.
 
 ```csharp
 using (var client = new MyCouchClient("http://127.0.0.1:5984/test"))
@@ -91,6 +91,21 @@ client.Entities.PostAsync(myEntity);
 ```
 
 Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)), which gets disposed when the client instance gets disposed.
+
+## MyCouchStore - an opinionated abstraction/simplicication
+Within the MyCouch library there is a `MyCouchStore : IMyCouchStore`, which wraps an `IMyCouchClient` and hides the http-requests and http-responses and instead lets you work directly with JSON, Entities. And instead of having to inspect the status of http-responses, it throws exception (`MyCouchException`) if the response doesn't succeed. It's async as well, except from the `ObservableQuery` which instead lets you work with an `IObservable`.
+
+```csharp
+using(var store = new MyCouchStore(uri | client))
+{
+    await store.StoreAsync(json);
+    await store.StoreAsync(entity);
+    var json = await store.GetByIdAsync(someId);
+    var customer = await store.GetByIdAsync<Customer>(someId);
+
+    ///and so on...
+}
+```
 
 ## Asynchronous
 Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs from Microsoft). From `v0.10.0` there's no longer any synchronous API provided, hence only an asynchronous API is provided. This since it's not recommended to provide a sync over async API, and also, it's really easy to e.g. await the API.
