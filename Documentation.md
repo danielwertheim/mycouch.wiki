@@ -47,23 +47,6 @@ var uriBuilder = new MyCouchUriBuilder("http://localhost:5984/")
 return new MyCouchClient(uriBuilder.Build());
 ```
 
-### Machine specific connection strings
-From `v0.11.0`, if you are part of a team (or running multiple dev machines) and want to have machine specific connection strings for e.g. running integration tests, you can make use of the helper: `MyCouch.Configurations.ConnectionString`. It will use the current computer name and try to look up a connection string according to the format: `cnstringname@machinename` before falling back on `cnstringname`:
-
-```xml
-<connectionStrings>
-  <add name="mycouchtests" connectionString="http://localhost:5984" />
-  <add name="mycouchtests@mycomputer1" connectionString="http://foo:5984" />
-  <add name="mycouchtests@mycomputer2" connectionString="http://bar:5984" />
-</connectionStrings>
-```
-
-```csharp
-var cnString = ConnectionString.Get("mycouchtests");
-
-return new MyCouchClient(cnString);
-```
-
 ### Authentication
 From `v0.2.0` you can just pass username and password via the URL passed to the client.
 
@@ -609,5 +592,44 @@ You can also perform the requests above by using `client.Perform(GetChangesReque
 ## Caching
 Text
 
-## Samples
-Nothing yet. Do you have a sample to link to? Ping me.
+## Tips, Samples etc
+Feel free to add stuff or provide links to list here.
+
+### Machine specific connection strings
+If you are part of a team (or running multiple developer machines) and want to have machine specific connection strings for e.g. running integration tests, you can make use of e.g. a simple helper to have different connection strings added in the config. Below is a sample that will use the current computer name and try to look up a connection string according to the format: `cnstringname@machinename` before falling back on `cnstringname`:
+
+```csharp
+public static class ConnectionString
+{
+    public static string Get(string connectionStringName)
+    {
+        Ensure.That(connectionStringName, "connectionStringName").IsNotNullOrWhiteSpace();
+
+        var machineSpecificName = string.Concat(connectionStringName, "@", Environment.MachineName);
+        var config = ConfigurationManager.ConnectionStrings[machineSpecificName]
+            ?? ConfigurationManager.ConnectionStrings[connectionStringName];
+
+        return config == null
+            ? connectionStringName
+            : config.ConnectionString;
+    }
+}
+```
+
+This will allow you to have configuration like:
+
+```xml
+<connectionStrings>
+  <add name="mycouchtests" connectionString="http://localhost:5984" />
+  <add name="mycouchtests@mycomputer1" connectionString="http://foo:5984" />
+  <add name="mycouchtests@mycomputer2" connectionString="http://bar:5984" />
+</connectionStrings>
+```
+
+and be consumed like this:
+
+```csharp
+var cnString = ConnectionString.Get("mycouchtests");
+
+return new MyCouchClient(cnString);
+```
