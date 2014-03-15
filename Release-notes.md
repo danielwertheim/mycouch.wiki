@@ -32,6 +32,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 - [Changed]: `EntityResponses` now have `Content` instead of `Entity` as a property. The `Entity` property is marked as obsolete.
 - [Changed]: `QuerySystemViewRequest` has been removed. The `QueryViewRequest` now supports either only specifying `ViewName` and not `DesignDocument` or by injecting a `SystemViewIdentity`.
 - [Changed]: Fixed misspell of `Bootstraper` to `Bootstrapper`, affecting `MyCouchClientBootstraper` and `MyCouchCloudantClientBootstraper`
+- [Removed]: Helper for machine specific connection strings. It has nothing to do with MyCouch. But the helper is [documented here](documentation#machine-specific-connection-strings) if you want to add it.
 
 ## v0.21.0 - 2014-01-20
 This is an upcoming release. Focus has been on making names more "friendly" in setting the context as well as some small fixes.
