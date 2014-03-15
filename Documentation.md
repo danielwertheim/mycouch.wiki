@@ -94,14 +94,14 @@ Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.micros
 Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs from Microsoft). From `v0.10.0` there's no longer any synchronous API provided, hence only an asynchronous API is provided. This since it's not recommended to provide a sync over async API, and also, it's really easy to e.g. await the API.
 
 ## Modular
-If you think the `Client` carries to much and want to compose your own, it's quite easy. Just pick the contextual module you want. Lets say you only want to work with native JSON and documents, you could make use of the `MyCouch.Contexts.Documents` class. You could easily have a look in the `ClientBootstraper` to see how it's bootstrapped, or you could use the bootstraper:
+If you think the `Client` carries to much and want to compose your own, it's quite easy. Just pick the contextual module you want. Lets say you only want to work with native JSON and documents, you could make use of the `MyCouch.Contexts.Documents` class. You could easily have a look in the `ClientBootstrapper` to see how it's bootstrapped, or you could use the bootstrapper:
 
 ```c#
-var bootstraper = new MyCouchClientBootstraper();
+var bootstrapper = new MyCouchClientBootstrapper();
 
 using(var cn = new BasicHttpConnection("http://localhost:5984/samples"))
 {
-    var documents = bootstraper.DocumentsFn(cn);
+    var documents = bootstrapper.DocumentsFn(cn);
 }
 ```
 
@@ -129,14 +129,14 @@ public class Sample {
 }
 ```
 
-## Bootstraping
+## Bootstrapping
 The default implementation of `IClient`, `Client` has a very simple constructor:
 
 ```
-public Client(IConnection connection, ClientBootstraper bootstraper = null)
+public Client(IConnection connection, ClientBootstrapper bootstrapper = null)
 ```
 
-The last and optional argument `bootstraper` lets you pass a `ClientBootstraper`. If you don't pass one, MyCouch will just create one using `new MyCouchClientBootstraper()`. You could how-ever, extend `MyCouchClientBootstraper` and pass in one of your own, or just create an instance of it and tweak it's public properties holding simple `Func<>` resolvers. **NOTE!** Please do have a look at the source code of it, so that you understand the scopes. E.g. always creating new `EntityReflector` would mess up some type caching and have negative effects on the performance.
+The last and optional argument `bootstrapper` lets you pass a `ClientBootstrapper`. If you don't pass one, MyCouch will just create one using `new MyCouchClientBootstrapper()`. You could how-ever, extend `MyCouchClientBootstrapper` and pass in one of your own, or just create an instance of it and tweak it's public properties holding simple `Func<>` resolvers. **NOTE!** Please do have a look at the source code of it, so that you understand the scopes. E.g. always creating new `EntityReflector` would mess up some type caching and have negative effects on the performance.
 
 ## Custom HTTP-Requests (IConnection)
 If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.SendAsync`. And then you can use e.g the `client.Serializer` and `client.Entities.Serializer` to work with data/content being passed with your custom requests or returned in the responses.
