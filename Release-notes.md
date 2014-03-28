@@ -15,6 +15,10 @@ or if you want support for Cloudant specific features:
 ## Why not v1.0.0?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`.
 
+## v0.23.0 - 2014-03-28
+- [New]: Support for persisting anonymous types, e.g. `client.Entities.PostAsync(new { Name ="Daniel" })`
+- [New]: Added the overload for consuming the changes API via callback, back. So either you can use that or RX and IObservable.
+
 ## v0.22.0 - 2014-03-15
 
 - [New]: `MyCouch.MyCouchStore` [simplified and opinionated abstraction](documentation#mycouchstore---an-opinionated-abstractionsimplicication) over a `IMyCouchClient`. Lets you work with entities and JSON directly without going via http-requests and http-responses. It also lets you query views, using `IObservable<>`. E.g:
