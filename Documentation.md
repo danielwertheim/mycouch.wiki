@@ -339,7 +339,7 @@ There are two ways to query a view:
 - `Client.Views.Query<>(QueryViewRequest request)`
 - `Client.Views.Query<>(string designDocument, string viewname, Action<QueryViewRequestConfigurator> configurator)`
 
-Why are there two ways? Well the "inline" `Query<>(designDocument, viewName, configurator)` method will create a query and run the query for you using a `QueryViewRequest` object via `Query<>(QueryViewRequest request)`. By using the `Query` overload that takes a `QueryViewRequest` you instead create an instance of e.g `QueryViewRequest` or `QuerySystemViewRequest`. This allows you to more easily configure it depending on state in your application. This also allows you to perform the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database(s) you want. Hence, the query is not attached to a certain database.
+Why are there two ways? Well the "inline" `Query<>(designDocument, viewName, configurator)` method will create a query and run the query for you using a `QueryViewRequest` object via `Query<>(QueryViewRequest request)`. By using the `Query` overload that takes a `QueryViewRequest` you instead create an instance of e.g `QueryViewRequest`. This allows you to more easily configure it depending on state in your application. This also allows you to perform the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database(s) you want. Hence, the query is not attached to a certain database.
 
 ### Configuring queries
 This is done on the `QueryViewRequest` it self, using the `Configure` method. You could of course also set values directly on the request.
@@ -432,10 +432,10 @@ ViewQueryResponse<Album[]> result = await client.Views.QueryAsync<Album[]>("arti
 ```
 
 ## System views
-If you want to consume one of the built-in CouchDb system views, use the `QuerySystemViewRequest`. Here's a sample of consuming the view `all_docs`:
+If you want to consume one of the built-in CouchDb system views, use the `QueryViewRequest` constructor with one argument. Here's a sample of consuming the view `all_docs`:
 
 ```csharp
-var query = new QuerySystemViewRequest("_all_docs");
+var query = new QueryViewRequest("_all_docs");
 var response = await client.Views.QueryAsync<dynamic>(query);
 ```
 
