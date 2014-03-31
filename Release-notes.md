@@ -21,6 +21,8 @@ Closing in on `v1.0.0` e.g. by cleaning up interfaces from multitudes over overl
 
 - [Removed]: Some querying overloads to `IMyCouchStore` and `IViews` has been removed. If needed, add simplification overloads as extension methods instead.
 - [Changed]: `Query` used in conjunction with `IMyCouchStore` is now configured the same way as `QueryViewRequests`. Hence either by setting properties or by calling fluent: `query.Configure(q => q.Stale(false).IncludeDocs(true));`.
+- [Changed]: `IMyCouchStore.ObservableQuery` is now `IMyCouchStore.Query`.
+- [New]: `IMyCouch.QueryAsync` returns a slimmed down result with e.g `TotalRows`, `Offset` etc. while you get the actual row-data via a callback.
 
 ## v0.23.0 - 2014-03-28
 - [New]: Support for persisting anonymous types, e.g. `client.Entities.PostAsync(new { Name ="Daniel" })`
