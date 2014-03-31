@@ -92,7 +92,7 @@ client.Entities.PostAsync(myEntity);
 
 Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)), which gets disposed when the client instance gets disposed.
 
-## MyCouchStore - an opinionated abstraction/simplicication
+## MyCouchStore - an opinionated abstraction/simplification
 Within the MyCouch library there is a `MyCouchStore : IMyCouchStore`, which wraps an `IMyCouchClient` and hides the http-requests and http-responses and instead lets you work directly with JSON, Entities. And instead of having to inspect the status of http-responses, it throws exception (`MyCouchException`) if the response doesn't succeed. It's async as well, except from the `ObservableQuery` which instead lets you work with an `IObservable`.
 
 ```csharp
@@ -156,7 +156,7 @@ public Client(IConnection connection, ClientBootstrapper bootstrapper = null)
 The last and optional argument `bootstrapper` lets you pass a `ClientBootstrapper`. If you don't pass one, MyCouch will just create one using `new MyCouchClientBootstrapper()`. You could how-ever, extend `MyCouchClientBootstrapper` and pass in one of your own, or just create an instance of it and tweak it's public properties holding simple `Func<>` resolvers. **NOTE!** Please do have a look at the source code of it, so that you understand the scopes. E.g. always creating new `EntityReflector` would mess up some type caching and have negative effects on the performance.
 
 ## Custom HTTP-Requests (IConnection)
-If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.SendAsync`. And then you can use e.g the `client.Serializer` and `client.Entities.Serializer` to work with data/content being passed with your custom requests or returned in the responses.
+If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.SendAsync`. And then you can use e.g the `client.Serializer`, `client.Documents.Serializer` and `client.Entities.Serializer` to work with data/content being passed with your custom requests or returned in the responses.
 
 ## Documents vs Entities
 The driver lets you work with pure JSON documents but it also lets you work with entities/POCOs. When using the native JSON API, you are responsible for ensuring the JSON contains required members, like: `_id, _rev` etc. When using the entity API, you get some help.
@@ -225,7 +225,7 @@ If I would invoke `client.Entities.PostAsync(myArtist)` without assigning a valu
 
 When you pull the document the next time, in one way or the other, **the deserialized entity will have the property** `ArtistId` **filled in with the value of** `_id` and when you save it again, the JSON will have the same value for both `_id` as well as `ArtistId`.
 
-But if you would have assigned a value upfront, e.g. "SomeArtist1" and made a call to `client.Entities.PostAsync(myArtist)`, the JSON would look something like this:
+But if you would have assigned a value upfront (you should probably use `PUT` instead), e.g. "SomeArtist1" and made a call to `client.Entities.PostAsync(myArtist)`, the JSON would look something like this:
 
 ```javascript
 {
@@ -273,6 +273,7 @@ If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `To
     Status: OK(200)
     Error:<NULL>
     Reason: <NULL>
+    ContentType: application/json
     Id: 1
     Rev: 34-e0813c9f99766efcf679468adb02c6ce
     Content: {"_id":"1","_rev":"34-e0813c9f99766efcf679468adb02c6ce","$doctype":"artist","name":"Fake artist 1","albums":[{"name":"Greatest fakes #1"}]}
@@ -287,7 +288,7 @@ So, _with every invoke of a command you get a response_ having information about
 Almost every operation that is represented in the different sub API contexts like: `client.Database`, `client.Documents`, `client.Attachments` and `client.Entities`; is represented by an `request-object` which can be used via some simplifying client extensions: `client.PerformAsync(request)`.
 
 ## Views and queries
-In CouchDb, you query views. You don't run ad-hoc queries, hence in the driver, you query your database using the `Client.Views` API.
+In CouchDb, you query views. You don't run ad-hoc queries, hence in the driver, you query your database using the `Client.Views` API or using `MyCouchStore.Query | QueryAsync`.
 
 ### Create a model
 Lets start with creating a model (you could work with plain JSON):
@@ -334,12 +335,9 @@ client.Documents.Post(designDocumentAsJson);
 ```
 
 ### Query the view - Query object vs inline
-There are two ways to query a view: 
+From `v0.24.0` there is one overload for querying views: `Client.Views.Query<>(QueryViewRequest request)`.
 
-- `Client.Views.Query<>(QueryViewRequest request)`
-- `Client.Views.Query<>(string designDocument, string viewname, Action<QueryViewRequestConfigurator> configurator)`
-
-Why are there two ways? Well the "inline" `Query<>(designDocument, viewName, configurator)` method will create a query and run the query for you using a `QueryViewRequest` object via `Query<>(QueryViewRequest request)`. By using the `Query` overload that takes a `QueryViewRequest` you instead create an instance of e.g `QueryViewRequest`. This allows you to more easily configure it depending on state in your application. This also allows you to perform the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database(s) you want. Hence, the query is not attached to a certain database.
+By using a `QueryViewRequest` you get the possibility to perform the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database(s) you want. Hence, the query is not attached to a certain database.
 
 ### Configuring queries
 This is done on the `QueryViewRequest` it self, using the `Configure` method. You could of course also set values directly on the request.
@@ -420,15 +418,6 @@ var query = new QueryViewRequest("artists", "albums").Configure(query => query
     .Reduce(false));
 
 ViewQueryResponse<Album[]> result = await client.Views.QueryAsync<Album[]>(query);
-```
-
-### Query for Album[] using inline query
-In this sample I'm running a query where I define the result as `Album[]`. This means that the artist's albums will be represented as an array of `Album` entities.
-
-```csharp
-ViewQueryResponse<Album[]> result = await client.Views.QueryAsync<Album[]>("artists", "albums", query => query
-    .Limit(5)
-    .Reduce(false));
 ```
 
 ## System views
