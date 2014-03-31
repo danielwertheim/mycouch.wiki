@@ -334,12 +334,12 @@ Since views are stored in a design document in CouchDb, you can insert/create th
 client.Documents.Post(designDocumentAsJson);
 ```
 
-### Query the view - Query object vs inline
+### QueryViewRequest
 From `v0.24.0` there is one overload for querying views: `Client.Views.Query<>(QueryViewRequest request)`.
 
 By using a `QueryViewRequest` you get the possibility to perform the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database(s) you want. Hence, the query is not attached to a certain database.
 
-### Configuring queries
+### Configuring QueryViewRequest
 This is done on the `QueryViewRequest` it self, using the `Configure` method. You could of course also set values directly on the request.
 
 ```csharp
