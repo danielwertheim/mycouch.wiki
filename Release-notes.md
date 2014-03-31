@@ -15,6 +15,13 @@ or if you want support for Cloudant specific features:
 ## Why not v1.0.0?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`.
 
+## v0.24.0 - 2014-04-xx
+**THIS IS AN UPCOMING RELEASE**
+Closing in on `v1.0.0` e.g. by cleaning up interfaces from multitudes over overloads etc.
+
+- [Removed]: Some querying overloads to `IMyCouchStore` and `IViews` has been removed. If needed, add simplification overloads as extension methods instead.
+- [Changed]: `Query` used in conjunction with `IMyCouchStore` is now configured the same way as `QueryViewRequests`. Hence either by setting properties or by calling fluent: `query.Configure(q => q.Stale(false).IncludeDocs(true));`.
+
 ## v0.23.0 - 2014-03-28
 - [New]: Support for persisting anonymous types, e.g. `client.Entities.PostAsync(new { Name ="Daniel" })`
 - [New]: Added the overload for consuming the changes API via callback, back. So either you can use that or RX and IObservable.
