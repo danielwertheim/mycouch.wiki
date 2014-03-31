@@ -19,7 +19,8 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 **THIS IS AN UPCOMING RELEASE**
 Closing in on `v1.0.0` e.g. by cleaning up interfaces from multitudes of overloads etc.
 
-- [Removed]: Some querying overloads to `IMyCouchStore` and `IViews` has been removed. If needed, add simplification overloads as extension methods instead.
+- [Removed]: Some querying overloads to `IMyCouchStore` and `IViews` has been removed. If needed, add simplification overloads as extension methods instead.´
+- [Removed]: Some search overloads to `Cloudant.ISearches` has been removed. If needed, add simplification overloads as extension methods instead.
 - [Changed]: `Query` used in conjunction with `IMyCouchStore` is now configured the same way as `QueryViewRequests`. Hence either by setting properties or by calling fluent: `query.Configure(q => q.Stale(false).IncludeDocs(true));`.
 - [Changed]: `IMyCouchStore.ObservableQuery` is now `IMyCouchStore.Query`.
 - [New]: `IMyCouchStore.QueryAsync` returns a slimmed down result with e.g `TotalRows`, `Offset` etc. while you get the actual row-data via a callback.
