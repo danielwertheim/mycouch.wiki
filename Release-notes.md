@@ -17,7 +17,7 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 
 ## v0.24.0 - 2014-04-xx
 **THIS IS AN UPCOMING RELEASE**
-Closing in on `v1.0.0` e.g. by cleaning up interfaces from multitudes over overloads etc.
+Closing in on `v1.0.0` e.g. by cleaning up interfaces from multitudes of overloads etc.
 
 - [Removed]: Some querying overloads to `IMyCouchStore` and `IViews` has been removed. If needed, add simplification overloads as extension methods instead.
 - [Changed]: `Query` used in conjunction with `IMyCouchStore` is now configured the same way as `QueryViewRequests`. Hence either by setting properties or by calling fluent: `query.Configure(q => q.Stale(false).IncludeDocs(true));`.
