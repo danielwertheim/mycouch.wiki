@@ -16,7 +16,7 @@ Some other MyCouch projects:
 * [Get connected](wiki/documentation#get-connected)
 * [Authentication](wiki/documentation#authentication)
 * [Contextual client](wiki/documentation#contextual-client)
-* [MyCouchStore - an opinionated abstraction/simplicication](wiki/documentation#mycouchstore---an-opinionated-abstractionsimplicication)
+* [MyCouchStore - an opinionated abstraction/simplification](wiki/documentation#mycouchstore---an-opinionated-abstractionsimplification)
 * [Asynchronous](wiki/documentation#asynchronous)
 * [Modular - pick what you want](wiki/documentation#modular)
 * [Bootstrapping](wiki/documentation#bootstrapping)
