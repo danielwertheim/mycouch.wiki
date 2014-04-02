@@ -11,6 +11,7 @@ Some other MyCouch projects:
 ## Documentation
 * [Prerequisites](wiki/documentation#prerequisites)
 * [Using Cloudant](wiki/documentation#using-cloudant)
+* [External resources, Tips, Samples etc](wiki/external-resources-tips-samples-etc)
 * [Install CouchDb and Getting started with MyCouch](wiki/documentation#install-couchdb-and-getting-started-with-mycouch)
 * [Install using NuGet](wiki/documentation#install-using-nuget)
 * [Get connected](wiki/documentation#get-connected)
@@ -33,4 +34,3 @@ Some other MyCouch projects:
 * [Copy & Replace](wiki/documentation#copy--replace)
 * [Consume the Changes feed](wiki/documentation#consume-the-changes-feed)
 * [Caching](wiki/documentation#caching)
-* [Tips, Samples etc](wiki/documentation#tips-samples-etc)
