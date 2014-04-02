@@ -12,10 +12,15 @@ If you want support for Windows 8.0 and need assistance, just ping me.
 ## Using Cloudant
 From `v0.17.0` there is a [Cloudant specific NuGet package](https://nuget.org/packages/MyCouch.Cloudant) that provides support for some [Cloudant](http://www.cloudant.com) specific features like support for [Lucene searches](https://cloudant.com/for-developers/search/). The Cloudant-client also supports whatever the normal client does. But instead of e.g. `var client = new MyCouchClient(...)` you instead use `var client = new MyCouchCloudantClient(...)`.
 
-### External readings ###
+## External resources, Tips, Samples etc
+Feel free to add stuff or provide links to list here.
+
 - [MyCouch says hello to Cloudant](http://danielwertheim.se/2013/08/26/mycouch-says-hello-to-cloudant/)
+- [How to customize Quorum with Cloudant using MyCouch](http://danielwertheim.se/2013/10/21/how-to-customize-quorum-with-cloudant-using-mycouch/) (can also [be found](https://cloudant.com/blog/how-to-customize-quorum-with-cloudant-using-mycouch/#.UzxfjfmSwWA) on Cloudants blog)
+- [CouchDb, Pagination – Is skip and limit enough?](http://danielwertheim.se/2014/04/01/couchdb-pagination-is-skip-and-limit-enough/)
+- [CouchDb and starts with queries](http://danielwertheim.se/2014/03/21/couchdb-and-starts-with-queries/)
 - [A quick introduction to Lucene Searches in Cloudant using MyCouch](http://danielwertheim.se/2013/11/01/a-quick-introduction-to-lucene-searches-in-cloudant-using-mycouch/)
-- [How to customize Quorum with Cloudant using MyCouch](http://danielwertheim.se/2013/10/21/how-to-customize-quorum-with-cloudant-using-mycouch/)
+- [Using MyCouch to store ASP.Net identity data in CouchDb or in the cloud using Cloudant](http://danielwertheim.se/2014/01/24/using-mycouch-to-store-asp-net-identity-data-in-couchdb-or-in-the-cloud-using-cloudant/)
 
 ## Install CouchDb and Getting started with MyCouch
 It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDb and C# using MyCouch on Windows"](http://danielwertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
@@ -597,15 +602,6 @@ You can also perform the requests above by using `client.Perform(GetChangesReque
 
 ## Caching
 Text
-
-## Tips, Samples etc
-Feel free to add stuff or provide links to list here.
-
-- [How to customize Quorum with Cloudant using MyCouch](http://danielwertheim.se/2013/10/21/how-to-customize-quorum-with-cloudant-using-mycouch/) (can also [be found](https://cloudant.com/blog/how-to-customize-quorum-with-cloudant-using-mycouch/#.UzxfjfmSwWA) on Cloudants blog)
-- [CouchDb, Pagination – Is skip and limit enough?](http://danielwertheim.se/2014/04/01/couchdb-pagination-is-skip-and-limit-enough/)
-- [CouchDb and starts with queries](http://danielwertheim.se/2014/03/21/couchdb-and-starts-with-queries/)
-- [A quick introduction to Lucene Searches in Cloudant using MyCouch](http://danielwertheim.se/2013/11/01/a-quick-introduction-to-lucene-searches-in-cloudant-using-mycouch/)
-- [Using MyCouch to store ASP.Net identity data in CouchDb or in the cloud using Cloudant](http://danielwertheim.se/2014/01/24/using-mycouch-to-store-asp-net-identity-data-in-couchdb-or-in-the-cloud-using-cloudant/)
 
 ### Machine specific connection strings
 If you are part of a team (or running multiple developer machines) and want to have machine specific connection strings for e.g. running integration tests, you can make use of e.g. a simple helper to have different connection strings added in the config. Below is a sample that will use the current computer name and try to look up a connection string according to the format: `cnstringname@machinename` before falling back on `cnstringname`:
