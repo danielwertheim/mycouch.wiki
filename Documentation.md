@@ -601,6 +601,12 @@ Text
 ## Tips, Samples etc
 Feel free to add stuff or provide links to list here.
 
+- [How to customize Quorum with Cloudant using MyCouch](http://danielwertheim.se/2013/10/21/how-to-customize-quorum-with-cloudant-using-mycouch/) (can also [be found](https://cloudant.com/blog/how-to-customize-quorum-with-cloudant-using-mycouch/#.UzxfjfmSwWA) on Cloudants blog)
+- [CouchDb, Pagination – Is skip and limit enough?](http://danielwertheim.se/2014/04/01/couchdb-pagination-is-skip-and-limit-enough/)
+- [CouchDb and starts with queries](http://danielwertheim.se/2014/03/21/couchdb-and-starts-with-queries/)
+- [A quick introduction to Lucene Searches in Cloudant using MyCouch](http://danielwertheim.se/2013/11/01/a-quick-introduction-to-lucene-searches-in-cloudant-using-mycouch/)
+- [Using MyCouch to store ASP.Net identity data in CouchDb or in the cloud using Cloudant](http://danielwertheim.se/2014/01/24/using-mycouch-to-store-asp-net-identity-data-in-couchdb-or-in-the-cloud-using-cloudant/)
+
 ### Machine specific connection strings
 If you are part of a team (or running multiple developer machines) and want to have machine specific connection strings for e.g. running integration tests, you can make use of e.g. a simple helper to have different connection strings added in the config. Below is a sample that will use the current computer name and try to look up a connection string according to the format: `cnstringname@machinename` before falling back on `cnstringname`:
 
