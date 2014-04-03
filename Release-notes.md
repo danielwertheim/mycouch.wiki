@@ -25,6 +25,7 @@ Closing in on `v1.0.0` e.g. by cleaning up interfaces from multitudes of overloa
 - [Changed]: `IMyCouchStore.ObservableQuery` is now `IMyCouchStore.Query`.
 - [New]: `IMyCouchStore.QueryAsync` returns a slimmed down result with e.g `TotalRows`, `Offset` etc. while you get the actual row-data via a callback.
 - [New]: `GetDocumentRequest` now has a `Conflicts:bool` property that can be set to have `_conflicts` being part of the document response.
+- [New]: `MyCouchServerClient` used for connecting against a "server" and not a certain "db" to get access to e.g. `ActiveTasks`, `Replication`...
 
 ## v0.23.0 - 2014-03-28
 - [New]: Support for persisting anonymous types, e.g. `client.Entities.PostAsync(new { Name ="Daniel" })`
