@@ -17,10 +17,11 @@ There are no intentions of bringing this lib to `v1.0.0` before the API feels OK
 
 ## v0.24.0 - 2014-04-xx
 **THIS IS AN UPCOMING RELEASE**
-Closing in on `v1.0.0` e.g. by cleaning up interfaces from multitudes of overloads etc.
+Closing in on `v1.0.0` e.g. by cleaning up interfaces from multitudes of overloads etc. that could be added by you using extension methods. Focus has also been on creating server based operations. The current `MyCouchClient` has been oriented around database operations. The new `MyCouchServerClient` can be used to handle e.g. replication and to create databases etc.
 
 - [Removed]: Some querying overloads to `IMyCouchStore` and `IViews` has been removed. If needed, add simplification overloads as extension methods instead.´
 - [Removed]: Some search overloads to `Cloudant.ISearches` has been removed. If needed, add simplification overloads as extension methods instead.
+- [Removed]: `ClientExecuteExtensions` which had extension methods for allowing e.g. `client.PerformAsync(request)`. If needed, add as custom extension methods in your code-base.
 - [Changed]: `Query` used in conjunction with `IMyCouchStore` is now configured the same way as `QueryViewRequests`. Hence either by setting properties or by calling fluent: `query.Configure(q => q.Stale(false).IncludeDocs(true));`.
 - [Changed]: `IMyCouchStore.ObservableQuery` is now `IMyCouchStore.Query`.
 - [New]: `IMyCouchStore.QueryAsync` returns a slimmed down result with e.g `TotalRows`, `Offset` etc. while you get the actual row-data via a callback.
