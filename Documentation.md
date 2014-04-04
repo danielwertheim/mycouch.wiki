@@ -289,9 +289,6 @@ If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `To
 
 So, _with every invoke of a command you get a response_ having information about the request (URI etc); if it was `successful` or not; any `error` and `reason`; and if a document should be returned, it's located in the `Content` or in case of an entity, in the `Entity`.
 
-## Client.PerformAsync
-Almost every operation that is represented in the different sub API contexts like: `client.Database`, `client.Documents`, `client.Attachments` and `client.Entities`; is represented by an `request-object` which can be used via some simplifying client extensions: `client.PerformAsync(request)`.
-
 ## Views and queries
 In CouchDb, you query views. You don't run ad-hoc queries, hence in the driver, you query your database using the `Client.Views` API or using `MyCouchStore.Query | QueryAsync`.
 
