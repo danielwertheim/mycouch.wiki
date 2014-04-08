@@ -1,8 +1,6 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
-Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced until** `v1.0.0`, without bumping major.
-
 ## Install using NuGet
 [MyCouch is distributed via NuGet](https://nuget.org/packages/MyCouch). Just type:
 
@@ -11,9 +9,6 @@ Less than `v1.0.0` is treated as pre, **hence breaking changes may be introduced
 or if you want support for Cloudant specific features:
 
     install-package mycouch.cloudant
-
-## Why not v1.0.0?
-There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`.
 
 ## v1.0.0 - 2014-04-xx
 **THIS IS AN UPCOMING RELEASE**
