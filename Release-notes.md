@@ -15,9 +15,9 @@ or if you want support for Cloudant specific features:
 ## Why not v1.0.0?
 There are no intentions of bringing this lib to `v1.0.0` before the API feels OK. So if e.g. something as simple as a rename of some component can lead to a more intuitive API, it will be done until we reach `v1.0.0`.
 
-## v0.24.0 - 2014-04-xx
+## v1.0.0 - 2014-04-xx
 **THIS IS AN UPCOMING RELEASE**
-Closing in on `v1.0.0` e.g. by cleaning up interfaces from multitudes of overloads etc. that could be added by you using extension methods. Focus has also been on creating server based operations. The current `MyCouchClient` has been oriented around database operations. The new `MyCouchServerClient` can be used to handle e.g. replication and to create databases etc.
+Cleaning up interfaces from multitudes of overloads etc. that could be added by you using extension methods. Focus has also been on creating server based operations. The current `MyCouchClient` has been oriented around database operations. The new `MyCouchServerClient` can be used to handle e.g. replication and to create databases etc.
 
 - [Removed]: Some querying overloads to `IMyCouchStore` and `IViews` has been removed. If needed, add simplification overloads as extension methods instead.´
 - [Removed]: Some search overloads to `Cloudant.ISearches` has been removed. If needed, add simplification overloads as extension methods instead.
