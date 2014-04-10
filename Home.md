@@ -1,6 +1,6 @@
 ## The Project
 * [Release notes](wiki/release-notes)
-* [Roadmap](https://trello.com/b/wuDUldwD/mycouch-main) - MyCouch's public Trello board
+* [Roadmap, Issues etc](issues)
 * [How-to contribute](wiki/how-to-contribute)
 * [CouchDb & Cloudant resources](http://danielwertheim.se/couchdb-cloudant-resources/)
 
