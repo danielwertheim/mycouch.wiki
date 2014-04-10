@@ -19,10 +19,11 @@ Cleaning up interfaces from multitudes of overloads etc. that could be added by 
 - [Removed]: `ClientExecuteExtensions` which had extension methods for allowing e.g. `client.PerformAsync(request)`. If needed, add as custom extension methods in your code-base.
 - [Changed]: `Query` used in conjunction with `IMyCouchStore` is now configured the same way as `QueryViewRequests`. Hence either by setting properties or by calling fluent: `query.Configure(q => q.Stale(false).IncludeDocs(true));`.
 - [Changed]: `IMyCouchStore.ObservableQuery` is now `IMyCouchStore.Query`.
+- [Changed]: `MyCouchException` is now `MyCouchResponseException`.
 - [Fixed/Changed]: `client.Database.ViewCleanup` is now `client.Database.ViewCleanupAsync`
 - [New]: `IMyCouchStore.QueryAsync` returns a slimmed down result with e.g `TotalRows`, `Offset` etc. while you get the actual row-data via a callback.
 - [New]: `GetDocumentRequest` now has a `Conflicts:bool` property that can be set to have `_conflicts` being part of the document response.
-- [New]: `MyCouchServerClient` used for connecting against a "server" and not a certain "db" to get access to e.g. `ActiveTasks`, `Replication`...
+- [New]: `MyCouchServerClient` used for connecting against a "server" and not to a certain "db" to perform stuff like `replication`.
 
 ## v0.23.0 - 2014-03-28
 - [New]: Support for persisting anonymous types, e.g. `client.Entities.PostAsync(new { Name ="Daniel" })`
