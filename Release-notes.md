@@ -18,6 +18,7 @@ Cleaning up interfaces from multitudes of overloads etc. that could be added by 
 - [Removed]: Some search overloads to `Cloudant.ISearches` has been removed. If needed, add simplification overloads as extension methods instead.
 - [Removed]: `ClientExecuteExtensions` which had extension methods for allowing e.g. `client.PerformAsync(request)`. If needed, add as custom extension methods in your code-base.
 - [Removed]: `Ensure.That` as NuGet package dependency. Instead included as source.
+- [Changed]: The custom request header that is added to each `HttpRequest` and removed in `Connection` just before it's sent to CouchDb, is now named `mycouch-request-type` instead of `mycouch-type`.
 - [Changed]: `Query` used in conjunction with `IMyCouchStore` is now configured the same way as `QueryViewRequests`. Hence either by setting properties or by calling fluent: `query.Configure(q => q.Stale(false).IncludeDocs(true));`.
 - [Changed]: `IMyCouchStore.ObservableQuery` is now `IMyCouchStore.Query`.
 - [Changed]: `MyCouchException` is now `MyCouchResponseException`.
