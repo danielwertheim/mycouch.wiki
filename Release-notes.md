@@ -14,7 +14,7 @@ or if you want support for Cloudant specific features:
 **THIS IS AN UPCOMING RELEASE**
 Cleaning up interfaces from multitudes of overloads etc. that could be added by you using extension methods. Focus has also been on creating server based operations. The current `MyCouchClient` has been oriented around database operations. The new `MyCouchServerClient` can be used to handle e.g. replication and to create databases etc.
 
-- [Removed]: Some querying overloads to `IMyCouchStore` and `IViews` has been removed. If needed, add simplification overloads as extension methods instead.´
+- [Removed]: Some querying overloads to `IMyCouchStore` and `IViews` has been removed. If needed, add simplification overloads as extension methods instead.
 - [Removed]: Some search overloads to `Cloudant.ISearches` has been removed. If needed, add simplification overloads as extension methods instead.
 - [Removed]: `ClientExecuteExtensions` which had extension methods for allowing e.g. `client.PerformAsync(request)`. If needed, add as custom extension methods in your code-base.
 - [Removed]: `Ensure.That` as NuGet package dependency. Instead included as source.
