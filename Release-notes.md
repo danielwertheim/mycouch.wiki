@@ -20,6 +20,7 @@ Cleaning up interfaces from multitudes of overloads etc. that could be added by 
 - [Removed]: `Ensure.That` as NuGet package dependency. Instead included as source.
 
 - [Changed]: `Database.GetAsync` now returns typed `GetDatabaseResponse` instead of `TextResponse`.
+- [Changed]: `Database(s)` operations that previously returned generic `TextResponse` now returns specific `DatabaseHeaderResponse`.
 - [Changed]: The custom request header that is added to each `HttpRequest` and removed in `Connection` just before it's sent to CouchDb, is now named `mycouch-request-type` instead of `mycouch-type`.
 - [Changed]: `Query` used in conjunction with `IMyCouchStore` is now configured the same way as `QueryViewRequests`. Hence either by setting properties or by calling fluent: `query.Configure(q => q.Stale(false).IncludeDocs(true));`.
 - [Changed]: `IMyCouchStore.ObservableQuery` is now `IMyCouchStore.Query`.
