@@ -28,7 +28,7 @@ Cleaning up interfaces from multitudes of overloads etc. that could be added by 
 - [Changed]: When generating JSON for query request, e.g. for JSON compatible dates, the internal serializer is now used for this. This leads to that also milliseconds will be passed and not only seconds.
 - [Changed]: `client.Database.ViewCleanup` is now `client.Database.ViewCleanupAsync`
 
-- [New]: Support for `Windows store 8 & 8.1 and Windows Phone 8+` using a Portable class library.
+- [New]: Support for `Windows store 8 & 8.1` is now provided using a Portable class library.
 - [New]: `IMyCouchStore.QueryAsync` returns a slimmed down result with e.g `TotalRows`, `Offset` etc. while you get the actual row-data via a callback.
 - [New]: `GetDocumentRequest` now has a `Conflicts:bool` property that can be set to have `_conflicts` being part of the document response.
 - [New]: `MyCouchServerClient` used for connecting against a "server" and not to a certain "db" to perform stuff like `replication`.
