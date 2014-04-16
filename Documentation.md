@@ -112,6 +112,43 @@ using(var store = new MyCouchStore(uri | client))
 }
 ```
 
+## MyCouchServerClient ##
+Is used to access a server node rather then a specific database. You can use it to create databases, perform replication etc.
+
+### MyCouchServerClient.IDatabases ###
+Groups database oriented operations.
+
+```csharp
+using(var client = new MyCouchServerClient("http://localhost:5984"))
+{
+    await client.Databases.PutAsync("mydb");
+    await client.Databases.GetAsync("mydb");
+    await client.Databases.HeadAsync("mydb");
+    await client.Databases.DeleteAsync("mydb");
+    await client.Databases.CompactAsync("mydb");
+    await client.Databases.ViewCleanupAsync("mydb");
+}
+```
+
+### Replication ###
+Accessed via `ServerClient.Databases`.
+
+```csharp
+using(var client = new MyCouchServerClient("http://localhost:5984"))
+{
+    await client.Databases.ReplicateAsync("sourceDb", "targetDb");
+    //OR
+    var request = new ReplicateDatabaseRequest("sourcedb", "targetdb")
+    {
+        Proxy = "http://...",
+        Continuous = true,
+        CreateTarget = true,
+        DocIds = new[] { "d1", "d2" },
+        Filter = "designdoc/filter"
+    };
+}
+```
+
 ## Asynchronous
 Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs from Microsoft). From `v0.10.0` there's no longer any synchronous API provided, hence only an asynchronous API is provided. This since it's not recommended to provide a sync over async API, and also, it's really easy to e.g. await the API.
 
