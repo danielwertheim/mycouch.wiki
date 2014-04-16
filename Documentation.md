@@ -80,7 +80,7 @@ return new MyCouchClient(uriBuilder.Build());
 ```
 
 ## Contextual client
-The `Client` is designed to mimic CouchDb terminology as much as "possible", hence it uses names as `Post & Put` instead of `Insert & Update`. It also returns responses and not JSON and/or entities directly. You thereby get a chance to get status, errors, reasons and other metadata as the request URI, _id, _rev etc.
+The `Client` is designed to mimic CouchDb terminology as much as "possible", hence it uses names as `Post & Put` instead of `Insert & Update`. It also returns responses and not JSON and/or entities directly. You thereby get a chance to get status, errors, reasons and other metadata as the `RequestURI, _id, _rev` etc.
 
 The `Client` is "divided" in contexts of: `Databases, Documents, Entities & Views`; where each "grouping" contains operations related to them. So, lets say we would like to insert a new document, then you would use any of the `POSTs` found under the `Documents` API.
 
@@ -97,13 +97,14 @@ client.Entities.PostAsync(myEntity);
 Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)), which gets disposed when the client instance gets disposed.
 
 ## MyCouchStore - an opinionated abstraction/simplification
-Within the MyCouch library there is a `MyCouchStore : IMyCouchStore`, which wraps an `IMyCouchClient` and hides the http-requests and http-responses and instead lets you work directly with JSON, Entities. And instead of having to inspect the status of http-responses, it throws exception (`MyCouchException`) if the response doesn't succeed. It's async as well, except from the `ObservableQuery` which instead lets you work with an `IObservable`.
+Within the MyCouch library there is a `MyCouchStore : IMyCouchStore`, which wraps an `IMyCouchClient` and hides the http-requests and http-responses and instead lets you work directly with JSON and Entities. And instead of having to inspect the status of http-responses, it throws exception (`MyCouchResponseException`) if the response doesn't succeed. It's async as well, except from the `Query` which instead lets you work with an `IObservable`.
 
 ```csharp
 using(var store = new MyCouchStore(uri | client))
 {
     await store.StoreAsync(json);
     await store.StoreAsync(entity);
+
     var json = await store.GetByIdAsync(someId);
     var customer = await store.GetByIdAsync<Customer>(someId);
 
@@ -263,9 +264,9 @@ The client uses HTTP to communicate with CouchDb. So every command you invoke wi
 Lets look at an example:
 
 ```csharp
-var getDocumentResponse = client.Documents.Get("someid");
+var getDocumentResponse = client.Documents.GetAsync("someid");
 //or
-var getEntityResponse = client.Documents.Get<Artist>("someid");
+var getEntityResponse = client.Entities.GetAsync<Artist>("someid");
 ```
 
 If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `ToString()` on a `response`, you will see something like this:
@@ -275,6 +276,7 @@ If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `To
     RequestUri: http://127.0.0.1:5984/test/1
     RequestMethod: GET
     Status: OK(200)
+    IsSuccessful: true
     Error:<NULL>
     Reason: <NULL>
     ContentType: application/json
@@ -284,9 +286,9 @@ If you use a `DEBUG` compiled version of the driver, and invoke you invoke a `To
 }
 ```
 
-**Note** From `v0.12.0` you can also call `response.ToStringDebugVersion()` to get this dump.
+You can also call `response.ToStringDebugVersion()` to get this dump.
 
-So, _with every invoke of a command you get a response_ having information about the request (URI etc); if it was `successful` or not; any `error` and `reason`; and if a document should be returned, it's located in the `Content` or in case of an entity, in the `Entity`.
+So, _with every invoke of a command you get a response_ having information about the request (URI etc); if it was `successful` or not; any `error` and `reason`; and if a document should be returned, it's located in the `Content`.
 
 ## Views and queries
 In CouchDb, you query views. You don't run ad-hoc queries, hence in the driver, you query your database using the `Client.Views` API or using `MyCouchStore.Query | QueryAsync`.
@@ -336,7 +338,7 @@ client.Documents.Post(designDocumentAsJson);
 ```
 
 ### QueryViewRequest
-From `v0.24.0` there is one overload for querying views: `Client.Views.Query<>(QueryViewRequest request)`.
+You query views via: `Client.Views.Query<>(QueryViewRequest request)`.
 
 By using a `QueryViewRequest` you get the possibility to perform the query against multiple databases. To do that, you would create the query once and then just execute it against whatever database(s) you want. Hence, the query is not attached to a certain database.
 
@@ -499,7 +501,7 @@ DocumentHeaderResponse response = await client.Attachments.DeleteAsync(cmd);
 As documented in the CouchDb docs: http://docs.couchdb.org/en/latest/api/database/common.html#batch-mode-writes. You can specify this by controlling the value of: `PostDocumentRequest.Batch = true|false` and `PutDocumentRequest.Batch = true|false`.
 
 ## Bulk operations
-As of `v0.3.0` MyCouch supports simple bulk operations. Initially it works by using JSON representations of your documents. You use it like this:
+MyCouch supports simple bulk operations. It works by using JSON representations of your documents. You use it like this:
 
 ```csharp
 var request = new BulkRequest()
