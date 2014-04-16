@@ -600,7 +600,7 @@ You can also perform the requests above by using `client.Perform(GetChangesReque
 ## Caching
 Text
 
-### Machine specific connection strings
+## Machine specific connection strings
 If you are part of a team (or running multiple developer machines) and want to have machine specific connection strings for e.g. running integration tests, you can make use of e.g. a simple helper to have different connection strings added in the config. Below is a sample that will use the current computer name and try to look up a connection string according to the format: `cnstringname@machinename` before falling back on `cnstringname`:
 
 ```csharp
