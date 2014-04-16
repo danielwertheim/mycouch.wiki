@@ -18,6 +18,7 @@ Some other MyCouch projects:
 * [Authentication](wiki/documentation#authentication)
 * [Contextual client](wiki/documentation#contextual-client)
 * [MyCouchStore - an opinionated abstraction/simplification](wiki/documentation#mycouchstore---an-opinionated-abstractionsimplification)
+* [MyCouchServerClient](wiki/documentation#mycouchserverclient)
 * [Asynchronous](wiki/documentation#asynchronous)
 * [Modular - pick what you want](wiki/documentation#modular)
 * [Bootstrapping](wiki/documentation#bootstrapping)
