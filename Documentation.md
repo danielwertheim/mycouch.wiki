@@ -5,9 +5,8 @@ Basically you need two things:
 * An app that can run .Net code (.Net4.0, .Net4.5, Windows store NetCore4.5.1) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
   * Net4.0
   * Net4.5
-  * NetCore4.5.1 (Windows 8.1 store apps).
-
-If you want support for Windows 8.0 and need assistance, just ping me.
+  * NetCore4.5 (Windows store 8.0)
+  * NetCore4.5.1 (Windows store 8.1)
 
 ## Using Cloudant
 From `v0.17.0` there is a [Cloudant specific NuGet package](https://nuget.org/packages/MyCouch.Cloudant) that provides support for some [Cloudant](http://www.cloudant.com) specific features like support for [Lucene searches](https://cloudant.com/for-developers/search/). The Cloudant-client also supports whatever the normal client does. But instead of e.g. `var client = new MyCouchClient(...)` you instead use `var client = new MyCouchCloudantClient(...)`.
@@ -116,7 +115,7 @@ using(var store = new MyCouchStore(uri | client))
 Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs from Microsoft). From `v0.10.0` there's no longer any synchronous API provided, hence only an asynchronous API is provided. This since it's not recommended to provide a sync over async API, and also, it's really easy to e.g. await the API.
 
 ## Modular
-If you think the `Client` carries to much and want to compose your own, it's quite easy. Just pick the contextual module you want. Lets say you only want to work with native JSON and documents, you could make use of the `MyCouch.Contexts.Documents` class. You could easily have a look in the `ClientBootstrapper` to see how it's bootstrapped, or you could use the bootstrapper:
+If you think the `Client` carries to much and want to compose your own, it's quite easy. Just pick the contextual module you want. Lets say you only want to work with native JSON and documents, you could make use of the `MyCouch.Contexts.Documents` class. You could easily have a look in the `MyCouchClientBootstrapper` to see how it's bootstrapped, or you could use the bootstrapper:
 
 ```c#
 var bootstrapper = new MyCouchClientBootstrapper();
