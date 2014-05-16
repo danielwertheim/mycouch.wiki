@@ -6,17 +6,7 @@ Are you missing a feature or just want to help out? To maximize the chances of g
 
 **2)** Create a `feature` branch from the `develop` branch: `git checkout -b my-feature-branch develop`
 
-**3)** **No NuGet packages are checked in**. If you are using the latest version of NuGet (v2.7.4+) you should be able to just build and the packages will be restored. If not, then in the root there's a Powershell script: `setup-devenv.ps1`; which will download and install NuGets.
-
-Usage:
-
-    ps:> .\setup-devenv.ps1
-
-or
-
-    cmd:> powershell -executionpolicy unrestricted .\setup-devenv.ps1
-
-For the script to work, you need to have [the NuGet command line](http://nuget.codeplex.com/releases) `(NuGet.exe) registrered in the environment path`, or you need to tweak the script so it knows where it will find your NuGet.exe.
+**3)** **No NuGet packages are checked in**. If you are using the latest version of NuGet (v2.7.1+) **you should be able to just build and the packages will be restored**. If this does not work, you could install the missing NuGet packages using a simple PowerShell script [as covered here](http://danielwertheim.se/2013/08/12/nuget-restore-powershell-vs-rake)
 
 **4)** Tests (both unit tests and integration tests) are written using `xUnit` with `Fluent Assertions` for assertions.
 
