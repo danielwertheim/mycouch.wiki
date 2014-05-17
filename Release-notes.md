@@ -16,8 +16,10 @@ or if you want support for Cloudant specific features:
 - [New]: `PostEntityRequest.Batch`
 - [New]: `PutEntityRequest.Batch`
 - [Fix]: Ensure that `ids` etc. are URL encoded before sending as part of URLs.
-- [Changed]: There is now only one `Serializer`.
+- [Changed]: The `HttpRequestFactories` now returns a custom `HttpRequest` instead of `HttpRequestMessage` and they now generate relative URLs instead of complete URIs. The complete URI is generated at `Send` in the underlying `Connection` implementation.
+- [Changed]: There is now only one `Serializer` that is configured in three different ways in the boostrapper.
 - [Changed]: There is now only one `MyCouchClientBootstrapper` and it's configuration has changed.
+- [Changed]: `Connection` now accepts a `HttpRequest` instead of `HttpRequestMessage`.
 
 ## v1.0.0 - 2014-04-16
 Cleaning up interfaces from multitudes of overloads etc. that could be added by you using extension methods. Focus has also been on creating server based operations. The current `MyCouchClient` has been oriented around database operations. The new `MyCouchServerClient` can be used to handle e.g. replication and to create databases etc.
