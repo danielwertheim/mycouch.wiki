@@ -10,13 +10,14 @@ or if you want support for Cloudant specific features:
 
     install-package mycouch.cloudant
 
-## v2.0.0 - 2014-05-17
+## v2.0.0 - 2014-mm-dd
 Mostly some inner stuff work. See changes below for stuff that can be breaking changes.
 
 - [New]: `PostEntityRequest.Batch:bool`
 - [New]: `PutEntityRequest.Batch:bool`
 - [New]: `GetDocumentRequest.Conflicts:bool` if set to true, the JSON returned will include the `_conflicts` array.
 - [Fix]: Ensure that `ids` etc. are URL encoded before sending as part of URLs.
+- [Fix]: Only top level members of entities should fall under the convention rules with: `_id, DocumentId, EntityId and Id`.
 - [Changed]: Replication via `ServerClient.Databases.Replicate` is now accessed via `ServerClient.Replicator.Replicate` instead, and now uses the `_replicator` database instead. This ensures that e.g. continuous replications **survives restarts**. To stop a continuous replication, just delete the document from the `_replicator` db.
 - [Changed]: The `HttpRequestFactories` now returns a custom `HttpRequest` instead of `HttpRequestMessage` and they now generate relative URLs instead of complete URIs. The complete URI is generated at `Send` in the underlying `Connection` implementation.
 - [Changed]: There is now only one `Serializer` that is configured in three different ways in the boostrapper.
