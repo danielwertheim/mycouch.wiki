@@ -16,6 +16,7 @@ or if you want support for Cloudant specific features:
 - [New]: `PostEntityRequest.Batch`
 - [New]: `PutEntityRequest.Batch`
 - [Fix]: Ensure that `ids` etc. are URL encoded before sending as part of URLs.
+- [Changed]: Replication via `ServerClient.Databases.Replicate` now uses the `_replicator` database instead. This ensures that e.g. continuous replications **survives restarts**. To stop a continuous replication, just delete the document from the `_replicator` db.
 - [Changed]: The `HttpRequestFactories` now returns a custom `HttpRequest` instead of `HttpRequestMessage` and they now generate relative URLs instead of complete URIs. The complete URI is generated at `Send` in the underlying `Connection` implementation.
 - [Changed]: There is now only one `Serializer` that is configured in three different ways in the boostrapper.
 - [Changed]: There is now only one `MyCouchClientBootstrapper` and it's configuration has changed.
