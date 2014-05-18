@@ -1,8 +1,8 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
-## v2.0.0 - 2014-mm-dd
-Some breaking changes that you need to be aware of. The one affecting data is described below (and how you can **reset old behavior**). Also. The serialization and deserialization proccess has been reworked.
+## v2.0.0 - 2014-05-18
+Some **breaking changes** that you need to be aware of. The one affecting data is described below (and how you can **reset old behavior**). Also. The serialization and deserialization proccess has been reworked.
 
 - [New]: `PostEntityRequest.Batch:bool`
 - [New]: `PutEntityRequest.Batch:bool`
