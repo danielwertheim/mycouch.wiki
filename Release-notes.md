@@ -2,7 +2,7 @@ Semantic versioning is used. See http://semver.org for more info. Basically this
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
 ## v2.0.0 - 2014-mm-dd
-Mostly some inner stuff work. See changes below for stuff that can be breaking changes.
+Some breaking changes that you need to be aware of. The one affecting data is described below (and how you can reset old behavior
 
 - [New]: `PostEntityRequest.Batch:bool`
 - [New]: `PutEntityRequest.Batch:bool`
@@ -11,6 +11,7 @@ Mostly some inner stuff work. See changes below for stuff that can be breaking c
 - [Fix]: Only top level members of entities should fall under the convention rules with: `_id, DocumentId, EntityId and Id`.
 - [Fix]: Ensure that `Rev` is populated in `GET` of Document or Entity. 
 - [Fix]: Ensure that `ids` etc. are URL encoded before sending as part of URLs.
+- [CHANGED]: When using the convention based serialization via `Client.Entities` where `PUT` and `POST` inserts documents, it adds a value for `$docType`. **PREVIOUSLY** the value (name of the class) vas `lower-case`, it's now `camel-cased` instead. You can configure this via the `MyCouchClientBootstrapper.SerializationConfiguration`. Let it return a `SerializationConfiguration` object where `configuration.Conventions.DocType` is assigned to one that supports the old format.
 - [Changed]: `GET` on documents now returns `GetDocumentResponse` but it still extends `DocumentResponse`.
 - [Changed]: `GET` on entities now returns `GetEntityResponse<T>` but it still extends `EntityResponse<T>`.
 - [Changed]: Replication via `ServerClient.Databases.Replicate` is now accessed via `ServerClient.Replicator.Replicate` instead, and now uses the `_replicator` database instead. This ensures that e.g. continuous replications **survives restarts**. To stop a continuous replication, just delete the document from the `_replicator` db.
