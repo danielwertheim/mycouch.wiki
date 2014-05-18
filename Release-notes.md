@@ -15,7 +15,7 @@ Mostly some inner stuff work. See changes below for stuff that can be breaking c
 - [Changed]: `GET` on entities now returns `GetEntityResponse<T>` but it still extends `EntityResponse<T>`.
 - [Changed]: Replication via `ServerClient.Databases.Replicate` is now accessed via `ServerClient.Replicator.Replicate` instead, and now uses the `_replicator` database instead. This ensures that e.g. continuous replications **survives restarts**. To stop a continuous replication, just delete the document from the `_replicator` db.
 - [Changed]: The `HttpRequestFactories` now returns a custom `HttpRequest` instead of `HttpRequestMessage` and they now generate relative URLs instead of complete URIs. The complete URI is generated at `Send` in the underlying `Connection` implementation.
-- [Changed]: There is now only one `Serializer` that is configured in three different ways in the boostrapper.
+- [Changed]: There is now only one `Serializer` that is configured in TWO different ways in the boostrapper. The one that is configured and used on `IMyCouchClient.Serializer` is vanilla serialization. The other ones e.g. on `IDocuments.Serializer` and `IEntities.Serializer` is "smarter" and trying to produce JSON with `_id` and `_rev` from root level properties according to documented conventions, as well as map from `_id` to your model.
 - [Changed]: There is now only one `MyCouchClientBootstrapper` and it's configuration has changed.
 - [Changed]: `Connection` now accepts a `HttpRequest` instead of `HttpRequestMessage`.
 
