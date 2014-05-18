@@ -2,7 +2,7 @@ Semantic versioning is used. See http://semver.org for more info. Basically this
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
 ## v2.0.0 - 2014-mm-dd
-Some breaking changes that you need to be aware of. The one affecting data is described below (and how you can reset old behavior
+Some breaking changes that you need to be aware of. The one affecting data is described below (and how you can **reset old behavior**). Also. The serialization and deserialization proccess has been reworked.
 
 - [New]: `PostEntityRequest.Batch:bool`
 - [New]: `PutEntityRequest.Batch:bool`
@@ -16,7 +16,7 @@ Some breaking changes that you need to be aware of. The one affecting data is de
 - [Changed]: `GET` on entities now returns `GetEntityResponse<T>` but it still extends `EntityResponse<T>`.
 - [Changed]: Replication via `ServerClient.Databases.Replicate` is now accessed via `ServerClient.Replicator.Replicate` instead, and now uses the `_replicator` database instead. This ensures that e.g. continuous replications **survives restarts**. To stop a continuous replication, just delete the document from the `_replicator` db.
 - [Changed]: The `HttpRequestFactories` now returns a custom `HttpRequest` instead of `HttpRequestMessage` and they now generate relative URLs instead of complete URIs. The complete URI is generated at `Send` in the underlying `Connection` implementation.
-- [Changed]: There is now only one `Serializer` that is configured in TWO different ways in the boostrapper. The one that is configured and used on `IMyCouchClient.Serializer` is vanilla serialization. The other ones e.g. on `IDocuments.Serializer` and `IEntities.Serializer` is "smarter" and trying to produce JSON with `_id` and `_rev` from root level properties according to documented conventions, as well as map from `_id` to your model.
+- [Changed]: There is now only one `Serializer` (`DefaultSerializer`) that is configured in TWO different ways in the boostrapper. The one that is configured and used on `IMyCouchClient.Serializer` is vanilla serialization. Then for `Entities` and `Views` and `IMyCouchClient.DocumentSerializer` there is one that supports some conventions. It should now only try to map `_id` between e.g. `DocumentId, Id, _Id, EntityId, [Class]Id` if it's a property on the root.
 - [Changed]: There is now only one `MyCouchClientBootstrapper` and it's configuration has changed.
 - [Changed]: `Connection` now accepts a `HttpRequest` instead of `HttpRequestMessage`.
 
