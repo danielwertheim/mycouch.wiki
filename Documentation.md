@@ -132,12 +132,12 @@ using(var client = new MyCouchServerClient("http://localhost:5984"))
 ```
 
 ### Replication ###
-Accessed via `ServerClient.Databases`.
+Accessed via `ServerClient.Replicator`.
 
 ```csharp
 using(var client = new MyCouchServerClient("http://localhost:5984"))
 {
-    await client.Databases.ReplicateAsync("sourceDb", "targetDb");
+    await client.Replicator.ReplicateAsync("sourceDb", "targetDb");
     //OR
     var request = new ReplicateDatabaseRequest("sourcedb", "targetdb")
     {
@@ -147,6 +147,7 @@ using(var client = new MyCouchServerClient("http://localhost:5984"))
         DocIds = new[] { "d1", "d2" },
         Filter = "designdoc/filter"
     };
+    await client.Replicator.ReplicateAsync(request);
 }
 ```
 
@@ -234,9 +235,9 @@ Please not that order is important. Hence `_rev` has more precedence than `Rev`.
 This is something you can override, by injecting a custom implementation of `IEntityMember` and assign them to the `Client.EntityReflector`.
 
 #### $doctype ####
-When storing an entity (not applicable for [anonymous types](http://msdn.microsoft.com/en-us/library/bb397696.aspx)) or document (via `Client.Entities` or `Client.Documents`, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
+When storing an entity (not applicable for [anonymous types](http://msdn.microsoft.com/en-us/library/bb397696.aspx)) via `Client.Entities, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
 
-From `v0.20.0` you can tweak this in different ways. Either via a simple class attribute: `DocumentAttribute.DocType`. You can also configure to inject a custom implementation of `IDocumentSerializationMetaProvider` (is injected to the `DocumentSerializer` or `EntitySerializer`). It provides meta data about documents and entities for the serializers. The third option would be to hook in a custom `IDocTypeSerializationConvention` that lives in `SerlalizationConfiguration.Conventions`.
+From `v0.20.0` you can tweak this in different ways. Either via a simple class attribute: `DocumentAttribute.DocType`. You can also configure to inject a custom implementation of `IDocumentSerializationMetaProvider` (is injected to the `DocumentSerializer` in the `MyCouchClientBootstrapper`). It provides meta data about documents and entities for the serializers. The third option would be to hook in a custom `IDocTypeSerializationConvention` that lives in `SerlalizationConfiguration.Conventions`.
 
 #### $docns ####
 From `v0.20.0` you can via a meta-data attribute `DocumentAttribute` specify a `DocNamespace` that will be injected in the JSON as `$docns`.
@@ -582,7 +583,7 @@ ReplaceDocumentResponse response = client.Documents.ReplaceAsync(srcId, srcRev, 
 ## Consume the Changes feed
 From `v0.15.0` MyCouch has a specific request builtin for supporting consuming data from the CouchDb Changes feed. It supports: `Normal, LongPolling and Continuous`.
 
-### Normal and Longpolling
+### Normal and Long polling
 I will just show you the Normal request, since the one using long polling is issued in the exact same way, apart from that you have to specify `Feed = ChangesFeed.Longpoll` instead of `ChangesFeed.Normal`.
 
 `ChangesFeed.Normal` - will perform the request and return the response immediately.
@@ -638,6 +639,9 @@ You can also perform the requests above by using `client.Perform(GetChangesReque
 
 ## Caching
 Text
+
+## Conflicts
+When using the `client.Documents.GetAsync(request)` you can configure the `GetDocumentRequest.Conflicts = true` so that it will include any conflict revs in the response. The same goes for `GetEntityRequest<T>`.
 
 ## Machine specific connection strings
 If you are part of a team (or running multiple developer machines) and want to have machine specific connection strings for e.g. running integration tests, you can make use of e.g. a simple helper to have different connection strings added in the config. Below is a sample that will use the current computer name and try to look up a connection string according to the format: `cnstringname@machinename` before falling back on `cnstringname`:
