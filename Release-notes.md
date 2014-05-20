@@ -19,6 +19,7 @@ Some **breaking changes** that you need to be aware of. The one affecting data i
 - [Changed]: There is now only one `Serializer` (`DefaultSerializer`) that is configured in TWO different ways in the boostrapper. The one that is configured and used on `IMyCouchClient.Serializer` is vanilla serialization. Then for `Entities` and `Views` and `IMyCouchClient.DocumentSerializer` there is one that supports some conventions. It should now only try to map `_id` between e.g. `DocumentId, Id, _Id, EntityId, [Class]Id` if it's a property on the root.
 - [Changed]: There is now only one `MyCouchClientBootstrapper` and it's configuration has changed.
 - [Changed]: `Connection` now accepts a `HttpRequest` instead of `HttpRequestMessage`.
+- [Remove]: The member that was marked as obsolete `EntityResponse.Entity` has been removed. Use `Content` instead.
 
 ## v1.0.0 - 2014-04-16
 Cleaning up interfaces from multitudes of overloads etc. that could be added by you using extension methods. Focus has also been on creating server based operations. The current `MyCouchClient` has been oriented around database operations. The new `MyCouchServerClient` can be used to handle e.g. replication and to create databases etc.
