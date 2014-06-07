@@ -1,5 +1,7 @@
 Are you missing a feature or just want to help out? To maximize the chances of getting your pull-request accepted, please take a moment to read this guide on how to contribute.
 
+**NOTE!** The pull requests shall be AGAINST DEVELOP branch.
+
 ## Setting things up 
 
 **1)** Fork the project and add an upstream. [More info](https://help.github.com/articles/fork-a-repo).
