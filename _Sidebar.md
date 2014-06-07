@@ -1,3 +1,8 @@
+* [Release notes](wiki/release-notes)
+* [Roadmap, Issues etc](https://github.com/danielwertheim/mycouch/issues)
+* [How-to contribute](wiki/how-to-contribute)
+* [CouchDb & Cloudant resources](http://danielwertheim.se/couchdb-cloudant-resources/)
+
 ## Documentation
 * [Prerequisites](wiki/documentation#prerequisites)
 * [Using Cloudant](wiki/documentation#using-cloudant)
