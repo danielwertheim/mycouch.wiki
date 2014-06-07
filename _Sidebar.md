@@ -4,7 +4,7 @@
 * [CouchDb & Cloudant resources](http://danielwertheim.se/couchdb-cloudant-resources/)
 
 ## Documentation
-* [Prerequisites](/wiki/documentation#prerequisites)
+* [Prerequisites](wiki/documentation#prerequisites)
 * [Using Cloudant](wiki/documentation#using-cloudant)
 * [External resources, Tips, Samples etc](wiki/documentation#external-resources-tips-samples-etc)
 * [Install CouchDb and Getting started with MyCouch](wiki/documentation#install-couchdb-and-getting-started-with-mycouch)
