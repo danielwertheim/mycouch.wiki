@@ -5,7 +5,7 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 **THIS IS AN UPCOMING RELEASE**.
 
 - [New]: `MyCouchCloudantServerClient.Security.GenerateApiKey` - [Read more at Cloudant](https://docs.cloudant.com/api/authz.html#generating-an-api-key)
-- [New]: `MyCouchCloudantServerClient.Security.SetPermissions`- [Read more at Cloudant](https://docs.cloudant.com/api/authz.html#setting-permissions)
+- [New]: `MyCouchStore.SetAsync` used to overwrite last revision of a document without knowing the last known revision. To minimize overhead, it uses a simple `HEAD` request to look up the revision. **NOTE** If you know the `rev`, use `StoreAsync` instead.
 
 ## v2.0.0 - 2014-05-18
 Some **breaking changes** that you need to be aware of. The one affecting data is described below (and how you can **reset old behavior**). Also. The serialization and deserialization proccess has been reworked.
