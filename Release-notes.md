@@ -15,10 +15,14 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 - [New]: ` MyCouchStore.GetByIdsAsync<TEntity>(ids[], callback) : Task<QueryInfo>`
 - [New]: ` MyCouchStore.DeleteAsync(id)` - look up latest rev once. **NOTE** If you know the `rev`, use `DeleteAsync(id, rev)` instead.
 - [New]: ` MyCouchStore.DeleteAsync<TEntity>(entity, lookupRev = false)` - look up latest rev once if `true`.
-- [New]: `MyCouchStore.GetByKeys(view, keys[]) : IObservable<string>`
-- [New]: `MyCouchStore.GetByKeys<TEntity>(view, keys[]) : IObservable<TEntity>`
-- [New]: `MyCouchStore.GetByKeysAsync(view, keys[], callback) : Task<QueryInfo>`
-- [New]: `MyCouchStore.GetByKeysAsync<TEntity>(view, keys[], callback) : Task<QueryInfo>`
+- [New]: `MyCouchStore.GetValueByKeys(view, keys[]) : IObservable<string>`
+- [New]: `MyCouchStore.GetValueByKeys<TEntity>(view, keys[]) : IObservable<TEntity>`
+- [New]: `MyCouchStore.GetIncludedDocByKeys(view, keys[]) : IObservable<string>`
+- [New]: `MyCouchStore.GetIncludedDocByKeys<TEntity>(view, keys[]) : IObservable<TEntity>`
+- [New]: `MyCouchStore.GetValueByKeysAsync(view, keys[], callback) : Task<QueryInfo>`
+- [New]: `MyCouchStore.GetIncludedDocByKeysAsync(view, keys[], callback) : Task<QueryInfo>`
+- [New]: `MyCouchStore.GetValueByKeysAsync<TEntity>(view, keys[], callback) : Task<QueryInfo>`
+- [New]: `MyCouchStore.GetIncludedDocByKeysAsync<TEntity>(view, keys[], callback) : Task<QueryInfo>`
 
 ## v2.0.0 - 2014-05-18
 Some **breaking changes** that you need to be aware of. The one affecting data is described below (and how you can **reset old behavior**). Also. The serialization and deserialization proccess has been reworked.
