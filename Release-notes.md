@@ -13,8 +13,8 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 - [New]: ` MyCouchStore.GetByIds<TEntity>(ids[]) : IObservable<TEntity>`
 - [New]: ` MyCouchStore.GetByIdsAsync(ids[], callback):Task<QueryInfo>`
 - [New]: ` MyCouchStore.GetByIdsAsync<TEntity>(ids[], callback) : Task<QueryInfo>`
-- [New]: ` MyCouchStore.DeleteAsync(id)` - look ups rev. **NOTE** If you know the `rev`, use `DeleteAsync(id, rev)` instead.
-- [New]: ` MyCouchStore.DeleteAsync<TEntity>(entity, lookupRev = false)` - look up rev if `true`.
+- [New]: ` MyCouchStore.DeleteAsync(id)` - look up latest rev once. **NOTE** If you know the `rev`, use `DeleteAsync(id, rev)` instead.
+- [New]: ` MyCouchStore.DeleteAsync<TEntity>(entity, lookupRev = false)` - look up latest rev once if `true`.
 - [New]: `MyCouchStore.GetByKeys(view, keys[]) : IObservable<string>`
 - [New]: `MyCouchStore.GetByKeys<TEntity>(view, keys[]) : IObservable<TEntity>`
 - [New]: `MyCouchStore.GetByKeysAsync(view, keys[], callback) : Task<QueryInfo>`
