@@ -1,8 +1,8 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
-## v2.1.0 - 2014-06-xx
-**THIS IS AN UPCOMING RELEASE**.
+## v2.1.0 - 2014-06-15
+Added a new simple feature for Cloudant, to generate new API-keys. The rest of the release has been about extending `IMyCouchStore` with some more "simplifying" members.
 
 **Cloudant:**
 - [New]: `MyCouchCloudantServerClient.Security.GenerateApiKey` - [Read more at Cloudant](https://docs.cloudant.com/api/authz.html#generating-an-api-key)
