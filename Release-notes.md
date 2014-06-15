@@ -4,7 +4,10 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 ## v2.1.0 - 2014-06-xx
 **THIS IS AN UPCOMING RELEASE**.
 
+**Cloudant:**
 - [New]: `MyCouchCloudantServerClient.Security.GenerateApiKey` - [Read more at Cloudant](https://docs.cloudant.com/api/authz.html#generating-an-api-key)
+
+**General:**
 - [New]: `MyCouchStore.SetAsync` used to overwrite last revision of a document without knowing the last known revision. To minimize overhead, it uses a simple `HEAD` request to look up the revision. **NOTE** If you know the `rev`, use `StoreAsync` instead.
 - [New]: ` MyCouchStore.GetByIds(ids[]) : IObservable<string>`
 - [New]: ` MyCouchStore.GetByIds<TEntity>(ids[]) : IObservable<TEntity>`
