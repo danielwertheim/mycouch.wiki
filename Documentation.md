@@ -98,16 +98,24 @@ client.Entities.PostAsync(myEntity);
 Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)), which gets disposed when the client instance gets disposed.
 
 ## MyCouchStore - an opinionated abstraction/simplification
-Within the MyCouch library there is a `MyCouchStore : IMyCouchStore`, which wraps an `IMyCouchClient` and hides the http-requests and http-responses and instead lets you work directly with JSON and Entities. And instead of having to inspect the status of http-responses, it throws exception (`MyCouchResponseException`) if the response doesn't succeed. It's async as well, except from the `Query` which instead lets you work with an `IObservable`.
+Within the MyCouch library there is a `MyCouchStore : IMyCouchStore`, which wraps an `IMyCouchClient` and hides the HTTP-requests and HTTP-responses and instead lets you work directly with JSON and Entities. And instead of having to inspect the status of HTTP-responses, it throws exception (`MyCouchResponseException`) if the response doesn't succeed. It's async as well, except from the `Query` which instead lets you work with an `IObservable` from the [RX library](https://www.nuget.org/packages/Rx-Main/).
 
 ```csharp
 using(var store = new MyCouchStore(uri | client))
 {
-    await store.StoreAsync(json);
-    await store.StoreAsync(entity);
+    var docHeader = await store.StoreAsync(json);
+    var entity = await store.StoreAsync(entity);
 
     var json = await store.GetByIdAsync(someId);
     var customer = await store.GetByIdAsync<Customer>(someId);
+
+    var exists = await store.ExistsAsync(id, [rev]);
+
+    var header = await store.GetHeaderAsync(id, [rev]);
+
+    var queryInfo = await store.QueryAsync(query, callbackForEachRow);
+
+    var rows = await store.Query(query).ForEachAsync() | ToEnumerable();
 
     ///and so on...
 }
@@ -152,7 +160,7 @@ using(var client = new MyCouchServerClient("http://localhost:5984"))
 ```
 
 ## Asynchronous
-Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs from Microsoft). From `v0.10.0` there's no longer any synchronous API provided, hence only an asynchronous API is provided. This since it's not recommended to provide a sync over async API, and also, it's really easy to e.g. await the API.
+Underneath, the new `async HttpClient` found in .Net v4.5 (and .Net 4.0 via PCLs from Microsoft) is used. From `v0.10.0` there's no longer any synchronous API provided, hence only an asynchronous API is provided. This since it's not recommended to provide a sync over async API, and also, it's really easy to e.g. await the API.
 
 ## Modular
 If you think the `Client` carries to much and want to compose your own, it's quite easy. Just pick the contextual module you want. Lets say you only want to work with native JSON and documents, you could make use of the `MyCouch.Contexts.Documents` class. You could easily have a look in the `MyCouchClientBootstrapper` to see how it's bootstrapped, or you could use the bootstrapper:
@@ -235,7 +243,7 @@ Please not that order is important. Hence `_rev` has more precedence than `Rev`.
 This is something you can override, by injecting a custom implementation of `IEntityMember` and assign them to the `Client.EntityReflector`.
 
 #### $doctype ####
-When storing an entity (not applicable for [anonymous types](http://msdn.microsoft.com/en-us/library/bb397696.aspx)) via `Client.Entities, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
+When storing an entity (not applicable for [anonymous types](http://msdn.microsoft.com/en-us/library/bb397696.aspx)) via `Client.Entities`, the driver will automatically inject a property into the JSON document, called: `$doctype`. The value of it will be the value of the entity name (not full name). This is useful for filtering logic when you start designing your `views` and their `map` functions.
 
 From `v0.20.0` you can tweak this in different ways. Either via a simple class attribute: `DocumentAttribute.DocType`. You can also configure to inject a custom implementation of `IDocumentSerializationMetaProvider` (is injected to the `DocumentSerializer` in the `MyCouchClientBootstrapper`). It provides meta data about documents and entities for the serializers. The third option would be to hook in a custom `IDocTypeSerializationConvention` that lives in `SerlalizationConfiguration.Conventions`.
 
