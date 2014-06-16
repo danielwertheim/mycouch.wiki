@@ -1,6 +1,9 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v2.1.1 - 2014-06-16
+Fix release for yesterdays release. Await was not configured correctly, hence calls to `MycouchStore` could hang in e.g. webapp.
+
 ## v2.1.0 - 2014-06-15
 Added a new simple feature for Cloudant, to generate new API-keys. The rest of the release has been about extending `IMyCouchStore` with some more "simplifying" members.
 
