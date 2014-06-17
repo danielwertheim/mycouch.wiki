@@ -6,6 +6,8 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 - [Fix]: When configuring queries via `Query` used in `MyCouchStore` or `QueryViewRequest` used in `Client.Views`; e.g. `Configure(q => q.Keys(mykeys))` where `mykeys` was null or empty, the underlying query got executed against all documents. If you still need this behavior, you can assign the value using the property instead of the fluent configuration methods, e.g.: `Configure(q => q.Keys = mykeys)`.
 - [New]: `MyCouchStore.GetHeaders(ids) : IObservable<DocumentHeader>`
 - [New]: `MyCouchStore.GetHeadersAsync(ids, callback)`
+- [New]: `BulkResponse.Row.Succeeded:bool` to indicate if the individual row succeeded or not.
+- [New]: `MyCouchStore.DeleteManyAsync(DocumentHeader[]):Task<DeleteManyResult>`
 
 ## v2.1.1 - 2014-06-16
 Fix release for yesterdays release. Await was not configured correctly, hence calls to `MycouchStore` could hang in e.g. webapp.
