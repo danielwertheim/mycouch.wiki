@@ -1,6 +1,14 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v2.2.2 - 2014-08-26
+Fix release.
+
+- [Fix]: Ids for views e.g. _design/id are not extracted correctly - https://github.com/danielwertheim/mycouch/issues/48
+- [Fix]: Cannot parse the order for searches sorted by string - https://github.com/danielwertheim/mycouch/issues/47
+- [Fix]: StartKeyDocId encodes parameter as JSON- https://github.com/danielwertheim/mycouch/issues/45
+- [Fix]: Avoid double IDs with Entities- https://github.com/danielwertheim/mycouch/issues/44
+
 ## v2.2.0 - 2014-06-17
 - **[Fix]**: When configuring queries via `Query` used in `MyCouchStore` or `QueryViewRequest` used in `Client.Views`; e.g. `Configure(q => q.Keys(mykeys))` where `mykeys` was null or empty, the underlying query got executed against all documents. If you still need this behavior, you can assign the value using the property instead of the fluent configuration methods, e.g.: `Configure(q => q.Keys = mykeys)`.
 - [New]: `MyCouchStore.GetHeaders(ids) : IObservable<DocumentHeader>`
