@@ -646,7 +646,7 @@ using (var client = new MyCouchClient("http://localhost:5984/samples"))
 You can also perform the requests above by using `client.Perform(GetChangesRequest request)` and `client.Perform(GetChangesRequest request, Action<string> onRead, CancellationToken token)`.
 
 ## Caching
-Text
+There is nothing built in to MyCouch when it comes to caching as this might be handled using proxy middleware etc. If you want, you could replace the inner connection that sends the actual requests. And in there determine for what entities and enpoints and verbs to cache for. Then use the CouchDB changes stream to invalidate the cache.
 
 ## Conflicts
 When using the `client.Documents.GetAsync(request)` you can configure the `GetDocumentRequest.Conflicts = true` so that it will include any conflict revs in the response. The same goes for `GetEntityRequest<T>`.
