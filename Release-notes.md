@@ -1,6 +1,10 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v2.4.1 - 2014-09-18
+
+- [Fix]: When querying a view (secondary-index) and that returns a complex-key with an array: `[["a", "b"], 1123134]` the nested array was not parsed correctly as pointed out in ([issue #46](https://github.com/danielwertheim/mycouch/issues/46))
+
 ## v2.4.0 - 2014-09-06
 
 - [New]: Thanks to @indranilatcal there's now support for `drilldown` when using the `CloudantClient.Searches`
