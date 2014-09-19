@@ -1,7 +1,7 @@
 ## Prerequisites
 Basically you need two things:
 
-* Access to a running [CouchDb server](http://couchdb.apache.org/) or [Cloudant](http://www.cloudant.com) hosted database.
+* Access to a running [CouchDB server](http://couchdb.apache.org/) or [Cloudant](http://www.cloudant.com) hosted database.
 * An app that can run .Net code (.Net4.0, .Net4.5, Windows store NetCore4.5.1) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
   * Net4.0
   * Net4.5
@@ -15,15 +15,17 @@ From `v0.17.0` there is a [Cloudant specific NuGet package](https://nuget.org/pa
 Feel free to add stuff or provide links to list here.
 
 - [MyCouch says hello to Cloudant](http://danielwertheim.se/2013/08/26/mycouch-says-hello-to-cloudant/)
+- [Get up and running with CouchDB and C# using MyCouch on Windows](http://danielwertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
 - [How to customize Quorum with Cloudant using MyCouch](http://danielwertheim.se/2013/10/21/how-to-customize-quorum-with-cloudant-using-mycouch/) (can also [be found](https://cloudant.com/blog/how-to-customize-quorum-with-cloudant-using-mycouch/#.UzxfjfmSwWA) on Cloudants blog)
-- [CouchDb, Pagination – Is skip and limit enough?](http://danielwertheim.se/2014/04/01/couchdb-pagination-is-skip-and-limit-enough/)
-- [CouchDb and starts with queries](http://danielwertheim.se/2014/03/21/couchdb-and-starts-with-queries/)
-- [CouchDb – partioned dates and group levels to control aggregation granularity](http://danielwertheim.se/2014/05/06/couchdb-partioned-dates-and-group-levels-to-control-aggregation-granularity/)
+- [CouchDB, Pagination – Is skip and limit enough?](http://danielwertheim.se/2014/04/01/couchdb-pagination-is-skip-and-limit-enough/)
+- [CouchDB and starts with queries](http://danielwertheim.se/2014/03/21/couchdb-and-starts-with-queries/)
+- [CouchDB – partioned dates and group levels to control aggregation granularity](http://danielwertheim.se/2014/05/06/couchdb-partioned-dates-and-group-levels-to-control-aggregation-granularity/)
+- [CouchDB – many-to-many relations](http://danielwertheim.se/2014/09/06/couchdb-many-to-many-relations/)
 - [A quick introduction to Lucene Searches in Cloudant using MyCouch](http://danielwertheim.se/2013/11/01/a-quick-introduction-to-lucene-searches-in-cloudant-using-mycouch/)
-- [Using MyCouch to store ASP.Net identity data in CouchDb or in the cloud using Cloudant](http://danielwertheim.se/2014/01/24/using-mycouch-to-store-asp-net-identity-data-in-couchdb-or-in-the-cloud-using-cloudant/)
+- [Using MyCouch to store ASP.Net identity data in CouchDB or in the cloud using Cloudant](http://danielwertheim.se/2014/01/24/using-mycouch-to-store-asp-net-identity-data-in-couchdb-or-in-the-cloud-using-cloudant/)
 
-## Install CouchDb and Getting started with MyCouch
-It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDb and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDb and C# using MyCouch on Windows"](http://danielwertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
+## Install CouchDB and Getting started with MyCouch
+It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDB and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDB and C# using MyCouch on Windows"](http://danielwertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
 
 ## Install using NuGet
 [MyCouch is distributed via NuGet](https://nuget.org/packages/MyCouch). Just type:
