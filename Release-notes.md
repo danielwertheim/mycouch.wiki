@@ -1,6 +1,13 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v2.4.2 - 2014-10-11
+Please note, this release has different behavior for `.Net4.0` vs `.Net4.5`. See below for more info.
+
+- [Fix]: [Issue #57 - Document ids must be encoded](https://github.com/danielwertheim/mycouch/issues/57) - this has been solved for `.Net4.5+ & PCL` but for `.Net4.0` there's no good solution yet. More information here: http://danielwertheim.se/2014/10/11/uri-behaves-differently-in-net4-0-vs-net4-5/ To get this to work in .Net4.0, unfortunately you have to add configuration in `App.config` or `Web.config` or `Machine.config` according to: http://msdn.microsoft.com/en-us/library/ee656539(v=vs.110)
+
+More info about this in the docs: [Support for _id in the need of encoding](https://github.com/danielwertheim/mycouch/wiki/documentation#support-for-_id-in-the-need-of-encoding)
+ 
 ## v2.4.1 - 2014-09-18
 
 - [Fix]: When querying a view (secondary-index) and that returns a complex-key with an array: `[["a", "b"], 1123134]` the nested array was not parsed correctly as pointed out in ([issue #46](https://github.com/danielwertheim/mycouch/issues/46))
