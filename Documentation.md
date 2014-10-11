@@ -231,7 +231,7 @@ Please not that order is important. Hence `_id` has more precedence than `Id`.
 
 A quick note about the values of id's. **You are in charge of the** `_id` value. If you don't provide one, CouchDb will assign one for you. Read more about this under [Posting entities](Documentation#posting-entities)
 
-##### Support for _id with "/"
+##### Support for _id in the need of encoding
 Since `v2.4.2` this should work fluently for `.Net4.5 & PCL` but unfortunately not in a good way for `.Net4.0`. You can read more about it here: http://danielwertheim.se/2014/10/11/uri-behaves-differently-in-net4-0-vs-net4-5/
 
 **NOTE, this only applies to .Net4.0**, since the NuGet by Microsoft for supporting `HttpClient` in `.Net4.0` uses the `Uri` that behaves differently than the one in `.Net4.5`, and that Microsoft hasn't adjusted for this (yet), you need to add `Uri-configuration` to e.g `App.config`. **Again, ONLY FOR .NET4.0**
