@@ -1,6 +1,11 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v2.5.0 - 2014-10-14
+New feature release.
+
+- [New]: https://github.com/danielwertheim/mycouch/issues/58 - Lets you get the result of a query as pure JSON, using `client.Views.QueryRawAsync`.
+
 ## v2.4.2 - 2014-10-11
 Please note, this release has different behavior for `.Net4.0` vs `.Net4.5`. See below for more info.
 
