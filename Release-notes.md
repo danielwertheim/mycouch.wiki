@@ -4,7 +4,7 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 ## v2.6.0 - 2014-10-21
 New feature release.
 
-- [New]: Support for `CancellationToken` for `View.QueryAsync` - thanks to @HCanber  https://github.com/danielwertheim/mycouch/pull/60 - 
+- [New]: Support for `CancellationToken` for `View.QueryAsync` - thanks to @HCanber  https://github.com/danielwertheim/mycouch/pull/60 
 
 ## v2.5.0 - 2014-10-14
 New feature release.
