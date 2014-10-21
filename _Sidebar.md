@@ -29,3 +29,4 @@
 * [Copy & Replace](wiki/documentation#copy--replace)
 * [Consume the Changes feed](documentation#consume-the-changes-feed)
 * [Caching](documentation#caching)
+* [Conflicts](documentation#conflicts)
