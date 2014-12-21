@@ -6,7 +6,25 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 
 Special thanks to @indranilatcal for the work with PR #54 (https://github.com/danielwertheim/mycouch/pull/54) for Cloudant query and CouchDB list support.
 
-- [New]: Inital support for Cloudant queries.
+- [New]: Inital support for Cloudant's MongoDB inspired queries using `MyCouchCloudantClient.Queries.FindAsync`. Initially you provide the `SelectorExpression` using simple JSON-strings. You can of course use e.g. Newtonsoft's `JObject`. More dynamic/friendly configuration will come. But for now, you can e.g. define your expressions like this:
+
+```c#
+request.Configure(q => q.SelectorExpression("{\"author.age\": {\"$gt\": 42}");
+```
+or
+```c#
+var selector = new JObject
+{
+    {"author.age", new JObject
+        {
+            {"$gt", 32}
+        }
+    }
+}.ToString();
+
+request.Configure(q => q.SelectorExpression(selector);
+```
+
 - [New]: `Response.ETag` which will be populated when applicable, e.g. for `ViewQueryResponses`.
 - [New]: Support for defining a `List-function` when querying a view (secondary index) via e.g. `QueryViewRequest.Configure(c => c.WithList("mylist"))` which is applicable for use with `client.Views.QueryRawAsync`
 - [Fix]: Ooops. Fields of the custom `MyCouchResponseException` were never populated. Thanks to @hambroz and PR #63 (https://github.com/danielwertheim/mycouch/pull/63)
