@@ -2,6 +2,8 @@ Semantic versioning is used. See http://semver.org for more info. Basically this
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
 ## v2.7.0 - 2014-12-xx
+**Upcoming release** Most features are already in the `develop` branch.
+
 Special thanks to @indranilatcal for the work with PR #54 (https://github.com/danielwertheim/mycouch/pull/54) for Cloudant query and CouchDB list support.
 
 - [New]: Inital support for Cloudant queries.
