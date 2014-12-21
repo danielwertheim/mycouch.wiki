@@ -4,6 +4,7 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 ## v2.7.0 - 2014-12-xx
 Special thanks to @indranilatcal for the work with PR #54 (https://github.com/danielwertheim/mycouch/pull/54) for Cloudant query and CouchDB list support.
 
+- [New]: Inital support for Cloudant queries.
 - [New]: `Response.ETag` which will be populated when applicable, e.g. for `ViewQueryResponses`.
 - [New]: Support for defining a `List-function` when querying a view (secondary index) via e.g. `QueryViewRequest.Configure(c => c.WithList("mylist"))` which is applicable for use with `client.Views.QueryRawAsync`
 - [Fix]: Ooops. Fields of the custom `MyCouchResponseException` were never populated. Thanks to @hambroz and PR #63 (https://github.com/danielwertheim/mycouch/pull/63)
