@@ -4,7 +4,7 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 ## v3.0.0 - 2014-12-xx
 **Upcoming release** Most features are already in the `develop` branch.
 
-Bumped major due to "slight" breaking change in API, **BUT ONLY in the** `MyCouchStore` **observable queries**.
+"Slight" breaking change in API, **BUT ONLY in the** `MyCouchStore` **observable queries**.
 
 Special thanks to @indranilatcal for the work with PR #54 (https://github.com/danielwertheim/mycouch/pull/54) for Cloudant query and CouchDB list support.
 
