@@ -4,11 +4,11 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 ## v3.0.0 - 2014-12-xx
 **Upcoming release** Most features are already in the `develop` branch.
 
-"Slight" breaking change in API, **BUT ONLY in the** `MyCouchStore` **observable queries**.
+"_Slight_" breaking change in API, **BUT ONLY in the** `MyCouchStore` **observable queries**.
 
 Special thanks to @indranilatcal for the work with PR #54 (https://github.com/danielwertheim/mycouch/pull/54) for Cloudant query and CouchDB list support.
 
-**[Changed]:** Dependencies on Reactive-Extensions has been removed. The only operation that makes uses of `IObservable` is when you consume the `Changes` stream. You can then if you want, naturally take a dependency on `RX` if you want.
+**[Changed]:** Dependencies on [Reactive-Extensions](http://www.nuget.org/packages/Rx-Main/) has been **removed**. The only operation that makes uses of `IObservable` is when you consume the `Changes` stream. You can then if you want, naturally take a dependency on `RX` if you want.
 
 **[New]:** Inital support for Cloudant's MongoDB inspired queries using `MyCouchCloudantClient.Queries.FindAsync`. Initially you provide the `SelectorExpression` using simple JSON-strings. You can of course use e.g. Newtonsoft's `JObject`. More dynamic/friendly configuration will come. But for now, you can e.g. define your expressions like this:
 
