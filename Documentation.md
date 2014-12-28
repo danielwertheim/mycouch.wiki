@@ -170,28 +170,30 @@ If you think the `Client` carries to much and want to compose your own, it's qui
 ```c#
 var bootstrapper = new MyCouchClientBootstrapper();
 
-using(var cn = new BasicHttpConnection("http://localhost:5984/samples"))
+using(var cn = new DbConnection(connectionInfo))
 {
     var documents = bootstrapper.DocumentsFn(cn);
 }
 ```
 
-And if you think there's something funky going in in there; most functionality is located in factories for the `HttpRequests` as well as for the `HttpResponses`. These are located under `MyCouch.Requests.Factories` and `MyCouch.Responses.Factories`. So you could pick the factories you need to work with request and responses. Lets look at an sample:
+And if you think there's something funky going in in there; most functionality is located in factories for the `HttpRequests` as well as for the `HttpResponses`. These are located under `MyCouch.HttpRequestFactories` and `MyCouch.Responses.Factories`. So you could pick the factories you need to work with request and responses. Lets look at an sample:
 
 ```c#
 public class Sample {
+    private readonly IDbConnection _cn;
     protected GetDocumentHttpRequestFactory GetDocumentHttpRequestFactory { get; set; }
     protected DocumentResponseFactory DocumentReponseFactory { get; set; }
 
-    public Sample(IConnection cn, ISerializer serializer){
-        GetDocumentHttpRequestFactory = new GetDocumentHttpRequestFactory(cn);
+    public Sample(IDbConnection cn, ISerializer serializer){
+        _cn = cn;
+        GetDocumentHttpRequestFactory = new GetDocumentHttpRequestFactory();
         DocumentReponseFactory = new DocumentResponseFactory(serializer);
     }
 
     public virtual async Task<DocumentResponse> GetAsync(GetDocumentRequest request) {
         using (var httpRequest = GetDocumentHttpRequestFactory.Create(request))
         {
-            using (var httpResponse = await SendAsync(httpRequest).ForAwait())
+            using (var httpResponse = await _cn.SendAsync(httpRequest).ForAwait())
             {
                 return DocumentReponseFactory.Create(httpResponse);
             }
@@ -201,16 +203,16 @@ public class Sample {
 ```
 
 ## Bootstrapping
-The default implementation of `IClient`, `Client` has a very simple constructor:
+The default implementation of `IMyCouchClient`, `MyCouchClient` has a very simple constructor:
 
 ```
-public Client(IConnection connection, ClientBootstrapper bootstrapper = null)
+public MyCouchClient(ConnectionInfo connectionInfo, MyCouchClientBootstrapper bootstrapper = null)
 ```
 
-The last and optional argument `bootstrapper` lets you pass a `ClientBootstrapper`. If you don't pass one, MyCouch will just create one using `new MyCouchClientBootstrapper()`. You could how-ever, extend `MyCouchClientBootstrapper` and pass in one of your own, or just create an instance of it and tweak it's public properties holding simple `Func<>` resolvers. **NOTE!** Please do have a look at the source code of it, so that you understand the scopes. E.g. always creating new `EntityReflector` would mess up some type caching and have negative effects on the performance.
+The last and optional argument `bootstrapper` lets you pass a `MyCouchClientBootstrapper`. If you don't pass one, MyCouch will just create one using `new MyCouchClientBootstrapper()`. You could how-ever, extend `MyCouchClientBootstrapper` and pass in one of your own, or just create an instance of it and tweak it's public properties holding simple `Func<>` resolvers. **NOTE!** Please do have a look at the source code of it, so that you understand the scopes. E.g. always creating new `EntityReflector` would mess up some type caching and have negative effects on the performance.
 
 ## Custom HTTP-Requests (IConnection)
-If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.SendAsync`. And then you can use e.g the `client.Serializer`, `client.Documents.Serializer` and `client.Entities.Serializer` to work with data/content being passed with your custom requests or returned in the responses.
+If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.SendAsync`. And then you can use e.g the (`client.Serializer`, `client.Documents.Serializer`) or (`client.DocumentSerializer`, `client.Entities.Serializer`) to work with data/content being passed with your custom requests or returned in the responses.
 
 ## Documents vs Entities
 The driver lets you work with pure JSON documents but it also lets you work with entities/POCOs. When using the native JSON API, you are responsible for ensuring the JSON contains required members, like: `_id, _rev` etc. When using the entity API, you get some help.
