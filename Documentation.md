@@ -100,7 +100,7 @@ client.Entities.PostAsync(myEntity);
 Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.microsoft.com/en-us/library/system.net.http.httpclient.aspx)), which gets disposed when the client instance gets disposed.
 
 ## MyCouchStore - an opinionated abstraction/simplification
-Within the MyCouch library there is a `MyCouchStore : IMyCouchStore`, which wraps an `IMyCouchClient` and hides the HTTP-requests and HTTP-responses and instead lets you work directly with JSON and Entities. And instead of having to inspect the status of HTTP-responses, it throws exception (`MyCouchResponseException`) if the response doesn't succeed. It's async as well, except from the `Query` which instead lets you work with an `IObservable` from the [RX library](https://www.nuget.org/packages/Rx-Main/).
+Within the MyCouch library there is a `MyCouchStore : IMyCouchStore`, which wraps an `IMyCouchClient` and hides the HTTP-requests and HTTP-responses and instead lets you work directly with JSON and Entities. And instead of having to inspect the status of HTTP-responses, it throws exception (`MyCouchResponseException`) if the response doesn't succeed.
 
 ```csharp
 using(var store = new MyCouchStore(uri | client))
@@ -117,7 +117,7 @@ using(var store = new MyCouchStore(uri | client))
 
     var queryInfo = await store.QueryAsync(query, callbackForEachRow);
 
-    var rows = await store.Query(query).ForEachAsync() | ToEnumerable();
+    var rows = await store.QueryAsync(query);
 
     ///and so on...
 }
