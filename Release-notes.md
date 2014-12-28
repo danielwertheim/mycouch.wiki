@@ -4,8 +4,6 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 ## v3.0.0 - 2014-12-xx
 **Upcoming release** Most features are already in the `develop` branch.
 
-"_Slight_" breaking change in API, **BUT ONLY in the** `MyCouchStore` **observable queries**.
-
 Special thanks to @indranilatcal for the work with PR #54 (https://github.com/danielwertheim/mycouch/pull/54) for Cloudant query and CouchDB list support.
 
 **[Changed]:** Dependencies on [Reactive-Extensions](http://www.nuget.org/packages/Rx-Main/) has been **removed**. The only operation that makes uses of `IObservable` is when you consume the `Changes` stream. You can then if you want, naturally take a dependency on `RX` if you want.
@@ -13,6 +11,10 @@ Special thanks to @indranilatcal for the work with PR #54 (https://github.com/da
 **[Changed]:** `DbClientConnection --renamed--> DbConnection`.
 
 **[Changed]:** `ServerClientConnection --renamed--> ServerConnection`.
+
+**[Changed]:** `MyCouchClient` and `MyCouchServerClient` no longer accepts `IDbConnection` or `IServerConnection`. Instead, these are located on the `MyCouchClientBootstrapper.DbConnectionFn | ServerConnectionFn`.
+
+**[New]:** `MyCouchClient` and `MyCouchServerClient` now accepts an instance of `ConnectionInfo` which can be used to configure e.g. `cnInfo.Timeout = TimeSpan.FromMilliseconds(-1)` useful e.g. if you consume the continuous changes stream as discussed here: https://github.com/danielwertheim/mycouch/issues/62
 
 **[New]:** Inital support for Cloudant's MongoDB inspired queries using `MyCouchCloudantClient.Queries.FindAsync`. Initially you provide the `SelectorExpression` using simple JSON-strings. You can of course use e.g. Newtonsoft's `JObject`. More dynamic/friendly configuration will come. But for now, you can e.g. define your expressions like this:
 
