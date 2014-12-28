@@ -10,6 +10,9 @@ Special thanks to @indranilatcal for the work with PR #54 (https://github.com/da
 
 **[Changed]:** Dependencies on [Reactive-Extensions](http://www.nuget.org/packages/Rx-Main/) has been **removed**. The only operation that makes uses of `IObservable` is when you consume the `Changes` stream. You can then if you want, naturally take a dependency on `RX` if you want.
 
+**[Changed]:** `DbClientConnection` --renamed--> `DbConnection`.
+**[Changed]:** `ServerClientConnection` --renamed--> `ServerConnection`.
+
 **[New]:** Inital support for Cloudant's MongoDB inspired queries using `MyCouchCloudantClient.Queries.FindAsync`. Initially you provide the `SelectorExpression` using simple JSON-strings. You can of course use e.g. Newtonsoft's `JObject`. More dynamic/friendly configuration will come. But for now, you can e.g. define your expressions like this:
 
 ```c#
