@@ -1,10 +1,7 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
-## v3.0.0 - 2014-12-xx
-**Upcoming release** Most features are already in the `develop` branch.
-
-Special thanks to @indranilatcal for the work with PR #54 (https://github.com/danielwertheim/mycouch/pull/54) for Cloudant query and CouchDB list support.
+## v3.0.0 - 2014-12-29
 
 **[Changed]:** Dependencies on [Reactive-Extensions](http://www.nuget.org/packages/Rx-Main/) has been **removed**. The only operation that makes uses of `IObservable` is when you consume the `Changes` stream. You can then if you want, naturally take a dependency on `RX` if you want.
 
@@ -16,7 +13,9 @@ Special thanks to @indranilatcal for the work with PR #54 (https://github.com/da
 
 **[New]:** `MyCouchClient` and `MyCouchServerClient` now accepts an instance of `ConnectionInfo` which can be used to configure e.g. `cnInfo.Timeout = TimeSpan.FromMilliseconds(Timeout.Infinite)` useful e.g. if you consume the continuous changes stream as discussed here: https://github.com/danielwertheim/mycouch/issues/62
 
-**[New]:** Inital support for Cloudant's MongoDB inspired queries using `MyCouchCloudantClient.Queries.FindAsync`. Initially you provide the `SelectorExpression` using simple JSON-strings. You can of course use e.g. Newtonsoft's `JObject`. More dynamic/friendly configuration will come. But for now, you can e.g. define your expressions like this:
+**[New]:** Inital support for Cloudant's MongoDB inspired queries using `MyCouchCloudantClient.Queries.FindAsync`. Initially you provide the `SelectorExpression` using simple JSON-strings. You can of course use e.g. Newtonsoft's `JObject`. Thanks to @indranilatcal for the work with PR #54 (https://github.com/danielwertheim/mycouch/pull/54)
+
+More dynamic/friendly configuration will come. But for now, you can e.g. define your expressions like this:
 
 ```c#
 request.Configure(q => q.SelectorExpression("{\"author.age\": {\"$gt\": 42}");
