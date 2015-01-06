@@ -634,8 +634,14 @@ using (var client = new MyCouchClient("http://localhost:5984/samples"))
 ### Continuous feed
 The Continuous feed will keep the request open and continuously get data from the changes feed as it occurs. You consume it using the overload that takes an `CancellationToken` and also need to specify: `Feed = ChangesFeed.Continuous`. You can also specify a `Heartbeat` value so that it provides you with empty lines at every heartbeat so that you still know it is alive.
 
+**NOTE** Since it's supposed to be a long-lived transaction, you need to adjust the `Timeout` for the client. This is easiest done by setting `connectionInfo.Timeout = TimeSpan.FromMilliseconds(System.Threading.Timeout.Infinite);`
+
 ```csharp
-using (var client = new MyCouchClient("http://localhost:5984/samples"))
+var cnInfo = new ConnectionInfo("http://localhost:5984/samples")
+{
+    Timeout = TimeSpan.FromMilliseconds(System.Threading.Timeout.Infinite)
+};
+using (var client = new MyCouchClient(cnInfo))
 {
     var getChangesRequest = new GetChangesRequest
     {
