@@ -23,6 +23,7 @@
 * [The result is a response](documentation#the-result-is-a-response)
 * [Views & Queries](documentation#views-and-queries)
 * [System views](documentation#system-views)
+* [Lists](documentation#lists)
 * [Attachments](documentation#attachments)
 * [Batch mode writes (POST, PUT)](documentation#batch-mode-writes-post-put)
 * [Bulk operations](documentation#bulk-operations)
