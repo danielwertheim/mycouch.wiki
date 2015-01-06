@@ -497,6 +497,16 @@ var query = new QueryViewRequest("_all_docs");
 var response = await client.Views.QueryAsync<dynamic>(query);
 ```
 
+## Lists ##
+[Lists](http://docs.couchdb.org/en/latest/couchapp/ddocs.html#list-functions) are consumed by configuring queries e.g. using `WithList(string name, [string accept])`
+
+By default, if no value is provided for `accept`, it will use `application/json, text/html`.
+
+```csharp
+var query = new QueryViewRequest("mydesigndoc", "myview").Configure(query => query
+    .WithList("mylist", "text/plain");
+```
+
 ## Attachments ##
 From `v0.7.0` there's simple support for explicitly working with attachments. This is exposed via `client.Attachments`. There's support for: `PUT`, `GET` and `DELETE`.
 
