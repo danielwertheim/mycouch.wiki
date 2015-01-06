@@ -7,7 +7,7 @@
 * [Prerequisites](documentation#prerequisites)
 * [Using Cloudant](documentation#using-cloudant)
 * [External resources, Tips, Samples etc](documentation#external-resources-tips-samples-etc)
-* [Install CouchDb and Getting started with MyCouch](documentation#install-couchdb-and-getting-started-with-mycouch)
+* [Install CouchDB and Getting started with MyCouch](documentation#install-couchdb-and-getting-started-with-mycouch)
 * [Install using NuGet](documentation#install-using-nuget)
 * [Get connected](documentation#get-connected)
 * [Authentication](documentation#authentication)
