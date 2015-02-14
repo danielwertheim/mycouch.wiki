@@ -25,7 +25,7 @@ var r4 = await client.Entities.PutAsync(
   new { Id = "IdNotBeingUsed", Player = "Dan", Score = 42 });
 ```
 
-If you pass in an entity that has properties for `[_id, Id, DocumentId....]` ([see conventions in the wiki](https://github.com/danielwertheim/mycouch/wiki/documentation#_id)) and/or [_rev, Rev, DocumentRev...]; those will be updated in the entity, with the `explicitId` being passed, as well as the new `_rev` returned by CouchDB.
+If you pass in an entity that has properties for `[_id, Id, DocumentId....]` ([see conventions in the wiki](https://github.com/danielwertheim/mycouch/wiki/documentation#_id)) and/or `[_rev, Rev, DocumentRev...]`; those will be updated in the entity, with the `explicitId` being passed, as well as the new `_rev` returned by CouchDB.
 
 ## v3.0.0 - 2014-12-29
 
