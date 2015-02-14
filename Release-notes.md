@@ -1,6 +1,18 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v3.1.0 - 2015-02-xx
+**Upcoming release**
+
+**[New]:** Support for `PUT` of entities not having any `_id` and/or `_rev` member, by explicitly passing them as arguments. E.g:
+
+```c#
+var r1 = await client.Entities.PutAsync("myid", new { Player = "Dan", Score = 42 });
+var r2 = await client.Entities.PutAsync("myid", new HighScore { Player = "Dan", Score = 42});
+```
+
+If you pass in an entity that has properties for `[_id, Id, DocumentId....]` (see conventions in wiki) and/or [_rev, Rev, DocumentRev...]; those will be updated in the entity, with the explicit id passed, as well as the new rev returned by CouchDB.
+
 ## v3.0.0 - 2014-12-29
 
 **[Changed]:** Dependencies on [Reactive-Extensions](http://www.nuget.org/packages/Rx-Main/) has been **removed**. The only operation that makes uses of `IObservable` is when you consume the `Changes` stream. You can then if you want, naturally take a dependency on `RX` if you want.
