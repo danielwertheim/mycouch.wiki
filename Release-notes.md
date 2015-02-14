@@ -8,12 +8,21 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 
 ```c#
 var r1 = await client.Entities.PutAsync(
-  "myid2",
+  "myid2", //explicitId
   new { Player = "Dan", Score = 42 });
 
 var r2 = await client.Entities.PutAsync(
-  "myid2",
+  "myid2", //explicitId
   new HighScore { Player = "Dan", Score = 42 });
+
+var r3 = await client.Entities.PutAsync(
+  "myid3", //explicitId
+  "2-32a32...", //explicitRev
+  new { Player = "Dan", Score = 42 });
+
+var r4 = await client.Entities.PutAsync(
+  "myid4", //explicitId
+  new { Id = "IdNotBeingUsed", Player = "Dan", Score = 42 });
 ```
 
 If you pass in an entity that has properties for `[_id, Id, DocumentId....]` (see conventions in wiki) and/or [_rev, Rev, DocumentRev...]; those will be updated in the entity, with the `explicitId` being passed, as well as the new `_rev` returned by CouchDB.
