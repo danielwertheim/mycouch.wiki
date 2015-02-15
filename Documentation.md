@@ -498,11 +498,25 @@ var response = await client.Views.QueryAsync<dynamic>(query);
 ```
 
 ## Lists ##
-[Lists](http://docs.couchdb.org/en/latest/couchapp/ddocs.html#list-functions) are consumed by configuring queries e.g. using `WithList(string name, [string accept])`. By default, if no value is provided for `accept`, it will use `application/json, text/html`.
+[List functions](http://docs.couchdb.org/en/latest/couchapp/ddocs.html#list-functions) are consumed by configuring queries e.g. using `WithList(string name, [string accept])`. By default, if no value is provided for `accept`, it will use `application/json, text/html`.
 
 ```csharp
-var query = new QueryViewRequest("mydesigndoc", "myview").Configure(query => query
-    .WithList("mylist", "text/plain");
+var query = new QueryViewRequest("mydesigndoc", "myview")
+    .Configure(c=> c.WithList("mylist", "text/plain");
+```
+
+## Show functions ##
+[Show functions](http://docs.couchdb.org/en/latest/couchapp/ddocs.html#show-functions) are consumed via `client.Documents.ShowAsync(QueryShowRequest)`. By default, if no value is provided for `accept`, it will use `application/json, text/html`.
+
+```csharp
+var showRequest = new QueryShowRequest("mydesigndoc", "myshowfunc")
+    .Configure(c => c.DocId("someDocId"));
+
+var xmlShowRequest = new QueryShowRequest("mydesigndoc", "myshowfunc")
+    .Configure(c => c.DocId("someDocId").Accepts(HttpContentTypes.Xml));
+
+var response1 = await client.Documents.ShowAsync(showRequest);
+var response2 = await client.Documents.ShowAsync(xmlShowRequest);
 ```
 
 ## Attachments ##
