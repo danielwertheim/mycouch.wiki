@@ -27,6 +27,22 @@ var r4 = await client.Entities.PutAsync(
 
 If you pass in an entity that has properties for `[_id, Id, DocumentId....]` ([see conventions in the wiki](https://github.com/danielwertheim/mycouch/wiki/documentation#_id)) and/or `[_rev, Rev, DocumentRev...]`; those will be updated in the entity, with the `explicitId` being passed, as well as the new `_rev` returned by CouchDB.
 
+**[New]**: Support for `Show` functions. Thanks to @indranilatcal for [PR#66](https://github.com/danielwertheim/mycouch/pull/66).
+
+```c#
+var showRequest = new QueryShowRequest("mydesigndoc", "myshowfunc")
+    .Configure(c => c.DocId("someDocId"));
+
+var xmlShowRequest = new QueryShowRequest("mydesigndoc", "myshowfunc")
+    .Configure(c => c.DocId("someDocId").Accepts(HttpContentTypes.Xml));
+
+var response1 = await client.Documents.ShowAsync(showRequest);
+var response2 = await client.Documents.ShowAsync(xmlShowRequest);
+
+response1.Content ... ...;
+response2.Content ... ...;
+```
+
 ## v3.0.0 - 2014-12-29
 
 **[Changed]:** Dependencies on [Reactive-Extensions](http://www.nuget.org/packages/Rx-Main/) has been **removed**. The only operation that makes uses of `IObservable` is when you consume the `Changes` stream. You can then if you want, naturally take a dependency on `RX` if you want.
