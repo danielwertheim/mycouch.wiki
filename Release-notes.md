@@ -4,6 +4,10 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 ## v3.1.0 - 2015-02-xx
 **Upcoming release**
 
+**[Improved]:** The entity reflection for working with `_id` and `_rev` members when using e.g. `client.Entities` are now by default cached between clients. If you don't want this, just inject a `new MyCouchClientBootstrapper()` to the `MyCouchClient`, then nothing is shared.
+
+This means **you should now not have any performance hits** of creating `client-per-request` instead of sharing one.
+
 **[New]:** Support for `PUT` of entities not having any `_id` and/or `_rev` member, by explicitly passing them as arguments. E.g:
 
 ```c#
