@@ -1,7 +1,7 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
-## v3.1.0 - 2015-02-xx
+## v3.1.0 - 2015-02-18
 **Upcoming release**
 
 **[Improved]:** The entity reflection for working with `_id` and `_rev` members when using e.g. `client.Entities` are now by default cached between clients. If you don't want this, just inject a `new MyCouchClientBootstrapper()` to the `MyCouchClient`, then nothing is shared.
