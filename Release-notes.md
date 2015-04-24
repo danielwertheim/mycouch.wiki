@@ -5,7 +5,7 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 Bug-fix release.
 
 **[Fixed]** - [Issue #75](https://github.com/danielwertheim/mycouch/issues/75)
-When having specific security for a database and performing a `GET` against a `_design` document to get the JSON of it using e.g. `client.Documents.Get("_design/test")` the `HttpClient` auto followed the underlying redirect returned by CouchDB, and then double encoded the slash since it already was encoded. With this release, MyCouch intercepts the redirect and redirects to it without double encoding it.
+When having specific security for a database and performing a `GET` against a `_design` document to get the JSON of it using e.g. `client.Documents.Get("_design/test")` the `HttpClient` auto followed the underlying redirect returned by CouchDB, which did not work for design documents. With this release, MyCouch intercepts the redirect and redirects to it without encoding so that it works.
 
 ## v3.1.0 - 2015-02-18
 
