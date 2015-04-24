@@ -1,8 +1,13 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v3.1.1 - 2015-04-24
+Bug-fix release.
+
+**[Fixed]** - [Issue #75](https://github.com/danielwertheim/mycouch/issues/75)
+When having specific security for a database and performing a `GET` against a `_design` document to get the JSON of it using e.g. `client.Documents.Get("_design/test")` the `HttpClient` auto followed the underlying redirect returned by CouchDB, and then double encoded the slash since it already was encoded. With this release, MyCouch intercepts the redirect and redirects to it without double encoding it.
+
 ## v3.1.0 - 2015-02-18
-**Upcoming release**
 
 **[Improved]:** The entity reflection for working with `_id` and `_rev` members when using e.g. `client.Entities` are now by default cached between clients. If you don't want this, just inject a `new MyCouchClientBootstrapper()` to the `MyCouchClient`, then nothing is shared.
 
