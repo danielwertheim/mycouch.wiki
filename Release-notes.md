@@ -22,7 +22,8 @@ The longer approach would be:
 ```csharp
 public class MyDbConnection : DbConnection
 {
-    public MyDbConnection(ConnectionInfo connectionInfo) : base(connectionInfo) {}
+    public MyDbConnection(ConnectionInfo connectionInfo)
+        : base(connectionInfo) {}
 
     protected override void OnBeforeSend(HttpRequest httpRequest)
     {
