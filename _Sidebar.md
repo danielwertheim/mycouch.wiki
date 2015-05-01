@@ -17,6 +17,7 @@
 * [Asynchronous](documentation#asynchronous)
 * [Modular - pick what you want](documentation#modular)
 * [Bootstrapping](documentation#bootstrapping)
+* [Intercept requests and/or responses](documentation#intercept-requests-andor-responses)
 * [OMG! X is not supported! What shall I do? Custom HTTP-Requests](documentation#custom-http-requests-iconnection)
 * [Documents vs Entities](documentation#documents-vs-entities)
 * [Serialization](documentation#serialization)
