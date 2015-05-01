@@ -1,6 +1,54 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v3.2.0 - 2015-05-01
+**[New]** - Simplified how you can hook into the before- and after request, to intercept the request or response.
+
+```csharp
+client.Connection.BeforeSend = async request =>
+{
+    request.Headers.Add("X-Something", "Weird");
+};
+
+client.Connection.AfterSend = async response =>
+{
+    var s = await response.Content.ReadAsStringAsync();
+    //...
+};
+```
+
+The longer approach would be:
+
+```csharp
+public class MyDbConnection : DbConnection
+{
+    public MyDbConnection(ConnectionInfo connectionInfo) : base(connectionInfo) {}
+
+    protected override void OnBeforeSend(HttpRequest httpRequest)
+    {
+        base.OnBeforeSend(httpRequest);
+    }
+
+    protected override void OnAfterSend(HttpResponseMessage httpResponse)
+    {
+        base.OnAfterSend(httpResponse);
+    }
+}
+```
+
+for use with a injected boostrapper:
+
+```csharp
+var bs = new MyCouchClientBootstrapper
+{
+    DbConnectionFn = cnInfo => new MyDbConnection(cnInfo)
+};
+using (var client = new MyCouchClient("http://localhost:5984/foo", null, bs))
+{
+    //... ...
+}
+```
+
 ## v3.1.1 - 2015-04-24
 Bug-fix release.
 
