@@ -324,6 +324,9 @@ var doc = client.Serializer.Serialize(keyvalues);
 var putResponse = client.Documents.Put(keyvalues["_id"], doc);
 ```
 
+### Entities and serialization
+If you would use `client.Documents` nothing with the JSON will be touched when persisted. If you use the `client.Entities` API, there are conventions involved. You can of course customize the serializer configuration to what ever. BUT, even so, it will have it's conventions, e.g. picking the names of the properties as is defined in the class, `"FirstName" --> "firstName"`. Now, since not all drivers in the CouchDB echo system is driven by the same organization, there is never a guarantee that another driver would store this as `"firstname", "FIRSTNAME", "firstName", "FiRsTNaMe"` or even auto aliasing it to reduce storage. So if your serializer in another project can not handle the persisted JSON due to casing, customize configuration. In MyCouch, you need to hook in custom serialization configuration using the `MyCouchClientBootstrapper`.
+
 ## The result is a response
 The client uses HTTP to communicate with CouchDb. So every command you invoke will generate a `HTTP-request` which will return a `HTTP-response`. What you will get in return is also a response. There are different kind of response: `ViewQueryResponse, DocumentResponse, DocumentHeaderResponse ...`.
 
