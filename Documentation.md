@@ -211,6 +211,55 @@ public MyCouchClient(ConnectionInfo connectionInfo, MyCouchClientBootstrapper bo
 
 The last and optional argument `bootstrapper` lets you pass a `MyCouchClientBootstrapper`. If you don't pass one, MyCouch will just create one using `new MyCouchClientBootstrapper()`. You could how-ever, extend `MyCouchClientBootstrapper` and pass in one of your own, or just create an instance of it and tweak it's public properties holding simple `Func<>` resolvers. **NOTE!** Please do have a look at the source code of it, so that you understand the scopes. E.g. always creating new `EntityReflector` would mess up some type caching and have negative effects on the performance.
 
+## Intercept requests and/or responses
+There are two ways. The simplest would perhaps be, just registering an interceptor delegate against a client's connection:
+
+```csharp
+client.Connection.BeforeSend = async request =>
+{
+    request.Headers.Add("X-Something", "Weird");
+};
+
+client.Connection.AfterSend = async response =>
+{
+    var s = await response.Content.ReadAsStringAsync();
+    //...
+};
+```
+
+The longer approach would be to create a custom connection. Please note there's also a `ServerConnection`:
+
+```csharp
+public class MyDbConnection : DbConnection
+{
+    public MyDbConnection(ConnectionInfo connectionInfo)
+        : base(connectionInfo) {}
+
+    protected override void OnBeforeSend(HttpRequest httpRequest)
+    {
+        base.OnBeforeSend(httpRequest);
+    }
+
+    protected override void OnAfterSend(HttpResponseMessage httpResponse)
+    {
+        base.OnAfterSend(httpResponse);
+    }
+}
+```
+
+for use with a injected boostrapper:
+
+```csharp
+var bs = new MyCouchClientBootstrapper
+{
+    DbConnectionFn = cnInfo => new MyDbConnection(cnInfo)
+};
+using (var client = new MyCouchClient("http://localhost:5984/foo", null, bs))
+{
+    //... ...
+}
+```
+
 ## Custom HTTP-Requests (IConnection)
 If you find some operation that is not supported and you don't want to issue a pull request or wait for it to be implemented, you can always send arbitrary HTTP-requests using `client.Connection.SendAsync`. And then you can use e.g the (`client.Serializer`, `client.Documents.Serializer`) or (`client.DocumentSerializer`, `client.Entities.Serializer`) to work with data/content being passed with your custom requests or returned in the responses.
 
