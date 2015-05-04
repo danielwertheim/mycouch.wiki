@@ -1,6 +1,10 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v4.0.0 - UPCOMING
+**[Removed]** - No more PCL NuGet for supporting Windows phone, WinRT etc.
+**[Removed]** - No more .Net4.0 NuGet
+
 ## v3.2.0 - 2015-05-01
 **[New]** - Simplified how you can hook into the before- and after request, to intercept the request or response.
 
