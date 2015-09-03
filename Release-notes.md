@@ -1,9 +1,8 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
-## v4.0.0 - UPCOMING
-**[Removed]** - No more PCL NuGet for supporting Windows phone, WinRT etc. See CouchBase Lite for local running store that can sync with remote CouchDB installation.
-**[Removed]** - No more .Net4.0 NuGet
+## v3.3.0 - UPCOMING
+**[New]** - vNext - Support for `dotnet` profile in new PCL, so that `aspnetcore`, `universalapp` and `net46` is supported.
 
 ## v3.2.0 - 2015-05-01
 **[New]** - Simplified how you can hook into the before- and after request, to intercept the request or response.
