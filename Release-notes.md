@@ -3,6 +3,7 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 
 ## v3.3.0 - UPCOMING
 **[New]** - vNext - Support for `dotnet` profile in new PCL, so that `aspnetcore`, `universalapp` and `net46` is supported.
+
 **[Removed]** - dependency on `Ensure.That` as a NuGet. It's now instead incorporated as a source package.
 
 ## v3.2.0 - 2015-05-01
