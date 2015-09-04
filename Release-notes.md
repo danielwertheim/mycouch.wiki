@@ -1,10 +1,12 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
-## v3.3.0 - UPCOMING
+## v4.0.0 - UPCOMING
 **[New]** - vNext - Support for `dotnet` profile in new PCL, so that `aspnetcore`, `universalapp` and `net46` is supported.
 
 **[Removed]** - dependency on `Ensure.That` as a NuGet. It's now instead incorporated as a source package.
+
+**[Changed]** - You now need to specify `db-name` explicitly when constructing a `MyCouchClient`, either implicitly or explicitly via `DbConnectionInfo`. So the `Uri` is now pointing to the server address instead. MyCouch does not try to extract the db-name anymore from the provided `Uri`.
 
 ## v3.2.0 - 2015-05-01
 **[New]** - Simplified how you can hook into the before- and after request, to intercept the request or response.
