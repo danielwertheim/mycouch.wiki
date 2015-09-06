@@ -6,6 +6,8 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 
 **[Removed]** - dependency on `Ensure.That` as a NuGet. It's now instead incorporated as a source package.
 
+**[Removed]** - `MyCouchUriBuilder` use `DbConnectionInfo` or `ServerConnectionInfo` instead.
+
 **[Dropped]** - support for `.Net40` as it currently just brings pain for development and has a bug in the framework: https://github.com/danielwertheim/mycouch/wiki/release-notes#v242---2014-10-11
 
 **[Changed]** - You now need to specify `db-name` explicitly when constructing a `MyCouchClient`, either implicitly or explicitly via `DbConnectionInfo`. So the `Uri` is now pointing to the server address instead. MyCouch does not try to extract the db-name anymore from the provided `Uri`.
