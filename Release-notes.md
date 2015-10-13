@@ -1,8 +1,8 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
-## v4.0.0 - UPCOMING
-**[New]** - vNext - Support for `dotnet` profile in new PCL, so that `aspnetcore`, `universalapp` is supported.
+## v4.0.0-rc1 - 2015-10-14
+**[New]** - PCL now should support `aspnetcore` as well. There will be a specific NON PCL for this before final release.
 
 **[Removed]** - dependency on `Ensure.That` as a NuGet. It's now instead incorporated as a source package.
 
