@@ -1,6 +1,13 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v4.0.0 - upcoming
+Includes `v4.0.0-rc1` below as well as:
+
+**[Fixed]** - [issue85](https://github.com/danielwertheim/mycouch/issues/85) - `GetHeaders` now works if you query for non existing id. Thanks @ncruces
+
+**[Fixed]** - [issue67](https://github.com/danielwertheim/mycouch/issues/67) - Support for `BulkRequest.AllOrNothing` and `BulkRequest.NewEdits`. Thanks @tohogan!
+
 ## v4.0.0-rc1 - 2015-10-14
 **[New]** - PCL now should support `aspnetcore` as well. There will be a specific NON PCL for this before final release.
 
