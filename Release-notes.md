@@ -17,7 +17,7 @@ Includes `v4.0.0-rc1` below as well as:
 
 **[Dropped]** - support for `.Net40` as it currently just brings pain for development and has a bug in the framework: https://github.com/danielwertheim/mycouch/wiki/release-notes#v242---2014-10-11
 
-**[Changed]** - You now need to specify `db-name` explicitly when constructing a `MyCouchClient`, either implicitly or explicitly via `DbConnectionInfo`. So the `Uri` is now pointing to the server address instead. MyCouch does not try to extract the db-name anymore from the provided `Uri`.
+**[Changed]** - You now need to specify `db-name` explicitly when constructing a `MyCouchClient`. So the `Uri` is now pointing to the server address instead. MyCouch does not try to extract the db-name anymore from the provided `Uri`.
 
 ## v3.2.0 - 2015-05-01
 **[New]** - Simplified how you can hook into the before- and after request, to intercept the request or response.
