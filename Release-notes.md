@@ -1,6 +1,10 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v4.0.0-rc5 - 2015-11-14
+
+**[Fixed]** - [issue93](https://github.com/danielwertheim/mycouch/issues/93) Value types in: `QueryViewRequest.Configure(q => q.Keys(10, 30);` wasn't properly converted
+
 ## v4.0.0-rc4 - 2015-11-09
 
 **[Fixed]** - `MyCouchStore` when getting documents and headers via the `AllDocs` view, deleted docs are now filtered away.
