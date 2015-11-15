@@ -4,7 +4,7 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 ## v4.0.0-rc6 - 2015-11-xx
 **UPCOMING**
 
-**[Fixed]**: [issue94](https://github.com/danielwertheim/mycouch/issues/93) Misstakenly used `async void` in some places... shame, shame, shame. This has bee refactored to use `async Task` instead, so now inner exceptions will bubble correctly at all places.
+**[Fixed]**: [issue94](https://github.com/danielwertheim/mycouch/issues/94) Misstakenly used `async void` in some places... shame, shame, shame. This has bee refactored to use `async Task` instead, so now inner exceptions will bubble correctly at all places.
 
 ## v4.0.0-rc5 - 2015-11-14
 
