@@ -1,6 +1,31 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v4.0.0 - 2015-11-25
+**NOTE!** The constructor definition of the clients, e.g. `MyCouchClient` has changed.
+
+Summary of all release candidates:
+
+**[Fixed]**: [issue94](https://github.com/danielwertheim/mycouch/issues/94) Misstakenly used `async void` in some places... shame, shame, shame. This has bee refactored to use `async Task` instead, so now inner exceptions will bubble correctly at all places.
+
+**[Fixed]** - [issue93](https://github.com/danielwertheim/mycouch/issues/93) Value types in: `QueryViewRequest.Configure(q => q.Keys(10, 30);` wasn't properly converted
+
+**[Fixed]** - `MyCouchStore` when getting documents and headers via the `AllDocs` view, deleted docs are now filtered away.
+
+**[Fixed]** - [issue85](https://github.com/danielwertheim/mycouch/issues/85) - `GetHeaders` now works if you query for non existing id. Thanks @ncruces
+
+**[New]** - [issue67](https://github.com/danielwertheim/mycouch/issues/67) - Support for `BulkRequest.AllOrNothing` and `BulkRequest.NewEdits`. Thanks @tohogan!
+
+**[New]** - PCL now should support `aspnetcore` as well. There will be a specific NON PCL for this before final release.
+
+**[Removed]** - dependency on `Ensure.That` as a NuGet. It's now instead incorporated as a source package.
+
+**[Removed]** - `MyCouchUriBuilder` use `DbConnectionInfo` or `ServerConnectionInfo` instead.
+
+**[Dropped]** - support for `.Net40` as it currently just brings pain for development and has a bug in the framework: https://github.com/danielwertheim/mycouch/wiki/release-notes#v242---2014-10-11
+
+**[Changed]** - You now need to specify `db-name` explicitly when constructing a `MyCouchClient`. So the `Uri` is now pointing to the server address instead. MyCouch does not try to extract the db-name anymore from the provided `Uri`.
+
 ## v4.0.0-rc6 - 2015-11-15
 **[Fixed]**: [issue94](https://github.com/danielwertheim/mycouch/issues/94) Misstakenly used `async void` in some places... shame, shame, shame. This has bee refactored to use `async Task` instead, so now inner exceptions will bubble correctly at all places.
 
