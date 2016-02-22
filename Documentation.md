@@ -2,11 +2,7 @@
 Basically you need two things:
 
 * Access to a running [CouchDB server](http://couchdb.apache.org/) or [Cloudant](http://www.cloudant.com) hosted database.
-* An app that can run .Net code (.Net4.0, .Net4.5, Windows store NetCore4.5.1) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
-  * Net4.0
-  * Net4.5
-  * NetCore4.5 (Windows store 8.0)
-  * NetCore4.5.1 (Windows store 8.1)
+* An app that can run .Net code (.Net4.5+, Windows store NetCore4.5.1, ...) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
 
 ## Using Cloudant
 From `v0.17.0` there is a [Cloudant specific NuGet package](https://nuget.org/packages/MyCouch.Cloudant) that provides support for some [Cloudant](http://www.cloudant.com) specific features like support for [Lucene searches](https://cloudant.com/for-developers/search/). The Cloudant-client also supports whatever the normal client does. But instead of e.g. `var client = new MyCouchClient(...)` you instead use `var client = new MyCouchCloudantClient(...)`.
@@ -14,18 +10,18 @@ From `v0.17.0` there is a [Cloudant specific NuGet package](https://nuget.org/pa
 ## External resources, Tips, Samples etc
 Feel free to add stuff or provide links to list here.
 
-- [MyCouch says hello to Cloudant](http://danielwertheim.se/2013/08/26/mycouch-says-hello-to-cloudant/)
-- [Get up and running with CouchDB and C# using MyCouch on Windows](http://danielwertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
-- [How to customize Quorum with Cloudant using MyCouch](http://danielwertheim.se/2013/10/21/how-to-customize-quorum-with-cloudant-using-mycouch/) (can also [be found](https://cloudant.com/blog/how-to-customize-quorum-with-cloudant-using-mycouch/#.UzxfjfmSwWA) on Cloudants blog)
-- [CouchDB, Pagination – Is skip and limit enough?](http://danielwertheim.se/2014/04/01/couchdb-pagination-is-skip-and-limit-enough/)
-- [CouchDB and starts with queries](http://danielwertheim.se/2014/03/21/couchdb-and-starts-with-queries/)
-- [CouchDB – partioned dates and group levels to control aggregation granularity](http://danielwertheim.se/2014/05/06/couchdb-partioned-dates-and-group-levels-to-control-aggregation-granularity/)
-- [CouchDB – many-to-many relations](http://danielwertheim.se/2014/09/06/couchdb-many-to-many-relations/)
-- [A quick introduction to Lucene Searches in Cloudant using MyCouch](http://danielwertheim.se/2013/11/01/a-quick-introduction-to-lucene-searches-in-cloudant-using-mycouch/)
-- [Using MyCouch to store ASP.Net identity data in CouchDB or in the cloud using Cloudant](http://danielwertheim.se/2014/01/24/using-mycouch-to-store-asp-net-identity-data-in-couchdb-or-in-the-cloud-using-cloudant/)
+- [MyCouch says hello to Cloudant](http://danielwertheim.se/mycouch-says-hello-to-cloudant/)
+- [Get up and running with CouchDB and C# using MyCouch on Windows](http://danielwertheim.se/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
+- [How to customize Quorum with Cloudant using MyCouch](http://danielwertheim.se/how-to-customize-quorum-with-cloudant-using-mycouch/) (can also [be found](https://cloudant.com/blog/how-to-customize-quorum-with-cloudant-using-mycouch/#.UzxfjfmSwWA) on Cloudants blog)
+- [CouchDB, Pagination – Is skip and limit enough?](http://danielwertheim.se/couchdb-pagination-is-skip-and-limit-enough/)
+- [CouchDB and starts with queries](http://danielwertheim.se/couchdb-and-starts-with-queries/)
+- [CouchDB – partioned dates and group levels to control aggregation granularity](http://danielwertheim.se/couchdb-partioned-dates-and-group-levels-to-control-aggregation-granularity/)
+- [CouchDB – many-to-many relations](http://danielwertheim.se/couchdb-many-to-many-relations/)
+- [A quick introduction to Lucene Searches in Cloudant using MyCouch](http://danielwertheim.se/a-quick-introduction-to-lucene-searches-in-cloudant-using-mycouch/)
+- [Using MyCouch to store ASP.Net identity data in CouchDB or in the cloud using Cloudant](http://danielwertheim.se/using-mycouch-to-store-asp-net-identity-data-in-couchdb-or-in-the-cloud-using-cloudant/)
 
 ## Install CouchDB and Getting started with MyCouch
-It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDB and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDB and C# using MyCouch on Windows"](http://danielwertheim.se/2013/05/26/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
+It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDB and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDB and C# using MyCouch on Windows"](http://danielwertheim.se/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
 
 ## Install using NuGet
 [MyCouch is distributed via NuGet](https://nuget.org/packages/MyCouch). Just type:
@@ -37,24 +33,16 @@ And from `v0.17.0` there's a [Cloudant specific NuGet package](https://nuget.org
     install-package mycouch.cloudant
 
 ## Get connected
-After installing the NuGet, just create an instance of `MyCouch.Client` and pass it **the URL of your database**.
+After installing the NuGet, just create an instance of `MyCouch.Client` and pass it **the URL of your server** and **database**.
 
 ```csharp
-using (var client = new MyCouchClient("http://127.0.0.1:5984/test"))
+using (var client = new MyCouchClient("http://127.0.0.1:5984", "testdb"))
 {
     //Consume here
 }
 ```
 
-The format is: `{scheme}://[{username}:{password}]/{authority}/{localpath}`. From `v0.11.0`, there's a specific `MyCouchUriBuilder` that you can use for building the `Uri`. It will automatically e.g. apply `Uri.EscapeDataString` to username and password when calling `SetBasicCredentials`.
-
-```csharp
-var uriBuilder = new MyCouchUriBuilder("http://localhost:5984/")
-    .SetDbName(TestConstants.TestDbName)
-    .SetBasicCredentials("foob@r", "p@ssword");
-
-return new MyCouchClient(uriBuilder.Build());
-```
+The format is: `{scheme}://[{username}:{password}]/{authority}/`.
 
 ### Authentication
 From `v0.2.0` you can just pass username and password via the URL passed to the client.
@@ -65,22 +53,10 @@ If you have a username or password that needs to be encoded, you will either hav
 
 ```csharp
 //char @ = %40
-new MyCouchClient("http://someuser:p%40ssword@localhost:5984/testdb")
+new MyCouchClient("http://someuser:p%40ssword@localhost:5984", "testdb")
 ```
 
-or you can then either use `Uri.EscapeDataString` or the `MyCouchUriBuilder`:
-
-```csharp
-new MyCouchClient("http://someuser:" + Uri.EscapeDataString("p@ssword") + "@localhost:5984/testdb")
-```
-
-```csharp
-var uriBuilder = new MyCouchUriBuilder("http://localhost:5984/")
-    .SetDbName(TestConstants.TestDbName)
-    .SetBasicCredentials("someuser", "p@ssword");
-
-return new MyCouchClient(uriBuilder.Build());
-```
+You can also pass a `DbConnectionInfo` instance if you want, and on it assign `BasicAuth`, which is what is happening underneath.
 
 ## Contextual client
 The `Client` is designed to mimic CouchDb terminology as much as "possible", hence it uses names as `Post & Put` instead of `Insert & Update`. It also returns responses and not JSON and/or entities directly. You thereby get a chance to get status, errors, reasons and other metadata as the `RequestURI, _id, _rev` etc.
@@ -103,7 +79,7 @@ Each `Client` instance uses one `HttpClient` instance ([MSDN](http://msdn.micros
 Within the MyCouch library there is a `MyCouchStore : IMyCouchStore`, which wraps an `IMyCouchClient` and hides the HTTP-requests and HTTP-responses and instead lets you work directly with JSON and Entities. And instead of having to inspect the status of HTTP-responses, it throws exception (`MyCouchResponseException`) if the response doesn't succeed.
 
 ```csharp
-using(var store = new MyCouchStore(uri | client))
+using(var store = new MyCouchStore(serverUri, dbName))
 {
     var docHeader = await store.StoreAsync(json);
     var entity = await store.StoreAsync(entity);
@@ -254,7 +230,7 @@ var bs = new MyCouchClientBootstrapper
 {
     DbConnectionFn = cnInfo => new MyDbConnection(cnInfo)
 };
-using (var client = new MyCouchClient("http://localhost:5984/foo", null, bs))
+using (var client = new MyCouchClient("http://localhost:5984/", "testdb", bs))
 {
     //... ...
 }
