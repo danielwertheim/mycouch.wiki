@@ -5,7 +5,9 @@ Basically you need two things:
 * An app that can run .Net code (.Net4.5+, Windows store NetCore4.5.1, ...) so that you can use the [NuGet MyCouch](http://nuget.org/packages/mycouch).
 
 ## Using Cloudant
-From `v0.17.0` there is a [Cloudant specific NuGet package](https://nuget.org/packages/MyCouch.Cloudant) that provides support for some [Cloudant](http://www.cloudant.com) specific features like support for [Lucene searches](https://cloudant.com/for-developers/search/). The Cloudant-client also supports whatever the normal client does. But instead of e.g. `var client = new MyCouchClient(...)` you instead use `var client = new MyCouchCloudantClient(...)`.
+From `v5.0.0` the Cloudant speficic client has been removed.
+
+From `v0.17.0` and til (`v.4.0.0`) there is a [Cloudant specific NuGet package](https://nuget.org/packages/MyCouch.Cloudant) that provides support for some [Cloudant](http://www.cloudant.com) specific features like support for [Lucene searches](https://cloudant.com/for-developers/search/). The Cloudant-client also supports whatever the normal client does. But instead of e.g. `var client = new MyCouchClient(...)` you instead use `var client = new MyCouchCloudantClient(...)`.
 
 ## External resources, Tips, Samples etc
 Feel free to add stuff or provide links to list here.
