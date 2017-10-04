@@ -1,6 +1,14 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v5.0.2 - 2017-10-04
+**[Update]**: to latest Ensure.That as there were breaking changes.
+
+**[Update]**: to latest Newtonsoft.
+
+## v5.0.0, v5.0.1 - 2017-07-something
+Removed Cloudant and targets .NET Standard 1.1
+
 ## v4.0.0 - 2015-11-25
 **NOTE!** The constructor definition of the clients, e.g. `MyCouchClient` has changed.
 
