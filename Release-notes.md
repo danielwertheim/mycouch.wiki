@@ -1,6 +1,16 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v5.0.3 - 2017-11-19
+
+**[Fix]**: [117](https://github.com/danielwertheim/mycouch/issues/137): PostIndexRequest fails when explicitly setting Type
+
+**[Fix]**: [136](https://github.com/danielwertheim/mycouch/issues/136): DbConnectionInfo and host issues when behind reverse proxy/load balancer
+
+**[Update]**: Multi target .NET4.5.1, .NET Standard 1.1, .NET Standard 2.0
+
+**[Update]**: Lates Ensure.That and removed obsolete warnings.
+
 ## v5.0.2 - 2017-10-04
 **[Update]**: to latest Ensure.That as there were breaking changes.
 
