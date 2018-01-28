@@ -305,7 +305,7 @@ If you insert an entity, e.g. using `client.Entities.PostAsync` and you don't ha
 ```csharp
 public class Artist {
     //Could be: _id | ArtistId | DocumentId | EntityId | Id
-    public Guid ArtistId { get; set; }
+    public string ArtistId { get; set; }
    //... Other properties that you want to persist ...
 }
 ```
