@@ -21,9 +21,13 @@ Feel free to add stuff or provide links to list here.
 - [CouchDB – many-to-many relations](http://danielwertheim.se/couchdb-many-to-many-relations/)
 - [A quick introduction to Lucene Searches in Cloudant using MyCouch](http://danielwertheim.se/a-quick-introduction-to-lucene-searches-in-cloudant-using-mycouch/)
 - [Using MyCouch to store ASP.Net identity data in CouchDB or in the cloud using Cloudant](http://danielwertheim.se/using-mycouch-to-store-asp-net-identity-data-in-couchdb-or-in-the-cloud-using-cloudant/)
+- [YOU'RE USING HTTPCLIENT WRONG AND IT IS DESTABILIZING YOUR SOFTWARE](https://aspnetmonsters.com/2016/08/2016-08-27-httpclientwrong/)
 
 ## Install CouchDB and Getting started with MyCouch
 It really is a breeze. Takes like 5min to get a single node up and running. Just head over to CouchDB and [download an installation package](http://couchdb.apache.org/#download) and install it. There's an blog post covering the setup and getting started with MyCouch on Windows: ["Get up and running with CouchDB and C# using MyCouch on Windows"](http://danielwertheim.se/get-up-and-running-with-couchdb-and-c-using-mycouch-on-windows/)
+
+## Understand HttpClient Scope
+Each MyCouch-client uses one `HttpClient`, please [read this](https://aspnetmonsters.com/2016/08/2016-08-27-httpclientwrong/) for more info regarding scoping/lifetime.
 
 ## Install using NuGet
 [MyCouch is distributed via NuGet](https://nuget.org/packages/MyCouch). Just type:
