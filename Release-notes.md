@@ -1,6 +1,9 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v5.1.0 - 2018-03-16
+**[New]**: [143](https://github.com/danielwertheim/mycouch/pull/143) Added new overload to `Changes`, to allow async consumption of the data.
+
 ## v5.0.3 - 2017-11-19
 
 **[Fix]**: [117](https://github.com/danielwertheim/mycouch/issues/137): PostIndexRequest fails when explicitly setting Type
