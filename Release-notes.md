@@ -5,6 +5,7 @@ _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should b
 No feature changes but drops explicit support for .NET4.5.1. Still multi targets .NET Standard 1.1 (.NET 4.5+) and .NET Standard 2.0 (.NET 4.6.1+) More info: https://docs.microsoft.com/en-us/dotnet/standard/net-standard
 
 **[Update]**: Drops explicit support for .NET4.5.1 (still supports .NET Standard 1.1 and .NET Standard 2.0)
+
 **[Update]**: Updates to latest external dependencies.
 
 Build has been setup on Azure DevOps using Ubuntu.
@@ -12,8 +13,11 @@ Build has been setup on Azure DevOps using Ubuntu.
 ## v6.0.0 - 2018-04-29
 
 **[Update]**: Cancellation tokens in app places (thanks @SimonCropp)
+
 **[Updated]**: Changes `Store.DeleteAsync(entity)` to lookup rev if not assigned.
+
 **[Update]**: Removes support for params as arguments in various places.
+
 **[Update]**: Updates to latest external dependencies.
 
 ## v5.1.0 - 2018-03-16
