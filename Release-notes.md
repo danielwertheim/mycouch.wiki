@@ -2,6 +2,7 @@ Semantic versioning is used. See http://semver.org for more info. Basically this
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
 ## v7.1.0 - 2019-04-12
+
 **[New]**: Adds support for passing custom args in `GetChangesRequest` which can be used to solve #148
 
 ## v7.0.0 - 2019-04-12
