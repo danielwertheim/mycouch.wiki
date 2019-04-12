@@ -1,6 +1,11 @@
 Semantic versioning is used. See http://semver.org for more info. Basically this means that version format is:
 _v[Major].[Minor].[Patch]_ and as long as Major hasn't been bumped, you should be able to update without any breaking API changes.
 
+## v7.0.0 - 2019-04-12
+No feature changes but drops explicit support for .NET4.5.1. Still multi targets .NET Standard 1.1 (.NET 4.5+) and .NET Standard 2.0 (.NET 4.6.1+) More info: https://docs.microsoft.com/en-us/dotnet/standard/net-standard
+
+Build has been setup on Azure DevOps using Ubuntu.
+
 ## v5.1.0 - 2018-03-16
 **[New]**: [143](https://github.com/danielwertheim/mycouch/pull/143) Added new overload to `Changes`, to allow async consumption of the data.
 
